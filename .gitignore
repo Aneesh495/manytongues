@@ -1,0 +1,31 @@
+# Target directories & artifacts
+/target/
+/dist/
+/release/
+**/*.rs.bk
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Node / Web
+/web/node_modules/
+/web/dist/
+/web/.vite/
+
+# Large downloaded corpora, checkpoints, and scratch runs
+/data/raw/
+/data/cache/
+/data/checkpoints/
+/models/checkpoints/
+/evidence/tmp/
+/tmp/
+
+# Private agent continuation ledger
+/.agent-local/
+.DS_Store
