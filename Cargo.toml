@@ -2,14 +2,6 @@
 resolver = "2"
 members = [
     "crates/manytongues-spec",
-    "crates/manytongues-unicode",
-    "crates/manytongues-vocab",
-    "crates/manytongues-corpus",
-    "crates/manytongues-routing",
-    "crates/manytongues-infer",
-    "crates/manytongues-eval",
-    "crates/manytongues-server",
-    "crates/manytongues-cli",
 ]
 
 [workspace.package]
@@ -26,7 +18,7 @@ thiserror = "2.0"
 sha2 = "0.10"
 hex = "0.4"
 chrono = { version = "0.4", features = ["serde"] }
-uuid = { version = "1.11", features = ["v4", "serde"] }
+uuid = { version = "=1.11.0", features = ["v4", "serde"] }
 tokio = { version = "1.43", features = ["full"] }
 axum = { version = "0.8", features = ["macros"] }
 tower-http = { version = "0.6", features = ["cors", "fs", "trace"] }
