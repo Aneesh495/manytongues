@@ -445,13 +445,9 @@ pub fn normalize_for_script(input: &str, script: ScriptCode) -> String {
     };
     let mut normalized = normalize_text(input, form);
 
-    // Normalize Persian/Arabic Kaf & Yeh variants when in Arabic script while preserving ZWNJ.
+    // Strip Arabic tatweel kashida (U+0640) while preserving ZWNJ and native orthography.
     if script == ScriptCode::Arab {
-        normalized = normalized
-            .replace('\u{0643}', "\u{06A9}") // only when Persian? Wait: keep standard NFC for arb vs pes!
-            ;
-        // Revert generic Kaf replacement to preserve Arabic orthography; strip only tatweel kashida U+0640.
-        normalized = normalize_text(input, form).replace('\u{0640}', "");
+        normalized = normalized.replace('\u{0640}', "");
     }
 
     collapse_redundant_spaces(&normalized)

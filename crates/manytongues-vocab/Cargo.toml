@@ -1,0 +1,16 @@
+[package]
+name = "manytongues-vocab"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+manytongues-spec = { path = "../manytongues-spec" }
+manytongues-unicode = { path = "../manytongues-unicode" }
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+hex.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

@@ -3,6 +3,7 @@ resolver = "2"
 members = [
     "crates/manytongues-spec",
     "crates/manytongues-unicode",
+    "crates/manytongues-vocab",
 ]
 
 [workspace.package]
