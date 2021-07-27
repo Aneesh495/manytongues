@@ -4,6 +4,7 @@ members = [
     "crates/manytongues-spec",
     "crates/manytongues-unicode",
     "crates/manytongues-vocab",
+    "crates/manytongues-corpus",
 ]
 
 [workspace.package]
