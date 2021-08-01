@@ -6,6 +6,7 @@ members = [
     "crates/manytongues-vocab",
     "crates/manytongues-corpus",
     "crates/manytongues-routing",
+    "crates/manytongues-infer",
 ]
 
 [workspace.package]

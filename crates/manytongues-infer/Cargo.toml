@@ -1,0 +1,20 @@
+[package]
+name = "manytongues-infer"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+manytongues-spec = { path = "../manytongues-spec" }
+manytongues-unicode = { path = "../manytongues-unicode" }
+manytongues-vocab = { path = "../manytongues-vocab" }
+manytongues-routing = { path = "../manytongues-routing" }
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+hex.workspace = true
+chrono.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
