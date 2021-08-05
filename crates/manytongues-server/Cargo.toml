@@ -1,0 +1,27 @@
+[package]
+name = "manytongues-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+manytongues-spec = { path = "../manytongues-spec" }
+manytongues-unicode = { path = "../manytongues-unicode" }
+manytongues-vocab = { path = "../manytongues-vocab" }
+manytongues-routing = { path = "../manytongues-routing" }
+manytongues-infer = { path = "../manytongues-infer" }
+manytongues-eval = { path = "../manytongues-eval" }
+axum.workspace = true
+tokio.workspace = true
+tower-http.workspace = true
+rusqlite.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+uuid.workspace = true
+futures.workspace = true
+tokio-stream.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

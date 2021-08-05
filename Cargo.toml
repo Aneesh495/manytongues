@@ -8,6 +8,8 @@ members = [
     "crates/manytongues-routing",
     "crates/manytongues-infer",
     "crates/manytongues-eval",
+    "crates/manytongues-server",
+    "crates/manytongues-cli",
 ]
 
 [workspace.package]

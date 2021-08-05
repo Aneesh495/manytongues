@@ -134,8 +134,18 @@ where
                 }
             }
 
-            // Constrained beam search: prevent premature EOS while required placeholders remain
+            // Constrained beam search:
+            // 1) Disallow unrequested placeholder tokens and already-emitted placeholders (1:1 conservation)
+            // 2) Prevent premature EOS while required placeholders remain
             let emitted: HashSet<u32> = beam.tokens.iter().copied().collect();
+            for (idx, piece) in vocab.pieces.iter().enumerate() {
+                if piece.piece.starts_with('⟦') {
+                    let pid = idx as u32;
+                    if !required_set.contains(&pid) || emitted.contains(&pid) {
+                        logits[idx] = -1e9;
+                    }
+                }
+            }
             let missing_placeholders: Vec<u32> = required_set
                 .iter()
                 .copied()
