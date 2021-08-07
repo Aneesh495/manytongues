@@ -1,0 +1,114 @@
+import React, { useEffect, useState } from "react";
+import { fetchCapabilities, fetchHealth, fetchMatrix } from "./api";
+import { BatchTab } from "./components/BatchTab";
+import { GlossaryTab } from "./components/GlossaryTab";
+import { MatrixTab } from "./components/MatrixTab";
+import { WorkbenchTab } from "./components/WorkbenchTab";
+import type { CapabilityMatrix, GlossaryRule, HealthPayload, LanguageDescriptor } from "./types";
+
+type TabId = "workbench" | "glossary" | "batch" | "matrix";
+
+export const App: React.FC = () => {
+  const [tab, setTab] = useState<TabId>("workbench");
+  const [health, setHealth] = useState<HealthPayload | null>(null);
+  const [languages, setLanguages] = useState<LanguageDescriptor[]>([]);
+  const [matrix, setMatrix] = useState<CapabilityMatrix | null>(null);
+  const [glossary, setGlossary] = useState<GlossaryRule[]>([
+    {
+      id: "default_1",
+      source_term: "latency budget",
+      target_term: "budget de latence",
+      source_lang: "eng_Latn",
+      target_lang: "fra_Latn",
+      case_sensitive: false,
+      protected_brand: false,
+    },
+    {
+      id: "default_2",
+      source_term: "shards",
+      target_term: "partitions",
+      source_lang: "eng_Latn",
+      target_lang: "fra_Latn",
+      case_sensitive: false,
+      protected_brand: false,
+    },
+  ]);
+  const [protectedBrands, setProtectedBrands] = useState<string[]>(["NovaCore"]);
+
+  useEffect(() => {
+    fetchHealth().then(setHealth).catch(() => null);
+    fetchCapabilities()
+      .then((c) => setLanguages(c.languages))
+      .catch(() => null);
+    fetchMatrix().then(setMatrix).catch(() => null);
+  }, []);
+
+  return (
+    <div className="app-shell">
+      <header className="top-bar">
+        <div className="brand-title">
+          <h1>ManyTongues</h1>
+          <span className="subtitle">From-Scratch Multilingual Neural Translation</span>
+        </div>
+        <div className="status-strip">
+          {health ? (
+            <>
+              <span className="pill pill-ok">
+                {health.offline_only ? "Offline Runtime Verified" : "Online"}
+              </span>
+              <span className="pill">
+                Model: <code>{health.model_id}</code>
+              </span>
+              <span className="pill">Vocab: {health.vocab_size}</span>
+              <span className="pill">TM: {health.tm_entries}</span>
+            </>
+          ) : (
+            <span className="pill">Connecting to runtime...</span>
+          )}
+        </div>
+      </header>
+
+      <nav className="tab-nav">
+        {(
+          [
+            ["workbench", "Workbench & Compare"],
+            ["glossary", "Glossary & Jargon"],
+            ["batch", "Batch Queue"],
+            ["matrix", "Language Matrix"],
+          ] as [TabId, string][]
+        ).map(([id, label]) => (
+          <button
+            key={id}
+            type="button"
+            className={tab === id ? "nav-btn active" : "nav-btn"}
+            onClick={() => setTab(id)}
+          >
+            {label}
+          </button>
+        ))}
+      </nav>
+
+      <main className="main-content">
+        {tab === "workbench" && (
+          <WorkbenchTab
+            languages={languages}
+            glossary={glossary}
+            protectedBrands={protectedBrands}
+            onSetBrands={setProtectedBrands}
+          />
+        )}
+        {tab === "glossary" && <GlossaryTab glossary={glossary} onChange={setGlossary} />}
+        {tab === "batch" && (
+          <BatchTab
+            languages={languages}
+            glossary={glossary}
+            protectedBrands={protectedBrands}
+          />
+        )}
+        {tab === "matrix" && <MatrixTab matrix={matrix} />}
+      </main>
+    </div>
+  );
+};
+
+export default App;
