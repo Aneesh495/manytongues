@@ -1,8 +1,9 @@
-use manytongues_spec::{ScriptCode, SpanKind, TransliterationPolicy};
+use manytongues_spec::{LanguageId, ScriptCode, ScriptDirection, SpanKind, TransliterationPolicy};
 use manytongues_unicode::{
-    apply_transliteration_policy, extract_placeholders, normalize_for_script, normalize_text,
-    profile_scripts, rehydrate_placeholders, segment_code_switch, split_sentences,
-    transliterate_to_latin, NormalizationForm,
+    analyze_bidi_runs, analyze_word_morphology, apply_transliteration_policy, convert_numerals,
+    detect_confusables, extract_placeholders, format_quantity_for_locale, normalize_for_script,
+    normalize_text, profile_scripts, rehydrate_placeholders, segment_code_switch, split_sentences,
+    transliterate_to_latin, wrap_bidi_isolates, NormalizationForm, NumeralPolicy,
 };
 
 #[test]
@@ -73,4 +74,26 @@ fn script_profiling_and_sentence_splitter_preserve_decimals_and_multi_script() {
     assert_eq!(sents.len(), 3);
     let norm = normalize_for_script("  Hello\u{00AD}   world  ", ScriptCode::Latn);
     assert_eq!(norm, "Hello world");
+}
+
+#[test]
+fn bidi_isolates_confusables_numeral_localization_and_morphology() {
+    let mixed = "مرحبا NovaCore 2026!";
+    let runs = analyze_bidi_runs(mixed, ScriptDirection::RightToLeft);
+    assert!(runs.len() >= 2);
+    let isolated = wrap_bidi_isolates(mixed, ScriptDirection::RightToLeft);
+    assert!(isolated.contains('\u{2066}') && isolated.contains('\u{2069}'));
+
+    let spoofed = "Deploy NоvaCore now"; // Cyrillic 'о' inside NovaCore
+    let findings = detect_confusables(spoofed, &["NovaCore".to_string()]);
+    assert_eq!(findings.len(), 1);
+    assert_eq!(findings[0].skeleton, "NovaCore");
+
+    let ar_digits = convert_numerals("2026", &LanguageId("arb_Arab".to_string()), NumeralPolicy::LocalizeTargetDigits);
+    assert_eq!(ar_digits, "٢٠٢٦");
+    let fr_fmt = format_quantity_for_locale("12.5", &LanguageId("fra_Latn".to_string()), NumeralPolicy::PreserveSourceDigits);
+    assert_eq!(fr_fmt, "12,5");
+
+    let morph = analyze_word_morphology("Datensicherheit", &LanguageId("deu_Latn".to_string()));
+    assert_eq!(morph.sub_parts, vec!["daten", "sicherheit"]);
 }
