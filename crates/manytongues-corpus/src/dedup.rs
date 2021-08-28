@@ -112,7 +112,10 @@ impl Deduplicator {
                 continue;
             }
 
-            let sh = simhash64(&format!("{}|{}", rec.source_lang, rec.source_text));
+            let sh = simhash64(&format!(
+                "{}->{}|{}",
+                rec.source_lang, rec.target_lang, rec.source_text
+            ));
             if self.is_near_duplicate(sh) {
                 stats.near_source_dups += 1;
                 continue;

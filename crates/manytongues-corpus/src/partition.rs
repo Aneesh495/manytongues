@@ -120,6 +120,25 @@ pub fn build_frozen_splits(
         train.extend(rows.into_iter().take(train_cap));
     }
 
+    // Enforce strict cross-pair sentence-level disjointness: any sentence occurring in
+    // dev, test, or unseen_test (on either source or target side) is purged from train.
+    let mut held_out_hashes = HashSet::with_capacity((dev.len() + test.len() + unseen_test.len()) * 2);
+    for rec in dev.iter().chain(test.iter()).chain(unseen_test.iter()) {
+        held_out_hashes.insert(crate::dedup::normalized_sha256(
+            &rec.source_text,
+            rec.source_lang.script(),
+        ));
+        held_out_hashes.insert(crate::dedup::normalized_sha256(
+            &rec.target_text,
+            rec.target_lang.script(),
+        ));
+    }
+    train.retain(|rec| {
+        let sh = crate::dedup::normalized_sha256(&rec.source_text, rec.source_lang.script());
+        let th = crate::dedup::normalized_sha256(&rec.target_text, rec.target_lang.script());
+        !held_out_hashes.contains(&sh) && !held_out_hashes.contains(&th)
+    });
+
     verify_no_split_leakage(&train, &dev)?;
     verify_no_split_leakage(&train, &test)?;
     verify_no_split_leakage(&train, &unseen_test)?;
