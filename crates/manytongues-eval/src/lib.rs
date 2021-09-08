@@ -2,11 +2,15 @@
 //! estimation (Platt scaling, ECE, Brier), bilingual error taxonomy, and independent
 //! verification with semantic negative controls.
 
+pub mod bootstrap;
+pub mod breakdown;
 pub mod metrics;
 pub mod qe;
 pub mod taxonomy;
 pub mod verifier;
 
+pub use bootstrap::{paired_bootstrap_chrf, BootstrapComparison};
+pub use breakdown::{compute_granular_breakdown, BucketMetrics, GranularBreakdownReport};
 pub use metrics::{
     compute_chrf_pp, compute_corpus_bleu, compute_numeric_preservation, compute_sentence_bleu,
     compute_ter, CorpusScoreSummary,
