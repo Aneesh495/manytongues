@@ -76,6 +76,7 @@ pub fn build_router(state: AppState, web_dir: Option<PathBuf>) -> Router {
         .route("/api/v1/capabilities", get(capabilities_handler))
         .route("/api/v1/matrix", get(matrix_handler))
         .route("/api/v1/detect", post(detect_handler))
+        .route("/api/v1/inspect-script", post(inspect_script_handler))
         .route("/api/v1/translate", post(translate_handler))
         .route("/api/v1/translate/stream", post(translate_stream_handler))
         .route("/api/v1/revise", post(revise_handler))
@@ -200,6 +201,46 @@ fn build_live_matrix(engine: &TranslationEngine) -> CapabilityMatrix {
 #[derive(Deserialize)]
 struct DetectInput {
     text: String,
+}
+
+#[derive(Deserialize)]
+struct InspectScriptInput {
+    text: String,
+    #[serde(default)]
+    protected_brands: Vec<String>,
+}
+
+async fn inspect_script_handler(
+    Json(payload): Json<InspectScriptInput>,
+) -> std::result::Result<Json<serde_json::Value>, ApiError> {
+    if payload.text.trim().is_empty() {
+        return Err(ManyTonguesError::new(ErrorCode::EmptyInput, "Text cannot be empty").into());
+    }
+    let prof = manytongues_unicode::profile_scripts(&payload.text);
+    let base_dir = prof.dominant_script.direction();
+    let nfc = manytongues_unicode::normalize_text(&payload.text, manytongues_unicode::NormalizationForm::Nfc);
+    let nfkc = manytongues_unicode::normalize_text(&payload.text, manytongues_unicode::NormalizationForm::Nfkc);
+    let spans = manytongues_unicode::segment_code_switch(
+        &payload.text,
+        prof.dominant_script,
+        &payload.protected_brands,
+    );
+    let bidi_runs = manytongues_unicode::analyze_bidi_runs(&payload.text, base_dir);
+    let confusables = manytongues_unicode::detect_confusables(&payload.text, &payload.protected_brands);
+    let translit = manytongues_unicode::transliterate_to_latin(&payload.text, prof.dominant_script);
+
+    Ok(Json(serde_json::json!({
+        "nfc": nfc,
+        "nfkc": nfkc,
+        "dominant_script": prof.dominant_script.as_str(),
+        "has_code_switch": prof.has_code_switch,
+        "has_rtl": prof.has_rtl,
+        "script_counts": prof.counts,
+        "spans": spans,
+        "bidi_runs": bidi_runs,
+        "confusables": confusables,
+        "transliterated_latin": translit,
+    })))
 }
 
 async fn detect_handler(
