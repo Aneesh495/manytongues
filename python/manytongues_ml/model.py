@@ -83,7 +83,7 @@ class MultiHeadAttention(nn.Module):
         if attn_mask is not None:
             scores = scores + attn_mask
         if key_padding_mask is not None:
-            scores = scores.masked_fill(key_padding_mask[:, None, None, :], -1e9)
+            scores = scores.masked_fill(key_padding_mask[:, None, None, :], -1e4)
 
         probs = F.softmax(scores, dim=-1)
         probs = self.drop(probs)

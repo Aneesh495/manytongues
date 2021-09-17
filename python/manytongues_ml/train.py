@@ -41,7 +41,7 @@ def load_jsonl_records(path: pathlib.Path, max_rows: int | None = None) -> List[
 def encode_dataset(
     rows: List[Dict],
     tok: UnigramTokenizer,
-    max_seq_len: int = 96,
+    max_seq_len: int = 56,
 ) -> Dict[str, List[Tuple[List[int], List[int], str]]]:
     """Groups encoded `(src_ids, tgt_ids, domain)` samples by directed `(src_lang->tgt_lang)` key."""
     by_pair: Dict[str, List[Tuple[List[int], List[int], str]]] = defaultdict(list)
@@ -251,7 +251,12 @@ def train_single_run(
                 pair_keys = sorted(by_pair.keys())
 
         if step % max(1, cfg.total_steps // 10) == 0 or step == cfg.total_steps:
-            loss_history.append((step, round(float(loss.item()), 4)))
+            val_l = round(float(loss.item()), 4)
+            loss_history.append((step, val_l))
+            print(
+                f"[{model_id}] step {step}/{cfg.total_steps} loss={val_l:.4f} bt_added={bt_added} elapsed={time.time()-t0:.1f}s",
+                flush=True,
+            )
 
     # Validation loss on frozen dev set
     model.eval()
@@ -313,21 +318,21 @@ def run_training_campaign(
     by_pair = encode_dataset(train_rows, tok)
     dev_by_pair = encode_dataset(dev_rows, tok)
 
-    steps = 1800 if profile == "release" else 240
-    base_steps = 900 if profile == "release" else 150
+    steps = 1000 if profile == "release" else 200
+    base_steps = 500 if profile == "release" else 120
 
     multi_cfg = ModelConfig(
-        d_model=192,
-        n_heads=6,
-        n_encoder_layers=4,
-        n_decoder_layers=4,
-        d_ff=768,
+        d_model=160,
+        n_heads=4,
+        n_encoder_layers=3,
+        n_decoder_layers=3,
+        d_ff=512,
         dropout=0.1,
         vocab_size=vocab_data.vocab_size,
         total_steps=steps,
         warmup_steps=max(20, steps // 10),
         batch_size=48,
-        learning_rate=6e-4,
+        learning_rate=8e-4,
     )
 
     multilingual_runs = []

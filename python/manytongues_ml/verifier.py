@@ -44,7 +44,7 @@ def run_acceptance_campaign(
                 "--corpus",
                 str(data_dir / "train.jsonl"),
                 "--vocab-size",
-                "12288" if profile == "release" else "4096",
+                "8192" if profile == "release" else "4096",
                 "--out",
                 str(vocab_path),
             ],
