@@ -1,0 +1,23 @@
+digraph verifier_negative_controls {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fillcolor="#ffffff", color="#171a21", fontname="Helvetica"];
+
+  bundle [label="EvidenceBundle\n(Source/Model/Vocab/Split SHA-256 + Raw Examples)"];
+  recomp [label="Independent Metric Recomputation\n(BLEU-4, chrF++, Numeric Preservation, ECE)"];
+  prov [label="Revision Provenance Hash Chain\n& Confidence Ceiling Check"];
+  ok [label="VerificationReport: VERIFIED", fillcolor="#e6f4f1", color="#1d6b66"];
+
+  nc1 [label="NC-01: Mutate Numbers + Rehash"];
+  nc2 [label="NC-02: Unsupported High Conf + Rehash"];
+  nc3 [label="NC-03: Inflate Summary chrF + Rehash"];
+  nc4 [label="NC-04: Tamper Revision Text + Rehash"];
+  nc5 [label="NC-05: Clear Leakage Flag + Rehash"];
+  rej [label="Verifier Rejects All 5 Negative Controls", fillcolor="#fff3dc"];
+
+  bundle -> recomp -> prov -> ok;
+  nc1 -> rej;
+  nc2 -> rej;
+  nc3 -> rej;
+  nc4 -> rej;
+  nc5 -> rej;
+}

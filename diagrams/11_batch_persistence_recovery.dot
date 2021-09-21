@@ -1,0 +1,19 @@
+digraph batch_state_machine {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#faf9f6", color="#171a21", fontname="Helvetica"];
+
+  queued [label="Queued\n(Persisted in SQLite)"];
+  running [label="Running\n(Segment Checkpoints)"];
+  paused [label="Paused\n(Safe Resume Point)"];
+  completed [label="Completed\n(Provenance + Exports Ready)", fillcolor="#e6f4f1", color="#1d6b66"];
+  cancelled [label="Cancelled", fillcolor="#fde8e8"];
+  failed [label="Failed\n(Typed ErrorCode)", fillcolor="#fde8e8"];
+
+  queued -> running;
+  running -> paused [label="POST /pause"];
+  paused -> running [label="POST /resume"];
+  running -> completed;
+  running -> cancelled [label="POST /cancel"];
+  paused -> cancelled [label="POST /cancel"];
+  running -> failed [label="error"];
+}

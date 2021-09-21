@@ -1,0 +1,15 @@
+digraph corpus_pipeline {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fillcolor="#faf9f6", color="#171a21", fontname="Helvetica"];
+
+  src [label="OPUS Tatoeba & Wikimedia Zip Streams"];
+  lic [label="License Ledger Gate\n(Rejects Unlicensed Sources)"];
+  filt [label="Length Ratio & Script Filter\n(PairFilterOutcome)"];
+  dedup [label="Exact SHA-256 + SimHash LSH\n(Per-Pair Near-Duplicate Purge)"];
+  reserve [label="Reserve Unseen Trajectories\n(urd_Arab, bel_Cyrl, ben_Beng, Cross-Pairs)"];
+  split [label="Deterministic Split Partition\n(dev / test / train)"];
+  purge [label="Cross-Pair Held-Out Hash Purge\n(Removes any dev/test sentence from train)", fillcolor="#fff3dc"];
+  freeze [label="Frozen Splits + split_manifest.json\n(SHA-256 Sealed Before Training)", fillcolor="#e6f4f1"];
+
+  src -> lic -> filt -> dedup -> reserve -> split -> purge -> freeze;
+}

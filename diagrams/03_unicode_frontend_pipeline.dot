@@ -1,0 +1,14 @@
+digraph unicode_frontend {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#faf9f6", color="#171a21", fontname="Helvetica"];
+
+  raw [label="Raw UTF-8 Input\n(Mixed scripts, RTL, numbers, brands)"];
+  norm [label="Script-Aware Normalization\n(NFKC Latn/Cyrl, NFC Arab/Deva/Grek)"];
+  conf [label="Homoglyph & Confusable Guard\n(detect_confusables)"];
+  bidi [label="UAX #9 Directional Runs\n(analyze_bidi_runs + isolates)"];
+  cs [label="Code-Switch Span Segmenter\n(Native, Foreign, Brand, URL, Code)"];
+  ph [label="Reversible Placeholder Extractor\n(⟦NUM:k⟧, ⟦BRAND:k⟧, ⟦UNIT:k⟧)"];
+  rehyd [label="Post-Decode Rehydration\n(& 1:1 Integrity Verification)"];
+
+  raw -> norm -> conf -> bidi -> cs -> ph -> rehyd;
+}

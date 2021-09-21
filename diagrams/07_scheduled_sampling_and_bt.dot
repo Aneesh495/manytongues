@@ -1,0 +1,13 @@
+digraph sampling_and_bt {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#faf9f6", color="#171a21", fontname="Helvetica"];
+
+  pool [label="Multilingual Train Pool\n(42 Directed Pairs)"];
+  temp [label="Temperature Annealing Schedule\np_l ~ |D_l|^(1/T), T: 1.0 -> 2.5"];
+  step1 [label="Optimizer Steps 1..N/2\n(AdamW + Warmup + Cosine LR)"];
+  bt [label="Bidirectional Back-Translation\n(Low-Resource Synthetic Generation + Ratio Filter)"];
+  step2 [label="Optimizer Steps N/2..N\n(Mixed Original + Filtered BT Pairs)"];
+  ckpt [label="Exported .mtw Checkpoints\n(Seeds 17, 42, 99 + Bilingual Baselines)", fillcolor="#e6f4f1"];
+
+  pool -> temp -> step1 -> bt -> step2 -> ckpt;
+}

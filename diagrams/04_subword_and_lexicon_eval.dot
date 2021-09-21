@@ -1,0 +1,18 @@
+digraph subword_and_lexicon {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#ffffff", color="#171a21", fontname="Helvetica"];
+
+  train [label="Balanced Train Corpus\n(14 Languages, 5 Scripts)"];
+  ctrl [label="Control & Byte Fallback Table\n(256 <0xXX> + lang/script/style/domain)"];
+  em [label="Unigram EM Trainer\n(Viterbi + Loss Pruning)"];
+  mtvoc [label="Checksummed .mtvoc\n(SHA-256 Verified)"];
+  bpe [label="Comparative BPE Baseline\n(manytongues-vocab::bpe)"];
+  ibm [label="IBM Model 1 Aligner\n(Symmetrized Lexicon)"];
+  eval [label="Independent Vocab Evaluator\n(Fertility, Fallback Rate, Lexicon Coverage)", fillcolor="#e6f4f1"];
+
+  train -> em;
+  ctrl -> em;
+  em -> mtvoc -> eval;
+  train -> bpe -> eval;
+  train -> ibm -> eval;
+}

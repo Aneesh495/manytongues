@@ -1,0 +1,12 @@
+digraph release_delivery {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#faf9f6", color="#171a21", fontname="Helvetica"];
+
+  commit [label="Verified Main Commit\n(All Tests + Prose Lint Passing)"];
+  tag [label="Version Tag (v0.1.0)\n(Resolves to Exact Commit)"];
+  ci [label="GitHub Actions Release Matrix\n(ubuntu-latest + macos-latest)"];
+  pkg [label="Release Packager\n(Binaries, Web Dist, Weights, Evidence, SHA256SUMS)"];
+  rel [label="Published GitHub Release\n(Verified Asset Checksums)", fillcolor="#e6f4f1", color="#1d6b66"];
+
+  commit -> tag -> ci -> pkg -> rel;
+}

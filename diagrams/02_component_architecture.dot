@@ -1,0 +1,27 @@
+digraph component_architecture {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fillcolor="#ffffff", color="#171a21", fontname="Helvetica"];
+
+  subgraph cluster_rust {
+    label="Rust Domain Workspace (crates/)";
+    style=dashed;
+    spec [label="manytongues-spec\nRegistry, Config, Errors"];
+    uni [label="manytongues-unicode\nUAX #15, Bidi, Placeholders, Translit"];
+    voc [label="manytongues-vocab\nUnigram EM, BPE, IBM-1"];
+    corp [label="manytongues-corpus\nLicense, SimHash, Splits, TMX"];
+    rout [label="manytongues-routing\nDetector, Graph, Glossary, Carryover"];
+    inf [label="manytongues-infer\nTransformer CPU, Beam, TM, Quantize"];
+    eval [label="manytongues-eval\nBLEU/chrF++, QE, Bootstrap, Verifier"];
+    srv [label="manytongues-server\nAxum SSE, SQLite Store, Exporters"];
+    cli [label="manytongues-cli\nUnified Operator CLI"];
+  }
+
+  py [label="python/manytongues_ml\nPyTorch Training, MPS, Calibrator", fillcolor="#fff3dc"];
+  web [label="web/src (React + TS)\nWorkbench, Glossary, Batch, Matrix, Lab", fillcolor="#e6f4f1"];
+
+  spec -> uni -> voc -> rout -> inf -> srv -> cli;
+  spec -> corp -> eval -> srv;
+  voc -> py;
+  py -> inf [label=".mtw binary"];
+  srv -> web [label="/api/v1/* + static dist"];
+}

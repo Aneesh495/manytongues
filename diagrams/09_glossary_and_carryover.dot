@@ -1,0 +1,17 @@
+digraph glossary_and_carryover {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#faf9f6", color="#171a21", fontname="Helvetica"];
+
+  doc [label="Document Sentences\n(Seg 0..N)"];
+  jargon [label="Jargon Rules\n(CSV/TSV/JSON + Protected Brands)"];
+  slot [label="Longest-Match Slot Binder\n(⟦TERM:k⟧ + ⟦BRAND:k⟧)"];
+  carry [label="Carryover Window & Register Audit\n(Locked Terms + T-V Consistency)"];
+  beam [label="Constrained Decoder\n(1:1 Slot Preservation)"];
+  post [label="Post-Decode Constraint Audit\n(Rehydration + Violation Report)"];
+
+  doc -> slot;
+  jargon -> slot;
+  slot -> beam;
+  carry -> beam;
+  beam -> post -> carry;
+}

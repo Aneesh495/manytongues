@@ -1,0 +1,22 @@
+digraph system_context {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#faf9f6", color="#171a21", fontname="Helvetica"];
+  edge [color="#5a606d", fontname="Helvetica"];
+
+  opus [label="Licensed OPUS Corpora\n(Tatoeba CC-BY 2.0, Wikimedia CC-BY-SA 3.0)"];
+  ingest [label="Corpus Ingestor & License Ledger\n(manytongues-corpus)"];
+  frontend [label="Unicode & Script Front End\n(manytongues-unicode, manytongues-vocab)"];
+  trainer [label="PyTorch Multilingual Trainer\n(3 Seeds + Back-Translation + Baselines)"];
+  runtime [label="Offline Rust Runtime & Routing\n(manytongues-routing, manytongues-infer)"];
+  gui [label="Original Web Workbench & CLI\n(manytongues-server, web/)"];
+  verifier [label="Independent Evidence Verifier\n(manytongues-eval + 5 Negative Controls)", fillcolor="#e6f4f1", color="#1d6b66"];
+
+  opus -> ingest [label="bounded streaming"];
+  ingest -> frontend [label="frozen splits"];
+  frontend -> trainer [label="token IDs + .mtvoc"];
+  trainer -> runtime [label=".mtw weights + SHA-256"];
+  frontend -> runtime [label="placeholders + spans"];
+  runtime -> gui [label="REST + SSE + exports"];
+  ingest -> verifier [style=dashed, label="split_manifest.json"];
+  runtime -> verifier [style=dashed, label="evaluated outputs"];
+}

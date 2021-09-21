@@ -1,0 +1,16 @@
+digraph qe_calibration {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#ffffff", color="#171a21", fontname="Helvetica"];
+
+  dec [label="Decoder Signals\n(Top-2 Margin, Entropy, Cross-Attn Coverage)"];
+  route [label="Route & Integrity Signals\n(Hop Decay, Placeholder & Glossary Match)"];
+  platt [label="Platt Logistic Calibrator\n(Fit on Frozen Dev Set)"];
+  cap [label="Status Confidence Ceiling\n(Direct<=1.0, Pivot<=0.90, Preview<=0.45)"];
+  ece [label="ECE / Brier & Paired Bootstrap\n(1000 Resamples)"];
+  tax [label="Bilingual Error Taxonomy\n(9 Failure Modes)"];
+
+  dec -> platt;
+  route -> platt;
+  platt -> cap -> ece;
+  route -> tax;
+}

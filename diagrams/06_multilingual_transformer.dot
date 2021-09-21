@@ -1,0 +1,14 @@
+digraph multilingual_transformer {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fillcolor="#ffffff", color="#171a21", fontname="Helvetica"];
+
+  inp [label="Conditioned Source IDs\n<lang:src> <lang:tgt> <script> <style> <domain> + Subwords"];
+  emb [label="Shared Token Embedding (vocab x d_model) * sqrt(d)\n+ Sinusoidal Positional Encoding"];
+  enc [label="Encoder Stack (4 Layers)\nPre-RMSNorm -> Multi-Head Self-Attn -> GELU FFN"];
+  dec [label="Decoder Stack (4 Layers)\nCausal Self-Attn (KV Cache) -> Cross-Attn -> GELU FFN"];
+  head [label="Tied Linear Projection (shared_embed.T)"];
+  beam [label="Constrained Beam Search\n(1:1 Placeholder Masking, Repetition & Length Penalty)"];
+
+  inp -> emb -> enc -> dec -> head -> beam;
+  emb -> head [style=dashed, label="tied weights"];
+}
