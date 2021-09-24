@@ -1,4 +1,4 @@
-# ADR-013: Portfolio Boundary Between ManyTongues and Diachron
+# ADR-013: Project Boundary Between ManyTongues and Diachron
 
 ## Status
 Accepted
