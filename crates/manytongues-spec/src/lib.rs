@@ -4,7 +4,9 @@
 pub mod config;
 pub mod contracts;
 pub mod error;
+pub mod policy;
 pub mod registry;
+pub mod telemetry;
 
 pub use config::{
     RuntimeConfig, StorageLimits, TrainingConfig, CONFIG_SCHEMA_VERSION, DEFAULT_MAX_STORAGE_BYTES,
@@ -16,7 +18,9 @@ pub use contracts::{
     TranslationRequest, TranslationResult,
 };
 pub use error::{ErrorCode, ManyTonguesError, Result};
+pub use policy::{DeploymentMode, DeploymentPolicy, POLICY_SCHEMA_VERSION};
 pub use registry::{
     LanguageDescriptor, LanguageId, LanguageRegistry, ResourceTrajectory, ScriptCode,
     ScriptDirection, ScriptProfile, TransliterationPolicy, REGISTRY_SCHEMA_VERSION,
 };
+pub use telemetry::{ExperimentRunRecord, GateCheckResult, GateStatus, SeedTrainingSnapshot};
