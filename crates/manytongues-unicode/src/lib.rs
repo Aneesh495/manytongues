@@ -3,15 +3,20 @@
 
 pub mod bidi;
 pub mod confusables;
+pub mod grapheme;
 pub mod locale_format;
 pub mod morphology;
 pub mod normalize;
 pub mod placeholders;
+pub mod punctuation;
 pub mod script;
+pub mod script_tables;
 pub mod translit;
+pub mod translit_rev;
 
 pub use bidi::{analyze_bidi_runs, classify_bidi_char, strip_bidi_controls, wrap_bidi_isolates, BidiClass, BidiRun};
 pub use confusables::{confusable_char_skeleton, detect_confusables, skeleton_fold, ConfusableFinding};
+pub use grapheme::{grapheme_count, grapheme_slices, truncate_graphemes, GraphemeSlice};
 pub use locale_format::{convert_numerals, format_quantity_for_locale, NumeralPolicy};
 pub use morphology::{analyze_word_morphology, split_german_compound, MorphAnalysis};
 pub use normalize::{normalize_for_script, normalize_text, NormalizationForm};
@@ -19,7 +24,10 @@ pub use placeholders::{
     extract_placeholders, rehydrate_placeholders, verify_placeholder_integrity, ExtractionOutput,
     PlaceholderIntegrityReport, PlaceholderMap,
 };
+pub use punctuation::{localize_punctuation, PunctuationPolicy};
 pub use script::{
     classify_char_script, profile_scripts, segment_code_switch, split_sentences, ScriptProfileSummary,
 };
+pub use script_tables::{script_typographic_spec, ScriptTypographicSpec};
 pub use translit::{apply_transliteration_policy, transliterate_to_latin, transliterate_latin_to_script};
+pub use translit_rev::{compose_latin_to_target_script, latin_to_arabic, latin_to_devanagari, latin_to_greek};
