@@ -4,18 +4,24 @@
 
 pub mod bootstrap;
 pub mod breakdown;
+pub mod human_eval;
+pub mod latency_bench;
 pub mod metrics;
 pub mod qe;
+pub mod qe_features;
 pub mod taxonomy;
 pub mod verifier;
 
 pub use bootstrap::{paired_bootstrap_chrf, BootstrapComparison};
 pub use breakdown::{compute_granular_breakdown, BucketMetrics, GranularBreakdownReport};
+pub use human_eval::{cohens_kappa, generate_review_worksheet, FluencyRating, ReviewWorksheetItem};
+pub use latency_bench::{summarize_latency, LatencySummary};
 pub use metrics::{
     compute_chrf_pp, compute_corpus_bleu, compute_numeric_preservation, compute_sentence_bleu,
     compute_ter, CorpusScoreSummary,
 };
 pub use qe::{calibrate_confidence, evaluate_qe_calibration, PlattCalibrator, QeCalibrationReport};
+pub use qe_features::{extract_qe_features, score_qe_features, QeFeatureVector, QeFeatureWeights};
 pub use taxonomy::{classify_error_modes, ErrorAuditRecord, ErrorMode};
 pub use verifier::{
     run_negative_controls, verify_evidence_bundle, EvidenceBundle, EvaluatedExample,
