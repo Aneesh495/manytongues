@@ -28,7 +28,9 @@ use tower_http::services::ServeDir;
 use uuid::Uuid;
 
 use crate::export::render_export;
+use crate::rate_limit::ConcurrencyGuard;
 use crate::store::{BatchJobRecord, JobStatus, TranslationStore};
+use crate::telemetry::ServerTelemetry;
 
 #[derive(Clone)]
 pub struct AppState {
@@ -36,6 +38,8 @@ pub struct AppState {
     pub store: TranslationStore,
     pub matrix: Arc<RwLock<Option<CapabilityMatrix>>>,
     pub active_controls: Arc<RwLock<HashMap<String, JobStatus>>>,
+    pub guard: ConcurrencyGuard,
+    pub telemetry: ServerTelemetry,
 }
 
 impl AppState {
@@ -44,11 +48,14 @@ impl AppState {
         store: TranslationStore,
         matrix: Option<CapabilityMatrix>,
     ) -> Self {
+        let max_w = engine.config.runtime.limits.max_concurrent_workers;
         Self {
             engine,
             store,
             matrix: Arc::new(RwLock::new(matrix)),
             active_controls: Arc::new(RwLock::new(HashMap::new())),
+            guard: ConcurrencyGuard::new(max_w),
+            telemetry: ServerTelemetry::default(),
         }
     }
 }
@@ -73,10 +80,12 @@ impl IntoResponse for ApiError {
 pub fn build_router(state: AppState, web_dir: Option<PathBuf>) -> Router {
     let api = Router::new()
         .route("/api/v1/health", get(health_handler))
+        .route("/api/v1/telemetry", get(telemetry_handler))
         .route("/api/v1/capabilities", get(capabilities_handler))
         .route("/api/v1/matrix", get(matrix_handler))
         .route("/api/v1/detect", post(detect_handler))
         .route("/api/v1/inspect-script", post(inspect_script_handler))
+        .route("/api/v1/diff", post(diff_handler))
         .route("/api/v1/translate", post(translate_handler))
         .route("/api/v1/translate/stream", post(translate_stream_handler))
         .route("/api/v1/revise", post(revise_handler))
@@ -122,6 +131,29 @@ async fn health_handler(State(state): State<AppState>) -> Json<HealthPayload> {
         registry_revision: state.engine.registry.registry_revision,
         tm_entries: state.engine.tm.entry_count(),
     })
+}
+
+async fn telemetry_handler(State(state): State<AppState>) -> Json<serde_json::Value> {
+    let snap = state.telemetry.snapshot();
+    Json(serde_json::json!({
+        "telemetry": snap,
+        "in_flight_workers": state.guard.in_flight(),
+    }))
+}
+
+#[derive(Deserialize)]
+struct DiffInput {
+    original: String,
+    edited: String,
+}
+
+async fn diff_handler(Json(payload): Json<DiffInput>) -> Json<serde_json::Value> {
+    let ops = manytongues_routing::compute_word_diff(&payload.original, &payload.edited);
+    let sim = manytongues_routing::normalized_token_similarity(&payload.original, &payload.edited);
+    Json(serde_json::json!({
+        "similarity": sim,
+        "ops": ops,
+    }))
 }
 
 async fn capabilities_handler(State(state): State<AppState>) -> Json<serde_json::Value> {
@@ -258,12 +290,27 @@ async fn translate_handler(
     State(state): State<AppState>,
     Json(req): Json<TranslationRequest>,
 ) -> std::result::Result<Json<serde_json::Value>, ApiError> {
+    let _permit = state.guard.try_acquire()?;
     let engine = state.engine.clone();
     let res = tokio::task::spawn_blocking(move || engine.translate(&req))
         .await
-        .map_err(|e| ManyTonguesError::new(ErrorCode::IoFailure, format!("Task join: {e}")))??;
-    state.store.save_translation(&res)?;
-    Ok(Json(serde_json::to_value(res).unwrap()))
+        .map_err(|e| ManyTonguesError::new(ErrorCode::IoFailure, format!("Task join: {e}")))?;
+    match res {
+        Ok(val) => {
+            state.telemetry.record_success(
+                val.detected_source_lang.as_str(),
+                val.target_lang.as_str(),
+                val.status,
+                val.metrics.latency_ms,
+            );
+            state.store.save_translation(&val)?;
+            Ok(Json(serde_json::to_value(val).unwrap()))
+        }
+        Err(err) => {
+            state.telemetry.record_error();
+            Err(err.into())
+        }
+    }
 }
 
 async fn translate_stream_handler(
