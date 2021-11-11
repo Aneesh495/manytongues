@@ -1,14 +1,24 @@
 import React, { useEffect, useState } from "react";
 import { fetchCapabilities, fetchHealth, fetchMatrix } from "./api";
 import { BatchTab } from "./components/BatchTab";
+import { CorpusExplorerTab } from "./components/CorpusExplorerTab";
 import { DiagnosticsTab } from "./components/DiagnosticsTab";
 import { GlossaryTab } from "./components/GlossaryTab";
 import { MatrixTab } from "./components/MatrixTab";
+import { ReviewWorksheetTab } from "./components/ReviewWorksheetTab";
 import { ScriptLabTab } from "./components/ScriptLabTab";
 import { WorkbenchTab } from "./components/WorkbenchTab";
 import type { CapabilityMatrix, GlossaryRule, HealthPayload, LanguageDescriptor } from "./types";
 
-type TabId = "workbench" | "glossary" | "batch" | "matrix" | "scriptlab" | "diagnostics";
+type TabId =
+  | "workbench"
+  | "glossary"
+  | "batch"
+  | "matrix"
+  | "scriptlab"
+  | "corpus"
+  | "review"
+  | "diagnostics";
 
 export const App: React.FC = () => {
   const [tab, setTab] = useState<TabId>("workbench");
@@ -78,6 +88,8 @@ export const App: React.FC = () => {
             ["batch", "Batch Queue"],
             ["matrix", "Language Matrix"],
             ["scriptlab", "Script & Bidi Lab"],
+            ["corpus", "Languages & Corpus"],
+            ["review", "Bilingual Review"],
             ["diagnostics", "Diagnostics & Taxonomy"],
           ] as [TabId, string][]
         ).map(([id, label]) => (
@@ -111,6 +123,8 @@ export const App: React.FC = () => {
         )}
         {tab === "matrix" && <MatrixTab matrix={matrix} />}
         {tab === "scriptlab" && <ScriptLabTab protectedBrands={protectedBrands} />}
+        {tab === "corpus" && <CorpusExplorerTab languages={languages} />}
+        {tab === "review" && <ReviewWorksheetTab languages={languages} />}
         {tab === "diagnostics" && <DiagnosticsTab health={health} matrix={matrix} />}
       </main>
     </div>

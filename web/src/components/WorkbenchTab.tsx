@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { exportUrl, reviseSegment, translateStream, translateText } from "../api";
+import { RevisionDiffViewer } from "./RevisionDiffViewer";
 import type {
   DomainHint,
   ExportFormat,
@@ -397,20 +398,7 @@ export const WorkbenchTab: React.FC<Props> = ({
             ))}
           </div>
 
-          {result.provenance.revisions.length > 0 && (
-            <div className="provenance-box">
-              <h4>Revision History ({result.provenance.revisions.length})</h4>
-              <ul>
-                {result.provenance.revisions.map((r) => (
-                  <li key={r.revision}>
-                    Rev {r.revision} (seg #{r.segment_index + 1}, {r.editor}):{" "}
-                    <code>{r.previous_text}</code> -&gt; <code>{r.updated_text}</code> [sha:{" "}
-                    <code>{r.entry_sha256.slice(0, 12)}...</code>]
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
+          <RevisionDiffViewer revisions={result.provenance.revisions} />
         </div>
       )}
     </div>

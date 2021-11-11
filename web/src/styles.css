@@ -376,3 +376,36 @@ select, input[type="text"], textarea {
   color: var(--muted);
   font-size: 0.84rem;
 }
+
+.diff-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.diff-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+
+.diff-tokens {
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.diff-ins {
+  background: #def4ec;
+  color: var(--teal);
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+.diff-del {
+  background: var(--err-bg);
+  color: var(--err-ink);
+  text-decoration: line-through;
+  padding: 1px 4px;
+  border-radius: 3px;
+}
