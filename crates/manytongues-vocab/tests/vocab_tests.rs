@@ -2,7 +2,9 @@ use manytongues_spec::{
     DomainHint, ErrorCode, GlossaryRule, LanguageId, LanguageRegistry, ScriptCode, StyleHint,
 };
 use manytongues_vocab::{
-    evaluate_tokenization, load_vocab_file, save_vocab_file, BpeModel, TrainerConfig, UnigramVocab,
+    analyze_vocab_health, evaluate_tokenization, extract_phrase_table, extract_symmetrized_lexicon,
+    load_vocab_file, sample_subword_regularization, save_vocab_file, BpeModel, SubwordTrie,
+    TrainerConfig, UnigramVocab,
 };
 use tempfile::tempdir;
 
@@ -106,4 +108,21 @@ fn independent_tokenization_and_bpe_evaluation() {
     assert_eq!(report.per_language.len(), 2);
     assert!(report.per_language["eng_Latn"].exact_round_trip_rate > 0.99);
     assert_eq!(report.lexicon_coverage.total_terms, 1);
+
+    let trie = SubwordTrie::from_vocab(&vocab);
+    assert!(trie.node_count() > 10);
+    let health = analyze_vocab_health(&vocab, &samples);
+    assert!(health.token_shannon_entropy > 0.0);
+
+    let reg_ids = sample_subword_regularization(&vocab, "hello world", ScriptCode::Latn, 0.5, 42);
+    assert_eq!(vocab.decode(&reg_ids), "hello world");
+
+    let align_pairs = vec![
+        (vec!["hello".to_string(), "world".to_string()], vec!["hola".to_string(), "mundo".to_string()]),
+        (vec!["hello".to_string(), "friend".to_string()], vec!["hola".to_string(), "amigo".to_string()]),
+    ];
+    let lex = extract_symmetrized_lexicon(&align_pairs, 4, 0.2);
+    assert!(lex.iter().any(|e| e.source_word == "hello" && e.target_word == "hola"));
+    let phrases = extract_phrase_table(&align_pairs, 2, 4, 1);
+    assert!(!phrases.is_empty());
 }
