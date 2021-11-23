@@ -1,7 +1,10 @@
 use manytongues_corpus::{
-    align_documents, build_frozen_splits, filter_parallel_pair, simhash64, verify_no_split_leakage,
-    AlignmentConfig, Deduplicator, LicenseLedger, PairFilterOutcome, ParallelRecord,
-    PartitionConfig,
+    align_documents, audit_corpus_balance, build_frozen_splits, filter_parallel_pair,
+    inspect_pair_hygiene, parse_markdown_blocks, parse_subtitles, parse_tmx_records,
+    parse_xliff_records, reconstruct_markdown, render_subtitles, simhash64,
+    validate_back_translation, verify_no_split_leakage, AlignmentConfig, BackTranslationConfig,
+    BackTranslationVerdict, CleaningVerdict, Deduplicator, LicenseLedger, PairFilterOutcome,
+    ParallelRecord, PartitionConfig, ShardedCorpusWriter,
 };
 use manytongues_spec::{DomainHint, ErrorCode, LanguageId, ScriptCode};
 use tempfile::tempdir;
@@ -119,4 +122,47 @@ fn frozen_splits_separate_unseen_languages_and_prevent_leakage() {
     assert_eq!(manifest.test.total_rows, 4);
     assert_eq!(manifest.unseen_test.total_rows, 1);
     assert_eq!(manifest.train.total_rows, 9);
+}
+
+#[test]
+fn tmx_xliff_markdown_srt_sharding_and_hygiene_work() {
+    let tmx = r#"<tmx version="1.4"><body><tu><tuv xml:lang="en"><seg>Hello world</seg></tuv><tuv xml:lang="es"><seg>Hola mundo</seg></tuv></tu></body></tmx>"#;
+    let tmx_recs = parse_tmx_records(tmx, "c1", "CC-BY", &LanguageId("eng_Latn".into()), &LanguageId("spa_Latn".into())).unwrap();
+    assert_eq!(tmx_recs.len(), 1);
+
+    let xliff = r#"<xliff version="2.0"><file><unit><segment><source>Server ready</source><target>Servidor listo</target></segment></unit></file></xliff>"#;
+    let xliff_recs = parse_xliff_records(xliff, "c2", "MIT", &LanguageId("eng_Latn".into()), &LanguageId("spa_Latn".into())).unwrap();
+    assert_eq!(xliff_recs.len(), 1);
+
+    let md = "# Title\n\n```rust\nlet x = 1;\n```\n\nBody text.";
+    let mut blks = parse_markdown_blocks(md);
+    assert_eq!(blks.iter().filter(|b| b.translatable).count(), 2);
+    blks[0].content = "Titulo".into();
+    assert!(reconstruct_markdown(&blks).contains("```rust"));
+
+    let (is_vtt, mut cues) = parse_subtitles("1\n00:00:01,000 --> 00:00:02,000\nHello\n");
+    assert!(!is_vtt);
+    cues[0].text_lines = vec!["Hola".into()];
+    assert!(render_subtitles(is_vtt, &cues).contains("00:00:01,000 --> 00:00:02,000"));
+
+    assert_eq!(inspect_pair_hygiene("Good text", "Buen texto"), CleaningVerdict::Clean);
+    assert_eq!(inspect_pair_hygiene("Broken <div>html", "Bad"), CleaningVerdict::RejectedHtmlLeakage);
+
+    let bt_ok = validate_back_translation(
+        "El servidor procesa 42 paquetes.",
+        "The server processes 42 packets.",
+        Some("The server processes 42 packets."),
+        ScriptCode::Latn,
+        ScriptCode::Latn,
+        &BackTranslationConfig::default(),
+    );
+    assert_eq!(bt_ok, BackTranslationVerdict::Accepted);
+
+    let dir = tempdir().unwrap();
+    let mut sw = ShardedCorpusWriter::new(dir.path(), "part", 1, 8192).unwrap();
+    sw.write_record(&tmx_recs[0]).unwrap();
+    sw.write_record(&xliff_recs[0]).unwrap();
+    let sm = sw.finish().unwrap();
+    assert_eq!(sm.shards.len(), 2);
+    assert!(audit_corpus_balance(&tmx_recs).distinct_pairs == 1);
 }

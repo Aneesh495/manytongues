@@ -7,8 +7,11 @@ pub mod bt_filter;
 pub mod dedup;
 pub mod io;
 pub mod license;
+pub mod markdown_doc;
 pub mod partition;
+pub mod quality_filter;
 pub mod sharded_writer;
+pub mod srt_vtt;
 pub mod tmx_xliff;
 
 pub use align::{align_documents, filter_parallel_pair, AlignmentConfig, PairFilterOutcome};
@@ -17,8 +20,11 @@ pub use bt_filter::{validate_back_translation, BackTranslationConfig, BackTransl
 pub use dedup::{simhash64, verify_no_split_leakage, Deduplicator, DedupStats};
 pub use io::{read_moses_sharded, read_parallel_jsonl, write_parallel_jsonl, ParallelRecord};
 pub use license::{CorpusLicenseRecord, LicenseLedger, LicensePolicy};
+pub use markdown_doc::{parse_markdown_blocks, reconstruct_markdown, MarkdownBlock, MarkdownBlockKind};
 pub use partition::{
     build_frozen_splits, PartitionConfig, SplitManifest, SplitStats,
 };
+pub use quality_filter::{inspect_pair_hygiene, CleaningVerdict};
 pub use sharded_writer::{ShardMeta, ShardedCorpusManifest, ShardedCorpusWriter};
+pub use srt_vtt::{parse_subtitles, render_subtitles, SubtitleCue};
 pub use tmx_xliff::{parse_tmx_records, parse_xliff_records};
