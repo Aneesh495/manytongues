@@ -2,7 +2,9 @@
 //! matching & jargon file parsing, and document-boundary carryover memory.
 
 pub mod agreement;
+pub mod calque_guard;
 pub mod carryover;
+pub mod context_rerank;
 pub mod detect;
 pub mod domain_policy;
 pub mod error_prop;
@@ -11,7 +13,9 @@ pub mod glossary;
 pub mod graph;
 
 pub use agreement::{audit_contextual_agreement, AgreementAudit, RegisterPolarity};
+pub use calque_guard::{detect_false_friends, rules_for_pair, CalqueAlert, FalseFriendRule};
 pub use carryover::{CarryoverEntry, CarryoverWindow};
+pub use context_rerank::{rerank_with_document_context, ContextRerankResult};
 pub use detect::{detect_language, DetectionCandidate, LanguageDetection};
 pub use domain_policy::{check_domain_policy, policy_for_domain, DomainPolicyRule, PolicyComplianceCheck};
 pub use error_prop::{estimate_pivot_degradation, script_distance_factor, PivotErrorEstimate};

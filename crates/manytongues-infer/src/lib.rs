@@ -4,7 +4,9 @@
 
 pub mod attention_align;
 pub mod beam;
+pub mod beam_constraints;
 pub mod engine;
+pub mod hybrid_decoder;
 pub mod kv_arena;
 pub mod quantize;
 pub mod rescore;
@@ -15,7 +17,9 @@ pub mod weights;
 
 pub use attention_align::{analyze_attention_matrix, AlignmentMatrixReport, AttentionLink};
 pub use beam::{decode_beam, BeamOutput, DecodeStats, StreamDelta};
+pub use beam_constraints::{FsaBeamState, GlossaryConstraintFsa};
 pub use engine::{TranslationEngine, TranslationEngineConfig};
+pub use hybrid_decoder::{select_hybrid_hypothesis, HybridDecodePolicy, HybridSelection};
 pub use kv_arena::{ArenaConfig, ArenaStats, KvArenaTracker};
 pub use quantize::{dequantize_int8, estimate_model_memory, quantize_symmetric_int8, MemoryFootprintReport, QuantizedTensor};
 pub use rescore::{rescore_candidates, RescoreWeights, ScoredCandidate};
