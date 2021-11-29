@@ -8,6 +8,7 @@ license.workspace = true
 manytongues-spec = { path = "../manytongues-spec" }
 manytongues-unicode = { path = "../manytongues-unicode" }
 manytongues-vocab = { path = "../manytongues-vocab" }
+manytongues-corpus = { path = "../manytongues-corpus" }
 manytongues-routing = { path = "../manytongues-routing" }
 manytongues-infer = { path = "../manytongues-infer" }
 manytongues-eval = { path = "../manytongues-eval" }

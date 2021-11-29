@@ -86,6 +86,8 @@ pub fn build_router(state: AppState, web_dir: Option<PathBuf>) -> Router {
         .route("/api/v1/detect", post(detect_handler))
         .route("/api/v1/inspect-script", post(inspect_script_handler))
         .route("/api/v1/diff", post(diff_handler))
+        .route("/api/v1/doc/markdown", post(doc_markdown_handler))
+        .route("/api/v1/doc/subtitles", post(doc_subtitles_handler))
         .route("/api/v1/translate", post(translate_handler))
         .route("/api/v1/translate/stream", post(translate_stream_handler))
         .route("/api/v1/revise", post(revise_handler))
@@ -154,6 +156,66 @@ async fn diff_handler(Json(payload): Json<DiffInput>) -> Json<serde_json::Value>
         "similarity": sim,
         "ops": ops,
     }))
+}
+
+#[derive(Deserialize)]
+struct DocTranslateInput {
+    content: String,
+    source_lang: Option<String>,
+    target_lang: String,
+    #[serde(default)]
+    style: StyleHint,
+    #[serde(default)]
+    glossary: Vec<GlossaryRule>,
+    #[serde(default)]
+    protected_brands: Vec<String>,
+}
+
+async fn doc_markdown_handler(
+    State(state): State<AppState>,
+    Json(payload): Json<DocTranslateInput>,
+) -> std::result::Result<Json<serde_json::Value>, ApiError> {
+    let engine = state.engine.clone();
+    let (translated, blocks) = tokio::task::spawn_blocking(move || {
+        crate::doc_routes::translate_markdown_document(
+            &engine,
+            &payload.content,
+            payload.source_lang,
+            &payload.target_lang,
+            payload.style,
+            &payload.glossary,
+            &payload.protected_brands,
+        )
+    })
+    .await
+    .map_err(|e| ManyTonguesError::new(ErrorCode::IoFailure, format!("Task join: {e}")))??;
+    Ok(Json(serde_json::json!({
+        "translated_markdown": translated,
+        "translated_blocks": blocks,
+    })))
+}
+
+async fn doc_subtitles_handler(
+    State(state): State<AppState>,
+    Json(payload): Json<DocTranslateInput>,
+) -> std::result::Result<Json<serde_json::Value>, ApiError> {
+    let engine = state.engine.clone();
+    let (translated, cues) = tokio::task::spawn_blocking(move || {
+        crate::doc_routes::translate_subtitle_document(
+            &engine,
+            &payload.content,
+            payload.source_lang,
+            &payload.target_lang,
+            &payload.glossary,
+            &payload.protected_brands,
+        )
+    })
+    .await
+    .map_err(|e| ManyTonguesError::new(ErrorCode::IoFailure, format!("Task join: {e}")))??;
+    Ok(Json(serde_json::json!({
+        "translated_subtitles": translated,
+        "translated_cues": cues,
+    })))
 }
 
 async fn capabilities_handler(State(state): State<AppState>) -> Json<serde_json::Value> {

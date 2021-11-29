@@ -3,6 +3,7 @@ import { fetchCapabilities, fetchHealth, fetchMatrix } from "./api";
 import { BatchTab } from "./components/BatchTab";
 import { CorpusExplorerTab } from "./components/CorpusExplorerTab";
 import { DiagnosticsTab } from "./components/DiagnosticsTab";
+import { DocumentStudioTab } from "./components/DocumentStudioTab";
 import { GlossaryTab } from "./components/GlossaryTab";
 import { MatrixTab } from "./components/MatrixTab";
 import { ReviewWorksheetTab } from "./components/ReviewWorksheetTab";
@@ -12,6 +13,7 @@ import type { CapabilityMatrix, GlossaryRule, HealthPayload, LanguageDescriptor 
 
 type TabId =
   | "workbench"
+  | "documents"
   | "glossary"
   | "batch"
   | "matrix"
@@ -84,6 +86,7 @@ export const App: React.FC = () => {
         {(
           [
             ["workbench", "Workbench & Compare"],
+            ["documents", "Markdown & Subtitles"],
             ["glossary", "Glossary & Jargon"],
             ["batch", "Batch Queue"],
             ["matrix", "Language Matrix"],
@@ -111,6 +114,13 @@ export const App: React.FC = () => {
             glossary={glossary}
             protectedBrands={protectedBrands}
             onSetBrands={setProtectedBrands}
+          />
+        )}
+        {tab === "documents" && (
+          <DocumentStudioTab
+            languages={languages}
+            glossary={glossary}
+            protectedBrands={protectedBrands}
           />
         )}
         {tab === "glossary" && <GlossaryTab glossary={glossary} onChange={setGlossary} />}
