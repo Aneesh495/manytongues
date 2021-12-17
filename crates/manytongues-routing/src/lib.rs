@@ -1,6 +1,7 @@
 //! Language auto-detection, directed pair/pivot graph routing, constrained glossary
 //! matching & jargon file parsing, and document-boundary carryover memory.
 
+pub mod abstain;
 pub mod agreement;
 pub mod calque_guard;
 pub mod carryover;
@@ -11,7 +12,9 @@ pub mod error_prop;
 pub mod fuzzy_match;
 pub mod glossary;
 pub mod graph;
+pub mod script_policy;
 
+pub use abstain::{evaluate_abstention, AbstentionDecision};
 pub use agreement::{audit_contextual_agreement, AgreementAudit, RegisterPolarity};
 pub use calque_guard::{detect_false_friends, rules_for_pair, CalqueAlert, FalseFriendRule};
 pub use carryover::{CarryoverEntry, CarryoverWindow};
@@ -25,3 +28,4 @@ pub use glossary::{
     prepare_glossary_substitutions, GlossaryPlan,
 };
 pub use graph::{PairEdge, RouteDecision, RoutingGraph};
+pub use script_policy::{resolve_pair_rendering_policy, PairRenderingPolicy};
