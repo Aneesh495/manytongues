@@ -1,5 +1,7 @@
 //! Unified CLI entrypoint (`manytongues`) wired directly to the ManyTongues domain core.
 
+mod commands;
+
 use std::collections::BTreeMap;
 use std::fs;
 use std::net::SocketAddr;
@@ -154,6 +156,53 @@ enum Commands {
         model: Option<PathBuf>,
         #[arg(long)]
         tm_corpus: Option<PathBuf>,
+        #[arg(long)]
+        out: Option<PathBuf>,
+    },
+    /// Run controlled latency, KV-arena, and memory benchmarks across scripts.
+    Bench {
+        #[arg(long)]
+        vocab: Option<PathBuf>,
+        #[arg(long)]
+        model: Option<PathBuf>,
+        #[arg(long, default_value_t = 3)]
+        iterations: usize,
+        #[arg(long)]
+        out: Option<PathBuf>,
+    },
+    /// Inspect Unicode normalization, bidi runs, graphemes, confusables, and morphology.
+    Inspect {
+        #[arg(long)]
+        text: String,
+        #[arg(long, default_value = "eng_Latn")]
+        lang: String,
+        #[arg(long)]
+        brands: Vec<String>,
+    },
+    /// Extract IBM-1 bilingual lexicons, phrase tables, and false-friend rules.
+    Lexicon {
+        #[arg(long)]
+        corpus: PathBuf,
+        #[arg(long)]
+        source: String,
+        #[arg(long)]
+        target: String,
+        #[arg(long, default_value_t = 1500)]
+        max_pairs: usize,
+        #[arg(long)]
+        out: Option<PathBuf>,
+    },
+    /// Audit memory footprint and symmetric INT8 quantization cosine fidelity.
+    Quantize {
+        #[arg(long)]
+        model: PathBuf,
+    },
+    /// Generate stratified bilingual error review worksheets from an eval report.
+    Review {
+        #[arg(long)]
+        eval_json: PathBuf,
+        #[arg(long, default_value_t = 10)]
+        per_pair: usize,
         #[arg(long)]
         out: Option<PathBuf>,
     },
@@ -813,6 +862,31 @@ async fn run_cli(cli: Cli) -> manytongues_spec::Result<()> {
             println!("{json}");
             Ok(())
         }
+        Commands::Bench {
+            vocab,
+            model,
+            iterations,
+            out,
+        } => {
+            let engine = load_engine(vocab.as_deref(), model.as_deref(), None)?;
+            commands::bench::run_bench_command(&engine, iterations, out)
+        }
+        Commands::Inspect { text, lang, brands } => {
+            commands::inspect::run_inspect_command(&text, &lang, &brands)
+        }
+        Commands::Lexicon {
+            corpus,
+            source,
+            target,
+            max_pairs,
+            out,
+        } => commands::lexicon::run_lexicon_command(corpus, &source, &target, max_pairs, out),
+        Commands::Quantize { model } => commands::quantize::run_quantize_command(model),
+        Commands::Review {
+            eval_json,
+            per_pair,
+            out,
+        } => commands::review::run_review_command(eval_json, per_pair, out),
     }
 }
 
