@@ -5,18 +5,23 @@ import { CorpusExplorerTab } from "./components/CorpusExplorerTab";
 import { DiagnosticsTab } from "./components/DiagnosticsTab";
 import { DocumentStudioTab } from "./components/DocumentStudioTab";
 import { GlossaryTab } from "./components/GlossaryTab";
+import { LexiconExplorerTab } from "./components/LexiconExplorerTab";
 import { MatrixTab } from "./components/MatrixTab";
+import { PipelineTopologyTab } from "./components/PipelineTopologyTab";
 import { ReviewWorksheetTab } from "./components/ReviewWorksheetTab";
 import { ScriptLabTab } from "./components/ScriptLabTab";
 import { WorkbenchTab } from "./components/WorkbenchTab";
+import { usePersistentState } from "./hooks/usePersistentState";
 import type { CapabilityMatrix, GlossaryRule, HealthPayload, LanguageDescriptor } from "./types";
 
 type TabId =
   | "workbench"
   | "documents"
   | "glossary"
+  | "lexicon"
   | "batch"
   | "matrix"
+  | "topology"
   | "scriptlab"
   | "corpus"
   | "review"
@@ -27,7 +32,7 @@ export const App: React.FC = () => {
   const [health, setHealth] = useState<HealthPayload | null>(null);
   const [languages, setLanguages] = useState<LanguageDescriptor[]>([]);
   const [matrix, setMatrix] = useState<CapabilityMatrix | null>(null);
-  const [glossary, setGlossary] = useState<GlossaryRule[]>([
+  const [glossary, setGlossary] = usePersistentState<GlossaryRule[]>("mt_glossary_v1", [
     {
       id: "default_1",
       source_term: "latency budget",
@@ -47,7 +52,10 @@ export const App: React.FC = () => {
       protected_brand: false,
     },
   ]);
-  const [protectedBrands, setProtectedBrands] = useState<string[]>(["NovaCore"]);
+  const [protectedBrands, setProtectedBrands] = usePersistentState<string[]>(
+    "mt_brands_v1",
+    ["NovaCore"]
+  );
 
   useEffect(() => {
     fetchHealth().then(setHealth).catch(() => null);
@@ -88,8 +96,10 @@ export const App: React.FC = () => {
             ["workbench", "Workbench & Compare"],
             ["documents", "Markdown & Subtitles"],
             ["glossary", "Glossary & Jargon"],
+            ["lexicon", "Lexicon & Traps"],
             ["batch", "Batch Queue"],
             ["matrix", "Language Matrix"],
+            ["topology", "Route Topology"],
             ["scriptlab", "Script & Bidi Lab"],
             ["corpus", "Languages & Corpus"],
             ["review", "Bilingual Review"],
@@ -124,6 +134,7 @@ export const App: React.FC = () => {
           />
         )}
         {tab === "glossary" && <GlossaryTab glossary={glossary} onChange={setGlossary} />}
+        {tab === "lexicon" && <LexiconExplorerTab />}
         {tab === "batch" && (
           <BatchTab
             languages={languages}
@@ -132,6 +143,7 @@ export const App: React.FC = () => {
           />
         )}
         {tab === "matrix" && <MatrixTab matrix={matrix} />}
+        {tab === "topology" && <PipelineTopologyTab languages={languages} />}
         {tab === "scriptlab" && <ScriptLabTab protectedBrands={protectedBrands} />}
         {tab === "corpus" && <CorpusExplorerTab languages={languages} />}
         {tab === "review" && <ReviewWorksheetTab languages={languages} />}

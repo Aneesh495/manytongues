@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { exportUrl, reviseSegment, translateStream, translateText } from "../api";
+import { AlignmentHeatmap } from "./AlignmentHeatmap";
 import { RevisionDiffViewer } from "./RevisionDiffViewer";
 import type {
   DomainHint,
@@ -393,6 +394,7 @@ export const WorkbenchTab: React.FC<Props> = ({
                       ))}
                     </div>
                   )}
+                  <AlignmentHeatmap segment={seg} />
                 </div>
               </div>
             ))}

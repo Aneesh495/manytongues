@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import type { GlossaryRule, LanguageDescriptor } from "../types";
+import { downloadTextBlob, parseClientSrt } from "../utils/parsers";
 
 interface Props {
   languages: LanguageDescriptor[];
@@ -156,10 +157,29 @@ export const DocumentStudioTab: React.FC<Props> = ({
         </div>
 
         <div className="action-bar">
-          <span className="muted">{countInfo}</span>
-          <button type="submit" className="btn-primary" disabled={loading}>
-            {loading ? "Translating Document..." : "Translate Document"}
-          </button>
+          <span className="muted">
+            {countInfo}
+            {docType === "subtitles" ? ` (Parsed ${parseClientSrt(inputDoc).length} cues)` : ""}
+          </span>
+          <div className="export-row">
+            {outputDoc && (
+              <button
+                type="button"
+                className="btn-secondary"
+                onClick={() =>
+                  downloadTextBlob(
+                    docType === "markdown" ? "translated.md" : "translated.srt",
+                    outputDoc
+                  )
+                }
+              >
+                Download Output
+              </button>
+            )}
+            <button type="submit" className="btn-primary" disabled={loading}>
+              {loading ? "Translating Document..." : "Translate Document"}
+            </button>
+          </div>
         </div>
       </form>
 
