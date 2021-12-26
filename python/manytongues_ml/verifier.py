@@ -172,11 +172,20 @@ def run_acceptance_campaign(
         "provenance_revisions": [],
         "bundle_sha256": "",
     }
-    raw_no_sha = json.dumps(bundle, separators=(",", ":")).encode("utf-8")
-    bundle["bundle_sha256"] = hashlib.sha256(raw_no_sha).hexdigest()
 
     bundle_path = ev_dir / "evidence_bundle.json"
     bundle_path.write_text(json.dumps(bundle, indent=2), encoding="utf-8")
+
+    # Seal bundle with Rust canonical serde_json SHA-256 digest
+    subprocess.run(
+        [
+            str(rust_bin),
+            "seal-evidence",
+            "--bundle",
+            str(bundle_path),
+        ],
+        check=True,
+    )
 
     # Run Rust independent verifier + 5 semantic negative controls
     verify_out = ev_dir / "verification_report.json"

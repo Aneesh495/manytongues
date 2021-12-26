@@ -206,6 +206,13 @@ enum Commands {
         #[arg(long)]
         out: Option<PathBuf>,
     },
+    /// Seal a draft EvidenceBundle JSON file with its canonical Rust SHA-256 digest.
+    SealEvidence {
+        #[arg(long)]
+        bundle: PathBuf,
+        #[arg(long)]
+        out: Option<PathBuf>,
+    },
 }
 
 #[derive(Subcommand)]
@@ -887,6 +894,9 @@ async fn run_cli(cli: Cli) -> manytongues_spec::Result<()> {
             per_pair,
             out,
         } => commands::review::run_review_command(eval_json, per_pair, out),
+        Commands::SealEvidence { bundle, out } => {
+            commands::seal::run_seal_evidence_command(bundle, out)
+        }
     }
 }
 
