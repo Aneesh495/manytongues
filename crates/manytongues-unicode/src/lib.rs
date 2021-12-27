@@ -9,9 +9,11 @@ pub mod grapheme;
 pub mod locale_format;
 pub mod morphology;
 pub mod normalize;
+pub mod orthography_repair;
 pub mod placeholders;
 pub mod punctuation;
 pub mod script;
+pub mod script_profiles;
 pub mod script_tables;
 pub mod translit;
 pub mod translit_rev;
@@ -24,6 +26,7 @@ pub use grapheme::{grapheme_count, grapheme_slices, truncate_graphemes, Grapheme
 pub use locale_format::{convert_numerals, format_quantity_for_locale, NumeralPolicy};
 pub use morphology::{analyze_word_morphology, split_german_compound, MorphAnalysis};
 pub use normalize::{normalize_for_script, normalize_text, NormalizationForm};
+pub use orthography_repair::{repair_clitic_spacing, repair_spacing_punctuation, OrthographyRepairReport};
 pub use placeholders::{
     extract_placeholders, rehydrate_placeholders, verify_placeholder_integrity, ExtractionOutput,
     PlaceholderIntegrityReport, PlaceholderMap,
@@ -31,6 +34,10 @@ pub use placeholders::{
 pub use punctuation::{localize_punctuation, PunctuationPolicy};
 pub use script::{
     classify_char_script, profile_scripts, segment_code_switch, split_sentences, ScriptProfileSummary,
+};
+pub use script_profiles::{
+    audit_orthographic_compliance, normalize_language_numerals, orthographic_profile,
+    OrthographicComplianceReport, OrthographicProfile,
 };
 pub use script_tables::{script_typographic_spec, ScriptTypographicSpec};
 pub use translit::{apply_transliteration_policy, transliterate_to_latin, transliterate_latin_to_script};
