@@ -3,6 +3,7 @@
 //! tokenization/lexicon evaluation.
 
 pub mod bpe;
+pub mod bpe_trainer_v2;
 pub mod coverage;
 pub mod eval;
 pub mod ibm1;
@@ -11,10 +12,12 @@ pub mod phrase_table;
 pub mod serialize;
 pub mod specials;
 pub mod subword_reg;
+pub mod tokenizer_bench;
 pub mod trie;
 pub mod unigram;
 
 pub use bpe::{BpeMergeRule, BpeModel};
+pub use bpe_trainer_v2::{ByteBpeMerge, ByteLevelBpeModel};
 pub use coverage::{analyze_vocab_health, VocabHealthReport};
 pub use eval::{evaluate_tokenization, LanguageTokenStats, LexiconCoverageReport, TokenizationEvalReport};
 pub use ibm1::{extract_symmetrized_lexicon, IbmModel1, LexiconEntry};
@@ -23,5 +26,6 @@ pub use phrase_table::{extract_phrase_table, symmetrize_alignments, PhraseEntry}
 pub use serialize::{load_vocab_file, save_vocab_file, VOCAB_SCHEMA_VERSION};
 pub use specials::{ControlTokenSet, SpecialIds, SPECIAL_BYTE_OFFSET};
 pub use subword_reg::sample_subword_regularization;
+pub use tokenizer_bench::{benchmark_tokenizers, ScriptTokenizerMetrics, TokenizerBenchmarkReport};
 pub use trie::SubwordTrie;
 pub use unigram::{TrainerConfig, UnigramPiece, UnigramVocab};
