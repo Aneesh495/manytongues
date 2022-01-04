@@ -7,11 +7,13 @@ pub mod calque_guard;
 pub mod carryover;
 pub mod context_rerank;
 pub mod detect;
+pub mod discourse_rules;
 pub mod domain_policy;
 pub mod error_prop;
 pub mod fuzzy_match;
 pub mod glossary;
 pub mod graph;
+pub mod route_explainer;
 pub mod script_policy;
 
 pub use abstain::{evaluate_abstention, AbstentionDecision};
@@ -20,6 +22,10 @@ pub use calque_guard::{detect_false_friends, rules_for_pair, CalqueAlert, FalseF
 pub use carryover::{CarryoverEntry, CarryoverWindow};
 pub use context_rerank::{rerank_with_document_context, ContextRerankResult};
 pub use detect::{detect_language, DetectionCandidate, LanguageDetection};
+pub use discourse_rules::{
+    audit_document_register_continuity, inspect_discourse_register, DiscourseRegisterReport,
+    PronounRegister,
+};
 pub use domain_policy::{check_domain_policy, policy_for_domain, DomainPolicyRule, PolicyComplianceCheck};
 pub use error_prop::{estimate_pivot_degradation, script_distance_factor, PivotErrorEstimate};
 pub use fuzzy_match::{compute_word_diff, normalized_token_similarity, DiffOpKind, DiffSegmentOp};
@@ -28,4 +34,5 @@ pub use glossary::{
     prepare_glossary_substitutions, GlossaryPlan,
 };
 pub use graph::{PairEdge, RouteDecision, RoutingGraph};
+pub use route_explainer::{explain_route_decision, RouteExplanation};
 pub use script_policy::{resolve_pair_rendering_policy, PairRenderingPolicy};
