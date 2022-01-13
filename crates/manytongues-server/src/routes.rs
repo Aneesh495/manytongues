@@ -28,7 +28,10 @@ use tower_http::services::ServeDir;
 use uuid::Uuid;
 
 use crate::export::render_export;
+use crate::glossary_api::{validate_glossary_rules, ValidateGlossaryRequest};
+use crate::metrics_prom::render_prometheus_metrics;
 use crate::rate_limit::ConcurrencyGuard;
+use crate::session_api::summarize_translation_sessions;
 use crate::store::{BatchJobRecord, JobStatus, TranslationStore};
 use crate::telemetry::ServerTelemetry;
 
@@ -81,6 +84,9 @@ pub fn build_router(state: AppState, web_dir: Option<PathBuf>) -> Router {
     let api = Router::new()
         .route("/api/v1/health", get(health_handler))
         .route("/api/v1/telemetry", get(telemetry_handler))
+        .route("/metrics", get(prometheus_metrics_handler))
+        .route("/api/v1/sessions", get(sessions_handler))
+        .route("/api/v1/glossary/validate", post(validate_glossary_handler))
         .route("/api/v1/capabilities", get(capabilities_handler))
         .route("/api/v1/matrix", get(matrix_handler))
         .route("/api/v1/detect", post(detect_handler))
@@ -688,4 +694,44 @@ async fn export_handler(
         body,
     )
         .into_response())
+}
+
+async fn prometheus_metrics_handler(State(state): State<AppState>) -> Response {
+    let snap = state.telemetry.snapshot();
+    let body = render_prometheus_metrics(
+        &snap,
+        &state.engine.model.header.model_id,
+        state.engine.vocab.vocab_size,
+        state.engine.tm.entry_count(),
+    );
+    (
+        StatusCode::OK,
+        [(header::CONTENT_TYPE, "text/plain; version=0.0.4; charset=utf-8")],
+        body,
+    )
+        .into_response()
+}
+
+async fn validate_glossary_handler(
+    Json(payload): Json<ValidateGlossaryRequest>,
+) -> impl IntoResponse {
+    Json(validate_glossary_rules(&payload.rules))
+}
+
+#[derive(Deserialize)]
+struct SessionsQuery {
+    #[serde(default = "default_sessions_limit")]
+    limit: usize,
+}
+
+fn default_sessions_limit() -> usize {
+    25
+}
+
+async fn sessions_handler(
+    State(state): State<AppState>,
+    Query(q): Query<SessionsQuery>,
+) -> std::result::Result<impl IntoResponse, ApiError> {
+    let rows = state.store.list_recent_translations(q.limit)?;
+    Ok(Json(summarize_translation_sessions(&rows)))
 }

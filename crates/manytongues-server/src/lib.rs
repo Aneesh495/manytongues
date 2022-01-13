@@ -3,14 +3,20 @@
 
 pub mod doc_routes;
 pub mod export;
+pub mod glossary_api;
+pub mod metrics_prom;
 pub mod rate_limit;
 pub mod routes;
+pub mod session_api;
 pub mod store;
 pub mod telemetry;
 
 pub use doc_routes::{translate_markdown_document, translate_subtitle_document};
 pub use export::render_export;
+pub use glossary_api::{validate_glossary_rules, GlossaryConflict, ValidateGlossaryRequest, ValidateGlossaryResponse};
+pub use metrics_prom::{render_prometheus_metrics, RuntimeMetricsSummary};
 pub use rate_limit::{ConcurrencyGuard, Permit};
 pub use routes::{build_router, AppState};
+pub use session_api::{summarize_translation_sessions, SessionHistoryResponse, SessionSummaryItem};
 pub use store::{BatchJobRecord, JobStatus, TranslationStore};
 pub use telemetry::{ServerTelemetry, TelemetrySnapshot};

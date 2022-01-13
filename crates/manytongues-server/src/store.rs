@@ -307,4 +307,27 @@ impl TranslationStore {
             segments,
         ))
     }
+
+    pub fn list_recent_translations(&self, limit: usize) -> Result<Vec<TranslationResult>> {
+        let conn = self.conn.lock().unwrap();
+        let mut stmt = conn
+            .prepare("SELECT payload_json FROM translations ORDER BY created_at DESC LIMIT ?1")
+            .map_err(|e| ManyTonguesError::new(ErrorCode::IoFailure, format!("Prepare: {e}")))?;
+        let mut rows = stmt
+            .query(params![limit.clamp(1, 200) as i64])
+            .map_err(|e| ManyTonguesError::new(ErrorCode::IoFailure, format!("Query: {e}")))?;
+        let mut out = Vec::new();
+        while let Some(row) = rows
+            .next()
+            .map_err(|e| ManyTonguesError::new(ErrorCode::IoFailure, format!("Row: {e}")))?
+        {
+            let json: String = row.get(0).map_err(|e| {
+                ManyTonguesError::new(ErrorCode::IoFailure, format!("Col: {e}"))
+            })?;
+            if let Ok(parsed) = serde_json::from_str::<TranslationResult>(&json) {
+                out.push(parsed);
+            }
+        }
+        Ok(out)
+    }
 }
