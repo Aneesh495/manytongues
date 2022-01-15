@@ -213,6 +213,28 @@ enum Commands {
         #[arg(long)]
         out: Option<PathBuf>,
     },
+    /// Run deterministic runtime and domain invariant checks.
+    AuditInvariants {
+        #[arg(long)]
+        vocab: Option<PathBuf>,
+        #[arg(long)]
+        model: Option<PathBuf>,
+        #[arg(long)]
+        out: Option<PathBuf>,
+    },
+    /// Audit Unicode script purity, confusables, and punctuation compliance on corpus or text.
+    AuditScript {
+        #[arg(long)]
+        corpus: Option<PathBuf>,
+        #[arg(long)]
+        text: Option<String>,
+        #[arg(long, default_value = "eng_Latn")]
+        lang: String,
+        #[arg(long, default_value_t = 2000)]
+        limit: usize,
+        #[arg(long)]
+        out: Option<PathBuf>,
+    },
 }
 
 #[derive(Subcommand)]
@@ -897,6 +919,16 @@ async fn run_cli(cli: Cli) -> manytongues_spec::Result<()> {
         Commands::SealEvidence { bundle, out } => {
             commands::seal::run_seal_evidence_command(bundle, out)
         }
+        Commands::AuditInvariants { vocab, model, out } => {
+            commands::invariants::run_audit_invariants_command(vocab, model, out)
+        }
+        Commands::AuditScript {
+            corpus,
+            text,
+            lang,
+            limit,
+            out,
+        } => commands::audit_script::run_audit_script_command(corpus, text, lang, limit, out),
     }
 }
 
