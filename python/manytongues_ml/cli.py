@@ -11,7 +11,10 @@ import sys
 import torch
 
 from manytongues_ml.corpus import ingest_opus_corpora
+from manytongues_ml.error_analysis import analyze_error_slices
 from manytongues_ml.eval_suite import run_comparison_suite
+from manytongues_ml.gui_probe import run_gui_and_api_probe
+from manytongues_ml.matrix_builder import build_capability_matrix_summary
 from manytongues_ml.train import run_training_campaign
 from manytongues_ml.verifier import run_acceptance_campaign
 
@@ -54,6 +57,19 @@ def main(argv: list[str] | None = None) -> int:
     p_acc.add_argument("--run-id", required=True)
     p_acc.add_argument("--profile", default="release", choices=["demo", "release"])
 
+    p_err = sub.add_parser("error-analysis")
+    p_err.add_argument("--eval-json", type=pathlib.Path, required=True)
+    p_err.add_argument("--out-json", type=pathlib.Path, required=True)
+    p_err.add_argument("--out-md", type=pathlib.Path, required=True)
+
+    p_mat = sub.add_parser("build-matrix")
+    p_mat.add_argument("--evidence-dir", type=pathlib.Path, required=True)
+    p_mat.add_argument("--out-md", type=pathlib.Path, required=True)
+
+    p_gui = sub.add_parser("gui-probe")
+    p_gui.add_argument("--url", default="http://127.0.0.1:8791")
+    p_gui.add_argument("--out", type=pathlib.Path, required=True)
+
     args = parser.parse_args(argv)
     rust_bin = _resolve_rust_bin()
 
@@ -89,6 +105,22 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "acceptance":
         res = run_acceptance_campaign(args.run_id, args.profile, rust_bin)
         print(json.dumps({"run_id": res["run_id"], "verified": res["verification_report"]["verification"]["verified"]}, indent=2))
+        return 0
+
+    if args.cmd == "error-analysis":
+        payload = json.loads(args.eval_json.read_text(encoding="utf-8"))
+        rep = analyze_error_slices(payload.get("examples", []), out_json=args.out_json, out_md=args.out_md)
+        print(json.dumps({"total_examples": rep["total_examples"], "worst": len(rep["worst_residuals"])}, indent=2))
+        return 0
+
+    if args.cmd == "build-matrix":
+        summary = build_capability_matrix_summary(args.evidence_dir, out_md=args.out_md)
+        print(json.dumps({"total_cells": summary["total_matrix_cells"], "evaluated": summary["evaluated_pair_count"]}, indent=2))
+        return 0
+
+    if args.cmd == "gui-probe":
+        probe = run_gui_and_api_probe(args.url, out_json=args.out)
+        print(json.dumps({"passed": probe["passed"], "checks": list(probe["checks"].keys())}, indent=2))
         return 0
 
     return 1

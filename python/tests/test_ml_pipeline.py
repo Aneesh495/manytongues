@@ -4,6 +4,8 @@ import sys
 
 import torch
 
+from manytongues_ml.beam_py import beam_search_decode
+from manytongues_ml.error_analysis import analyze_error_slices
 from manytongues_ml.model import ManyTonguesTransformer, ModelConfig, export_mtw
 from manytongues_ml.vocab import UnigramTokenizer, load_vocab
 
@@ -41,3 +43,54 @@ def test_python_rust_vocab_and_mtw_roundtrip(tmp_path: pathlib.Path) -> None:
             text=True,
         )
         assert sha in proc.stdout
+
+
+def test_beam_search_decode_and_error_slices() -> None:
+    cfg = ModelConfig(
+        seed=11,
+        d_model=32,
+        n_heads=4,
+        n_encoder_layers=2,
+        n_decoder_layers=2,
+        d_ff=64,
+        vocab_size=256,
+        total_steps=4,
+        batch_size=2,
+    )
+    model = ManyTonguesTransformer(cfg)
+    src = torch.randint(6, 100, (2, 7))
+    beam_res = beam_search_decode(
+        model,
+        src,
+        bos_prefix=[2],
+        eos_id=3,
+        beam_size=2,
+        max_steps=8,
+        length_penalty=0.75,
+        no_repeat_ngram_size=3,
+    )
+    assert len(beam_res.best_sequences) == 2
+    assert len(beam_res.traces) == 2
+    assert all(0.0 < c <= 1.0 for c in beam_res.confidences)
+
+    sample_examples = [
+        {
+            "id": "ex1",
+            "source_lang": "eng_Latn",
+            "target_lang": "fra_Latn",
+            "source_text": "NovaCore reduces latency by 34.5%",
+            "hypothesis_text": "NovaCore réduit la latence de 34.5%",
+            "reference_text": "NovaCore réduit la latence de 34.5%",
+        },
+        {
+            "id": "ex2",
+            "source_lang": "fra_Latn",
+            "target_lang": "rus_Cyrl",
+            "source_text": "All 12 partitions run smoothly without drift across endpoints",
+            "hypothesis_text": "Все 12 разделов работают",
+            "reference_text": "Все 12 разделов работают плавно",
+        },
+    ]
+    slices = analyze_error_slices(sample_examples)
+    assert slices["total_examples"] == 2
+    assert len(slices["by_script_pair"]) == 2
