@@ -1,12 +1,18 @@
 //! Domain contracts, versioned language and script registries, configuration validation,
 //! and typed error definitions for the ManyTongues translation runtime.
 
+pub mod audit_policy;
+pub mod benchmark_spec;
 pub mod config;
 pub mod contracts;
 pub mod error;
 pub mod policy;
+pub mod quota;
 pub mod registry;
 pub mod telemetry;
+
+pub use audit_policy::{AcceptancePolicySuite, GateAuditOutcome, GateRequirementSpec};
+pub use benchmark_spec::{standard_benchmark_suite, BenchmarkProbeCase, BenchmarkSuiteSpec};
 
 pub use config::{
     RuntimeConfig, StorageLimits, TrainingConfig, CONFIG_SCHEMA_VERSION, DEFAULT_MAX_STORAGE_BYTES,
@@ -19,6 +25,7 @@ pub use contracts::{
 };
 pub use error::{ErrorCode, ManyTonguesError, Result};
 pub use policy::{DeploymentMode, DeploymentPolicy, POLICY_SCHEMA_VERSION};
+pub use quota::{QuotaTier, ResourceQuotaSpec};
 pub use registry::{
     LanguageDescriptor, LanguageId, LanguageRegistry, ResourceTrajectory, ScriptCode,
     ScriptDirection, ScriptProfile, TransliterationPolicy, REGISTRY_SCHEMA_VERSION,
