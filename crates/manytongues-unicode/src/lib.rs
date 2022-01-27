@@ -1,11 +1,14 @@
 //! Unicode normalization (UAX #15), script classification, code-switch span segmentation,
 //! reversible numeric/brand/entity placeholders, bidi isolation, confusables, and transliteration.
 
+pub mod arabic_shaping;
 pub mod bidi;
+pub mod bidi_rules;
 pub mod casing;
 pub mod confusables;
 pub mod diacritics;
 pub mod grapheme;
+pub mod indic_syllables;
 pub mod locale_format;
 pub mod morphology;
 pub mod normalize;
@@ -18,11 +21,21 @@ pub mod script_tables;
 pub mod translit;
 pub mod translit_rev;
 
+pub use arabic_shaping::{
+    analyze_arabic_contextual_forms, audit_arabic_shaping, classify_arabic_joining,
+    fold_presentation_forms_basic, ArabicJoiningType, ArabicShapingAudit, ArabicShapingToken,
+    ContextualForm,
+};
 pub use bidi::{analyze_bidi_runs, classify_bidi_char, strip_bidi_controls, wrap_bidi_isolates, BidiClass, BidiRun};
+pub use bidi_rules::{audit_bidi_balance, bidi_mirrored_pair, repair_bidi_isolates, BidiBalanceReport};
 pub use casing::{apply_target_casing, normalize_greek_final_sigma};
 pub use confusables::{confusable_char_skeleton, detect_confusables, skeleton_fold, ConfusableFinding};
 pub use diacritics::strip_diacritics_for_lookup;
 pub use grapheme::{grapheme_count, grapheme_slices, truncate_graphemes, GraphemeSlice};
+pub use indic_syllables::{
+    audit_indic_orthography, classify_devanagari_char, segment_devanagari_aksharas,
+    DevanagariCharRole, DevanagariSyllable, IndicOrthographyAudit,
+};
 pub use locale_format::{convert_numerals, format_quantity_for_locale, NumeralPolicy};
 pub use morphology::{analyze_word_morphology, split_german_compound, MorphAnalysis};
 pub use normalize::{normalize_for_script, normalize_text, NormalizationForm};
