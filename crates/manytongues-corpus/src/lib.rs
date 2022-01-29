@@ -3,6 +3,7 @@
 
 pub mod align;
 pub mod audit;
+pub mod backtranslation_sim;
 pub mod bt_filter;
 pub mod corpus_stats;
 pub mod curriculum;
@@ -10,7 +11,9 @@ pub mod dedup;
 pub mod domain_classifier;
 pub mod io;
 pub mod license;
+pub mod license_audit;
 pub mod markdown_doc;
+pub mod parallel_validator;
 pub mod partition;
 pub mod quality_filter;
 pub mod sgml_flores;
@@ -21,6 +24,9 @@ pub mod tmx_xliff;
 
 pub use align::{align_documents, filter_parallel_pair, AlignmentConfig, PairFilterOutcome};
 pub use audit::{audit_corpus_balance, CorpusAuditReport};
+pub use backtranslation_sim::{
+    filter_bt_batch, score_bt_roundtrip, BtCycleBatchSummary, BtCycleScore,
+};
 pub use bt_filter::{validate_back_translation, BackTranslationConfig, BackTranslationVerdict};
 pub use corpus_stats::{compute_corpus_stats, CorpusStatsReport};
 pub use curriculum::{difficulty_score, sort_by_curriculum};
@@ -28,7 +34,11 @@ pub use dedup::{simhash64, verify_no_split_leakage, Deduplicator, DedupStats};
 pub use domain_classifier::{classify_domain, DomainClassification};
 pub use io::{read_moses_sharded, read_parallel_jsonl, write_parallel_jsonl, ParallelRecord};
 pub use license::{CorpusLicenseRecord, LicenseLedger, LicensePolicy};
+pub use license_audit::{classify_license_spdx, enforce_rights_cleared_corpus, LicenseAuditReport, LicenseStatus};
 pub use markdown_doc::{parse_markdown_blocks, reconstruct_markdown, MarkdownBlock, MarkdownBlockKind};
+pub use parallel_validator::{
+    sanitize_parallel_text, validate_and_sanitize_corpus, ValidationSummary,
+};
 pub use partition::{
     build_frozen_splits, PartitionConfig, SplitManifest, SplitStats,
 };
