@@ -13,8 +13,10 @@ pub mod error_prop;
 pub mod fuzzy_match;
 pub mod glossary;
 pub mod graph;
+pub mod pivot_planner;
 pub mod route_explainer;
 pub mod script_policy;
+pub mod terminology_match;
 
 pub use abstain::{evaluate_abstention, AbstentionDecision};
 pub use agreement::{audit_contextual_agreement, AgreementAudit, RegisterPolarity};
@@ -34,5 +36,7 @@ pub use glossary::{
     prepare_glossary_substitutions, GlossaryPlan,
 };
 pub use graph::{PairEdge, RouteDecision, RoutingGraph};
+pub use pivot_planner::{rank_candidate_routes, CandidateRoutePath};
 pub use route_explainer::{explain_route_decision, RouteExplanation};
 pub use script_policy::{resolve_pair_rendering_policy, PairRenderingPolicy};
+pub use terminology_match::{match_glossary_with_morphology, MorphologyGlossaryHit};
