@@ -4,12 +4,15 @@
 
 pub mod bootstrap;
 pub mod breakdown;
+pub mod calibration_plot;
 pub mod comet_proxy;
 pub mod domain_eval;
 pub mod drift_report;
+pub mod fairness_audit;
 pub mod gate_runner;
 pub mod human_eval;
 pub mod latency_bench;
+pub mod latency_profiler;
 pub mod metrics;
 pub mod qe;
 pub mod qe_features;
@@ -22,14 +25,17 @@ pub mod verifier;
 
 pub use bootstrap::{paired_bootstrap_chrf, BootstrapComparison};
 pub use breakdown::{compute_granular_breakdown, BucketMetrics, GranularBreakdownReport};
+pub use calibration_plot::{render_comparison_svg, render_reliability_svg};
 pub use comet_proxy::{compute_composite_mt_score, CompositeScoreBreakdown};
 pub use domain_eval::{
     canonical_domain_label, compute_domain_and_script_eval, DomainBucketSummary, DomainEvalReport,
 };
 pub use drift_report::{compute_seed_drift, SeedDriftSummary};
+pub use fairness_audit::{audit_cross_script_fairness, CrossScriptFairnessReport, ScriptParitySummary};
 pub use gate_runner::evaluate_acceptance_gates;
 pub use human_eval::{cohens_kappa, generate_review_worksheet, FluencyRating, ReviewWorksheetItem};
 pub use latency_bench::{summarize_latency, LatencySummary};
+pub use latency_profiler::{profile_latency_distribution, LatencyProfileReport};
 pub use metrics::{
     compute_chrf_pp, compute_corpus_bleu, compute_numeric_preservation, compute_sentence_bleu,
     compute_ter, CorpusScoreSummary,
