@@ -1,5 +1,6 @@
 import React from "react";
 import { CalibrationDashboard } from "./CalibrationDashboard";
+import { LatencyGauge } from "./LatencyGauge";
 import type { CapabilityMatrix, HealthPayload } from "../types";
 
 interface Props {
@@ -73,6 +74,7 @@ export const DiagnosticsTab: React.FC<Props> = ({ health, matrix }) => {
 
       <h3>Bilingual Error Review Taxonomy</h3>
       <CalibrationDashboard />
+      <LatencyGauge />
       <table className="data-table">
         <thead>
           <tr>

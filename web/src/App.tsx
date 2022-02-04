@@ -10,6 +10,7 @@ import { MatrixTab } from "./components/MatrixTab";
 import { PipelineTopologyTab } from "./components/PipelineTopologyTab";
 import { ReviewWorksheetTab } from "./components/ReviewWorksheetTab";
 import { ScriptLabTab } from "./components/ScriptLabTab";
+import { SessionHistoryTab } from "./components/SessionHistoryTab";
 import { WorkbenchTab } from "./components/WorkbenchTab";
 import { usePersistentState } from "./hooks/usePersistentState";
 import type { CapabilityMatrix, GlossaryRule, HealthPayload, LanguageDescriptor } from "./types";
@@ -25,6 +26,7 @@ type TabId =
   | "scriptlab"
   | "corpus"
   | "review"
+  | "sessions"
   | "diagnostics";
 
 export const App: React.FC = () => {
@@ -103,6 +105,7 @@ export const App: React.FC = () => {
             ["scriptlab", "Script & Bidi Lab"],
             ["corpus", "Languages & Corpus"],
             ["review", "Bilingual Review"],
+            ["sessions", "Sessions & Audit"],
             ["diagnostics", "Diagnostics & Taxonomy"],
           ] as [TabId, string][]
         ).map(([id, label]) => (
@@ -147,6 +150,7 @@ export const App: React.FC = () => {
         {tab === "scriptlab" && <ScriptLabTab protectedBrands={protectedBrands} />}
         {tab === "corpus" && <CorpusExplorerTab languages={languages} />}
         {tab === "review" && <ReviewWorksheetTab languages={languages} />}
+        {tab === "sessions" && <SessionHistoryTab glossary={glossary} />}
         {tab === "diagnostics" && <DiagnosticsTab health={health} matrix={matrix} />}
       </main>
     </div>

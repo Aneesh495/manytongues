@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { getLocaleFormatSpec, previewLocalizedDigits } from "../utils/icu_rules";
 
 interface SpanItem {
   text: string;
@@ -35,8 +36,10 @@ export const ScriptLabTab: React.FC<{ protectedBrands: string[] }> = ({ protecte
   const [sample, setSample] = useState(
     "Deploy NоvaCore v2.4 across Αθήνα, Москва, दिल्ली (परिवर्तनशील नहीं), and مرحبا 2026!"
   );
+  const [previewLocale, setPreviewLocale] = useState("arb_Arab");
   const [result, setResult] = useState<ScriptInspectResult | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const icuSpec = getLocaleFormatSpec(previewLocale);
 
   async function inspect() {
     setError(null);
@@ -131,6 +134,25 @@ export const ScriptLabTab: React.FC<{ protectedBrands: string[] }> = ({ protecte
           </div>
         </div>
       )}
+
+      <div className="output-card" style={{ marginTop: "1rem" }}>
+        <div className="panel-head">
+          <h3>ICU Orthography & Native Digit Rule Preview</h3>
+          <select value={previewLocale} onChange={(e) => setPreviewLocale(e.target.value)}>
+            <option value="eng_Latn">eng_Latn (English)</option>
+            <option value="fra_Latn">fra_Latn (French)</option>
+            <option value="spa_Latn">spa_Latn (Spanish)</option>
+            <option value="deu_Latn">deu_Latn (German)</option>
+            <option value="arb_Arab">arb_Arab (Arabic)</option>
+            <option value="hin_Deva">hin_Deva (Hindi)</option>
+          </select>
+        </div>
+        <p className="muted">
+          Quotes: <code>{icuSpec.openQuote}...{icuSpec.closeQuote}</code> | Decimal:{" "}
+          <code>{icuSpec.decimalSeparator}</code> | Native numerals sample:{" "}
+          <span dir="auto">{previewLocalizedDigits(sample, previewLocale)}</span>
+        </p>
+      </div>
     </div>
   );
 };

@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import { exportUrl, reviseSegment, translateStream, translateText } from "../api";
 import { AlignmentHeatmap } from "./AlignmentHeatmap";
 import { RevisionDiffViewer } from "./RevisionDiffViewer";
+import { downloadTextBlob } from "../utils/parsers";
+import { buildClientTmxDocument, buildXliff12Document } from "../utils/tmx_export";
 import type {
   DomainHint,
   ExportFormat,
@@ -264,6 +266,32 @@ export const WorkbenchTab: React.FC<Props> = ({
                   Export {fmt.toUpperCase()}
                 </button>
               ))}
+              <button
+                type="button"
+                className="btn-ghost"
+                onClick={() =>
+                  downloadTextBlob(
+                    `manytongues-${result.request_id.slice(0, 8)}.xliff`,
+                    buildXliff12Document(result),
+                    "application/xml;charset=utf-8"
+                  )
+                }
+              >
+                Save XLIFF 1.2
+              </button>
+              <button
+                type="button"
+                className="btn-ghost"
+                onClick={() =>
+                  downloadTextBlob(
+                    `manytongues-${result.request_id.slice(0, 8)}.local.tmx`,
+                    buildClientTmxDocument(result),
+                    "application/xml;charset=utf-8"
+                  )
+                }
+              >
+                Local TMX
+              </button>
             </div>
           </div>
 
