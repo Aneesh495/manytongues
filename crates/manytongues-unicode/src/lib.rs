@@ -11,6 +11,7 @@ pub mod grapheme;
 pub mod indic_syllables;
 pub mod locale_format;
 pub mod morphology;
+pub mod morphology_table;
 pub mod normalize;
 pub mod orthography_repair;
 pub mod placeholders;
@@ -38,6 +39,7 @@ pub use indic_syllables::{
 };
 pub use locale_format::{convert_numerals, format_quantity_for_locale, NumeralPolicy};
 pub use morphology::{analyze_word_morphology, split_german_compound, MorphAnalysis};
+pub use morphology_table::{extract_content_stems, stem_word_multilingual, MorphStemResult};
 pub use normalize::{normalize_for_script, normalize_text, NormalizationForm};
 pub use orthography_repair::{repair_clitic_spacing, repair_spacing_punctuation, OrthographyRepairReport};
 pub use placeholders::{

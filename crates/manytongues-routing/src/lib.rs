@@ -12,6 +12,7 @@ pub mod domain_policy;
 pub mod error_prop;
 pub mod fuzzy_match;
 pub mod glossary;
+pub mod glossary_compiler;
 pub mod graph;
 pub mod pivot_planner;
 pub mod route_explainer;
@@ -35,6 +36,7 @@ pub use glossary::{
     apply_glossary_constraints, parse_glossary_json, parse_glossary_tsv_or_csv,
     prepare_glossary_substitutions, GlossaryPlan,
 };
+pub use glossary_compiler::{CompiledGlossaryIndex, CompiledGlossaryMatch};
 pub use graph::{PairEdge, RouteDecision, RoutingGraph};
 pub use pivot_planner::{rank_candidate_routes, CandidateRoutePath};
 pub use route_explainer::{explain_route_decision, RouteExplanation};

@@ -13,6 +13,7 @@ pub mod io;
 pub mod license;
 pub mod license_audit;
 pub mod markdown_doc;
+pub mod opus_formats;
 pub mod parallel_validator;
 pub mod partition;
 pub mod quality_filter;
@@ -36,6 +37,10 @@ pub use io::{read_moses_sharded, read_parallel_jsonl, write_parallel_jsonl, Para
 pub use license::{CorpusLicenseRecord, LicenseLedger, LicensePolicy};
 pub use license_audit::{classify_license_spdx, enforce_rights_cleared_corpus, LicenseAuditReport, LicenseStatus};
 pub use markdown_doc::{parse_markdown_blocks, reconstruct_markdown, MarkdownBlock, MarkdownBlockKind};
+pub use opus_formats::{
+    default_rights_cleared_opus_catalog, format_opus_moses_url, language_id_to_opus_tag,
+    OpusDatasetCatalogEntry,
+};
 pub use parallel_validator::{
     sanitize_parallel_text, validate_and_sanitize_corpus, ValidationSummary,
 };
