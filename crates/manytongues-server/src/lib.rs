@@ -1,6 +1,7 @@
 //! Axum HTTP + SSE translation server, SQLite persistent batch/revision store,
 //! and provenance-preserving multi-format exporters.
 
+pub mod audit_routes;
 pub mod doc_routes;
 pub mod export;
 pub mod glossary_api;
@@ -11,6 +12,7 @@ pub mod session_api;
 pub mod store;
 pub mod telemetry;
 
+pub use audit_routes::{build_server_diagnostics, ScriptMetadataEntry, ServerDiagnosticsPayload};
 pub use doc_routes::{translate_markdown_document, translate_subtitle_document};
 pub use export::render_export;
 pub use glossary_api::{validate_glossary_rules, GlossaryConflict, ValidateGlossaryRequest, ValidateGlossaryResponse};

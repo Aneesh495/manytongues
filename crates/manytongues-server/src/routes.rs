@@ -27,6 +27,7 @@ use tower_http::cors::CorsLayer;
 use tower_http::services::ServeDir;
 use uuid::Uuid;
 
+use crate::audit_routes::build_server_diagnostics;
 use crate::export::render_export;
 use crate::glossary_api::{validate_glossary_rules, ValidateGlossaryRequest};
 use crate::metrics_prom::render_prometheus_metrics;
@@ -84,6 +85,7 @@ pub fn build_router(state: AppState, web_dir: Option<PathBuf>) -> Router {
     let api = Router::new()
         .route("/api/v1/health", get(health_handler))
         .route("/api/v1/telemetry", get(telemetry_handler))
+        .route("/api/v1/diagnostics/live", get(live_diagnostics_handler))
         .route("/metrics", get(prometheus_metrics_handler))
         .route("/api/v1/sessions", get(sessions_handler))
         .route("/api/v1/glossary/validate", post(validate_glossary_handler))
@@ -734,4 +736,11 @@ async fn sessions_handler(
 ) -> std::result::Result<impl IntoResponse, ApiError> {
     let rows = state.store.list_recent_translations(q.limit)?;
     Ok(Json(summarize_translation_sessions(&rows)))
+}
+
+async fn live_diagnostics_handler(State(state): State<AppState>) -> impl IntoResponse {
+    Json(build_server_diagnostics(
+        &state.engine.model,
+        &state.engine.registry,
+    ))
 }

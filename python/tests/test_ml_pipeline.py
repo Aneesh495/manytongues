@@ -5,6 +5,7 @@ import sys
 import torch
 
 from manytongues_ml.beam_py import beam_search_decode
+from manytongues_ml.curriculum_sampler import CurriculumPairSampler, compute_pair_sampling_probs
 from manytongues_ml.error_analysis import analyze_error_slices
 from manytongues_ml.model import ManyTonguesTransformer, ModelConfig, export_mtw
 from manytongues_ml.vocab import UnigramTokenizer, load_vocab
@@ -94,3 +95,15 @@ def test_beam_search_decode_and_error_slices() -> None:
     slices = analyze_error_slices(sample_examples)
     assert slices["total_examples"] == 2
     assert len(slices["by_script_pair"]) == 2
+
+    sched_early = compute_pair_sampling_probs({"a": 1000, "b": 100}, step=0, total_steps=100)
+    sched_late = compute_pair_sampling_probs({"a": 1000, "b": 100}, step=100, total_steps=100)
+    assert sched_late.pair_probabilities["b"] > sched_early.pair_probabilities["b"]
+
+    sampler = CurriculumPairSampler(
+        {"eng_Latn->fra_Latn": sample_examples[:1], "fra_Latn->rus_Cyrl": sample_examples[1:]},
+        total_steps=10,
+        seed=42,
+    )
+    batch = sampler.sample_batch(step=5, batch_size=4)
+    assert len(batch) == 4

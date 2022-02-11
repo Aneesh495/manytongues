@@ -8,6 +8,7 @@ pub mod calibration_plot;
 pub mod comet_proxy;
 pub mod domain_eval;
 pub mod drift_report;
+pub mod error_taxonomy_rules;
 pub mod fairness_audit;
 pub mod gate_runner;
 pub mod human_eval;
@@ -31,6 +32,9 @@ pub use domain_eval::{
     canonical_domain_label, compute_domain_and_script_eval, DomainBucketSummary, DomainEvalReport,
 };
 pub use drift_report::{compute_seed_drift, SeedDriftSummary};
+pub use error_taxonomy_rules::{
+    advice_for_error_mode, recommend_remediations, ErrorRemediationAdvice,
+};
 pub use fairness_audit::{audit_cross_script_fairness, CrossScriptFairnessReport, ScriptParitySummary};
 pub use gate_runner::evaluate_acceptance_gates;
 pub use human_eval::{cohens_kappa, generate_review_worksheet, FluencyRating, ReviewWorksheetItem};
