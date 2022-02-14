@@ -21,6 +21,7 @@ pub mod script_profiles;
 pub mod script_tables;
 pub mod translit;
 pub mod translit_rev;
+pub mod translit_table;
 
 pub use arabic_shaping::{
     analyze_arabic_contextual_forms, audit_arabic_shaping, classify_arabic_joining,
@@ -57,3 +58,4 @@ pub use script_profiles::{
 pub use script_tables::{script_typographic_spec, ScriptTypographicSpec};
 pub use translit::{apply_transliteration_policy, transliterate_to_latin, transliterate_latin_to_script};
 pub use translit_rev::{compose_latin_to_target_script, latin_to_arabic, latin_to_devanagari, latin_to_greek};
+pub use translit_table::{romanize_with_table, TransliterationTrace};

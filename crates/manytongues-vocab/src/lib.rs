@@ -12,6 +12,7 @@ pub mod multilingual_stats;
 pub mod phrase_table;
 pub mod serialize;
 pub mod specials;
+pub mod subword_compare;
 pub mod subword_reg;
 pub mod tokenizer_bench;
 pub mod trie;
@@ -27,6 +28,7 @@ pub use multilingual_stats::{analyze_piece_script_affinity, VocabScriptShareRepo
 pub use phrase_table::{extract_phrase_table, symmetrize_alignments, PhraseEntry};
 pub use serialize::{load_vocab_file, save_vocab_file, VOCAB_SCHEMA_VERSION};
 pub use specials::{ControlTokenSet, SpecialIds, SPECIAL_BYTE_OFFSET};
+pub use subword_compare::{compute_crosslingual_token_sharing, CrossLingualSharingReport};
 pub use subword_reg::sample_subword_regularization;
 pub use tokenizer_bench::{benchmark_tokenizers, ScriptTokenizerMetrics, TokenizerBenchmarkReport};
 pub use trie::SubwordTrie;

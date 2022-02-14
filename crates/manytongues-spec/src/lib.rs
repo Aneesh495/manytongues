@@ -6,6 +6,7 @@ pub mod benchmark_spec;
 pub mod config;
 pub mod contracts;
 pub mod error;
+pub mod matrix_schema;
 pub mod policy;
 pub mod quota;
 pub mod registry;
@@ -24,6 +25,10 @@ pub use contracts::{
     TranslationRequest, TranslationResult,
 };
 pub use error::{ErrorCode, ManyTonguesError, Result};
+pub use matrix_schema::{
+    diff_capability_matrices, filter_matrix_cells, summarize_script_matrix_coverage,
+    MatrixCellDelta, TrajectoryCoverageSummary,
+};
 pub use policy::{DeploymentMode, DeploymentPolicy, POLICY_SCHEMA_VERSION};
 pub use quota::{QuotaTier, ResourceQuotaSpec};
 pub use registry::{
