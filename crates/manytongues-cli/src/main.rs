@@ -235,6 +235,15 @@ enum Commands {
         #[arg(long)]
         out: Option<PathBuf>,
     },
+    /// Compare two verified EvidenceBundles for non-regression across releases.
+    CompareRuns {
+        #[arg(long)]
+        baseline: PathBuf,
+        #[arg(long)]
+        candidate: PathBuf,
+        #[arg(long)]
+        out: Option<PathBuf>,
+    },
 }
 
 #[derive(Subcommand)]
@@ -929,6 +938,11 @@ async fn run_cli(cli: Cli) -> manytongues_spec::Result<()> {
             limit,
             out,
         } => commands::audit_script::run_audit_script_command(corpus, text, lang, limit, out),
+        Commands::CompareRuns {
+            baseline,
+            candidate,
+            out,
+        } => commands::compare_runs::run_compare_runs_command(baseline, candidate, out),
     }
 }
 

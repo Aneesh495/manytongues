@@ -28,6 +28,7 @@ use tower_http::services::ServeDir;
 use uuid::Uuid;
 
 use crate::audit_routes::build_server_diagnostics;
+use crate::diff_routes::render_matrix_csv;
 use crate::export::render_export;
 use crate::glossary_api::{validate_glossary_rules, ValidateGlossaryRequest};
 use crate::metrics_prom::render_prometheus_metrics;
@@ -91,6 +92,7 @@ pub fn build_router(state: AppState, web_dir: Option<PathBuf>) -> Router {
         .route("/api/v1/glossary/validate", post(validate_glossary_handler))
         .route("/api/v1/capabilities", get(capabilities_handler))
         .route("/api/v1/matrix", get(matrix_handler))
+        .route("/api/v1/matrix/csv", get(matrix_csv_handler))
         .route("/api/v1/detect", post(detect_handler))
         .route("/api/v1/inspect-script", post(inspect_script_handler))
         .route("/api/v1/diff", post(diff_handler))
@@ -743,4 +745,17 @@ async fn live_diagnostics_handler(State(state): State<AppState>) -> impl IntoRes
         &state.engine.model,
         &state.engine.registry,
     ))
+}
+
+async fn matrix_csv_handler(State(state): State<AppState>) -> Response {
+    let guard = state.matrix.read().unwrap();
+    if let Some(m) = guard.as_ref() {
+        return (
+            StatusCode::OK,
+            [(header::CONTENT_TYPE, "text/csv; charset=utf-8")],
+            render_matrix_csv(m),
+        )
+            .into_response();
+    }
+    (StatusCode::NOT_FOUND, "No capability matrix loaded").into_response()
 }

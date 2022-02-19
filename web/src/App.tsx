@@ -8,6 +8,7 @@ import { GlossaryTab } from "./components/GlossaryTab";
 import { LexiconExplorerTab } from "./components/LexiconExplorerTab";
 import { MatrixTab } from "./components/MatrixTab";
 import { PipelineTopologyTab } from "./components/PipelineTopologyTab";
+import { ProbeBenchmarkTab } from "./components/ProbeBenchmarkTab";
 import { ReviewWorksheetTab } from "./components/ReviewWorksheetTab";
 import { ScriptLabTab } from "./components/ScriptLabTab";
 import { SessionHistoryTab } from "./components/SessionHistoryTab";
@@ -23,6 +24,7 @@ type TabId =
   | "batch"
   | "matrix"
   | "topology"
+  | "probes"
   | "scriptlab"
   | "corpus"
   | "review"
@@ -102,6 +104,7 @@ export const App: React.FC = () => {
             ["batch", "Batch Queue"],
             ["matrix", "Language Matrix"],
             ["topology", "Route Topology"],
+            ["probes", "Multi-Script Probes"],
             ["scriptlab", "Script & Bidi Lab"],
             ["corpus", "Languages & Corpus"],
             ["review", "Bilingual Review"],
@@ -147,6 +150,9 @@ export const App: React.FC = () => {
         )}
         {tab === "matrix" && <MatrixTab matrix={matrix} />}
         {tab === "topology" && <PipelineTopologyTab languages={languages} />}
+        {tab === "probes" && (
+          <ProbeBenchmarkTab glossary={glossary} protectedBrands={protectedBrands} />
+        )}
         {tab === "scriptlab" && <ScriptLabTab protectedBrands={protectedBrands} />}
         {tab === "corpus" && <CorpusExplorerTab languages={languages} />}
         {tab === "review" && <ReviewWorksheetTab languages={languages} />}
