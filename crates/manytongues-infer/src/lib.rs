@@ -7,6 +7,7 @@ pub mod batch_exec;
 pub mod beam;
 pub mod beam_constraints;
 pub mod beam_diagnostics;
+pub mod beam_rescorer_v2;
 pub mod cache_lru;
 pub mod cross_attn_align;
 pub mod decode_scheduler;
@@ -28,6 +29,7 @@ pub use batch_exec::{execute_bounded_batch, BatchProgress};
 pub use beam::{decode_beam, BeamOutput, DecodeStats, StreamDelta};
 pub use beam_constraints::{FsaBeamState, GlossaryConstraintFsa};
 pub use beam_diagnostics::{analyze_beam_decode, ngram_repetition_ratio, BeamStepRecord, BeamTraceReport};
+pub use beam_rescorer_v2::{mbr_select_best, MbrCandidateScore};
 pub use cache_lru::SegmentTranslationCache;
 pub use cross_attn_align::{
     extract_bipartite_alignment, BipartiteAlignmentResult, WordAlignmentEdge,

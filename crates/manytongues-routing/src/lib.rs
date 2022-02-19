@@ -14,6 +14,7 @@ pub mod fuzzy_match;
 pub mod glossary;
 pub mod glossary_compiler;
 pub mod graph;
+pub mod heuristic_reranker;
 pub mod pivot_planner;
 pub mod route_explainer;
 pub mod script_policy;
@@ -38,6 +39,9 @@ pub use glossary::{
 };
 pub use glossary_compiler::{CompiledGlossaryIndex, CompiledGlossaryMatch};
 pub use graph::{PairEdge, RouteDecision, RoutingGraph};
+pub use heuristic_reranker::{
+    rerank_nbest_candidates, score_hypothesis_candidate, RerankWeights, ScoredHypothesisCandidate,
+};
 pub use pivot_planner::{rank_candidate_routes, CandidateRoutePath};
 pub use route_explainer::{explain_route_decision, RouteExplanation};
 pub use script_policy::{resolve_pair_rendering_policy, PairRenderingPolicy};

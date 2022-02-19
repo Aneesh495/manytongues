@@ -21,6 +21,7 @@ pub mod sgml_flores;
 pub mod sharded_writer;
 pub mod srt_vtt;
 pub mod synth_cs;
+pub mod synth_probes;
 pub mod tmx_xliff;
 
 pub use align::{align_documents, filter_parallel_pair, AlignmentConfig, PairFilterOutcome};
@@ -52,4 +53,5 @@ pub use sgml_flores::{pair_sgml_documents, parse_parallel_tsv, parse_wmt_sgml, S
 pub use sharded_writer::{ShardMeta, ShardedCorpusManifest, ShardedCorpusWriter};
 pub use srt_vtt::{parse_subtitles, render_subtitles, SubtitleCue};
 pub use synth_cs::generate_code_switch_probe_suite;
+pub use synth_probes::{generate_eval_probe_pack, DiagnosticProbeCase};
 pub use tmx_xliff::{parse_tmx_records, parse_xliff_records};
