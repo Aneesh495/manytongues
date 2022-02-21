@@ -22,6 +22,7 @@ pub mod regression_suite;
 pub mod script_audit;
 pub mod statistical_sig;
 pub mod taxonomy;
+pub mod ter_alignment;
 pub mod transcript_audit;
 pub mod verifier;
 
@@ -52,6 +53,7 @@ pub use regression_suite::{run_deterministic_invariants, InvariantCheckItem};
 pub use script_audit::{audit_target_orthography, OrthographyAudit};
 pub use statistical_sig::{approximate_randomization_chrf, ApproximateRandomizationReport};
 pub use taxonomy::{classify_error_modes, ErrorAuditRecord, ErrorMode};
+pub use ter_alignment::{compute_ter_operations, TerAlignmentSummary, TerEditKind, TerTokenOp};
 pub use transcript_audit::{
     audit_translated_subtitles, parse_cue_duration_secs, SubtitleAuditFinding,
     TranscriptAuditReport,

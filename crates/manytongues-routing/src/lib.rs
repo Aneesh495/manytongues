@@ -8,6 +8,7 @@ pub mod carryover;
 pub mod context_rerank;
 pub mod detect;
 pub mod discourse_rules;
+pub mod domain_glossary;
 pub mod domain_policy;
 pub mod error_prop;
 pub mod fuzzy_match;
@@ -30,6 +31,7 @@ pub use discourse_rules::{
     audit_document_register_continuity, inspect_discourse_register, DiscourseRegisterReport,
     PronounRegister,
 };
+pub use domain_glossary::{default_domain_glossary, merge_glossaries_prefer_user};
 pub use domain_policy::{check_domain_policy, policy_for_domain, DomainPolicyRule, PolicyComplianceCheck};
 pub use error_prop::{estimate_pivot_degradation, script_distance_factor, PivotErrorEstimate};
 pub use fuzzy_match::{compute_word_diff, normalized_token_similarity, DiffOpKind, DiffSegmentOp};

@@ -4,6 +4,7 @@
 pub mod align;
 pub mod audit;
 pub mod backtranslation_sim;
+pub mod balanced_sampler;
 pub mod bt_filter;
 pub mod corpus_stats;
 pub mod curriculum;
@@ -28,6 +29,10 @@ pub use align::{align_documents, filter_parallel_pair, AlignmentConfig, PairFilt
 pub use audit::{audit_corpus_balance, CorpusAuditReport};
 pub use backtranslation_sim::{
     filter_bt_batch, score_bt_roundtrip, BtCycleBatchSummary, BtCycleScore,
+};
+pub use balanced_sampler::{
+    compute_temperature_pair_weights, rebalance_parallel_records, PairSamplingAllocation,
+    RebalancePlanReport,
 };
 pub use bt_filter::{validate_back_translation, BackTranslationConfig, BackTranslationVerdict};
 pub use corpus_stats::{compute_corpus_stats, CorpusStatsReport};
