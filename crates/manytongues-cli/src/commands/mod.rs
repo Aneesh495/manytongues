@@ -1,6 +1,7 @@
 pub mod audit_script;
 pub mod bench;
 pub mod compare_runs;
+pub mod corpus_audit;
 pub mod inspect;
 pub mod invariants;
 pub mod lexicon;

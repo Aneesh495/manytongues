@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { parseGlossaryContent } from "../api";
+import { GlossaryValidatorCard } from "./GlossaryValidatorCard";
 import type { GlossaryRule } from "../types";
 
 interface Props {
@@ -66,6 +67,8 @@ export const GlossaryTab: React.FC<Props> = ({ glossary, onChange }) => {
         Import CSV, TSV, or JSON terminology constraints and protected brand rules. Matching source
         phrases are bound to reversible term slots during decoding and verified post-decode.
       </p>
+
+      <GlossaryValidatorCard glossary={glossary} />
 
       <div className="glossary-split">
         <div>

@@ -10,6 +10,7 @@ import sys
 
 import torch
 
+from manytongues_ml.checkpoint_inspector import inspect_mtw_checkpoint
 from manytongues_ml.corpus import ingest_opus_corpora
 from manytongues_ml.error_analysis import analyze_error_slices
 from manytongues_ml.eval_suite import run_comparison_suite
@@ -70,6 +71,9 @@ def main(argv: list[str] | None = None) -> int:
     p_gui.add_argument("--url", default="http://127.0.0.1:8791")
     p_gui.add_argument("--out", type=pathlib.Path, required=True)
 
+    p_insp = sub.add_parser("inspect-mtw")
+    p_insp.add_argument("--model", type=pathlib.Path, required=True)
+
     args = parser.parse_args(argv)
     rust_bin = _resolve_rust_bin()
 
@@ -121,6 +125,11 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "gui-probe":
         probe = run_gui_and_api_probe(args.url, out_json=args.out)
         print(json.dumps({"passed": probe["passed"], "checks": list(probe["checks"].keys())}, indent=2))
+        return 0
+
+    if args.cmd == "inspect-mtw":
+        rep = inspect_mtw_checkpoint(args.model)
+        print(json.dumps(rep, indent=2))
         return 0
 
     return 1

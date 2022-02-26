@@ -244,6 +244,15 @@ enum Commands {
         #[arg(long)]
         out: Option<PathBuf>,
     },
+    /// Audit JSONL parallel corpus for SPDX license clearance and structural balance stats.
+    AuditCorpus {
+        #[arg(long)]
+        corpus: PathBuf,
+        #[arg(long)]
+        limit: Option<usize>,
+        #[arg(long)]
+        out: Option<PathBuf>,
+    },
 }
 
 #[derive(Subcommand)]
@@ -943,6 +952,9 @@ async fn run_cli(cli: Cli) -> manytongues_spec::Result<()> {
             candidate,
             out,
         } => commands::compare_runs::run_compare_runs_command(baseline, candidate, out),
+        Commands::AuditCorpus { corpus, limit, out } => {
+            commands::corpus_audit::run_audit_corpus_command(corpus, limit, out)
+        }
     }
 }
 

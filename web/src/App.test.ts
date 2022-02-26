@@ -6,6 +6,7 @@ import { getLocaleFormatSpec, previewLocalizedDigits } from "./utils/icu_rules";
 import { parseClientSrt } from "./utils/parsers";
 import { getScriptDirection } from "./utils/rtl";
 import { buildClientTmxDocument, buildXliff12Document } from "./utils/tmx_export";
+import { computeClientTerOps } from "./utils/ter_diff";
 
 describe("ManyTongues web client helpers", () => {
   it("constructs provenance export URLs for all supported formats", () => {
@@ -89,5 +90,9 @@ describe("ManyTongues web client helpers", () => {
     const tmx = buildClientTmxDocument(mockResult as never);
     expect(tmx).toContain("<tmx version=\"1.4\">");
     expect(tmx).toContain("tuid=\"req-xml-1-0\"");
+
+    const terRes = computeClientTerOps("hello fast blue world", "hello fast red world");
+    expect(terRes.ops.some((o) => o.kind === "sub" && o.hypToken === "blue")).toBe(true);
+    expect(terRes.ter).toBeGreaterThan(0);
   });
 });

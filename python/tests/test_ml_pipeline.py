@@ -5,6 +5,7 @@ import sys
 import torch
 
 from manytongues_ml.beam_py import beam_search_decode
+from manytongues_ml.checkpoint_inspector import inspect_mtw_checkpoint
 from manytongues_ml.curriculum_sampler import CurriculumPairSampler, compute_pair_sampling_probs
 from manytongues_ml.error_analysis import analyze_error_slices
 from manytongues_ml.model import ManyTonguesTransformer, ModelConfig, export_mtw
@@ -32,6 +33,11 @@ def test_python_rust_vocab_and_mtw_roundtrip(tmp_path: pathlib.Path) -> None:
     mtw_path = tmp_path / "py_export.mtw"
     sha = export_mtw(model, mtw_path, "test-py-export", "vsha", "ssha", 5)
     assert len(sha) == 64
+
+    inspected = inspect_mtw_checkpoint(mtw_path)
+    assert inspected["sha_valid"] is True
+    assert inspected["all_finite"] is True
+    assert inspected["total_params"] > 0
 
     # Verify Rust CLI loads Python-exported `.mtw` seamlessly
     root = pathlib.Path(__file__).resolve().parents[2]

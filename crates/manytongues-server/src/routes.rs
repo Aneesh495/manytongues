@@ -31,6 +31,7 @@ use crate::audit_routes::build_server_diagnostics;
 use crate::diff_routes::render_matrix_csv;
 use crate::export::render_export;
 use crate::glossary_api::{validate_glossary_rules, ValidateGlossaryRequest};
+use crate::health_probe::run_subsystem_readiness_checks;
 use crate::metrics_prom::render_prometheus_metrics;
 use crate::rate_limit::ConcurrencyGuard;
 use crate::session_api::summarize_translation_sessions;
@@ -85,6 +86,7 @@ impl IntoResponse for ApiError {
 pub fn build_router(state: AppState, web_dir: Option<PathBuf>) -> Router {
     let api = Router::new()
         .route("/api/v1/health", get(health_handler))
+        .route("/api/v1/ready", get(readiness_handler))
         .route("/api/v1/telemetry", get(telemetry_handler))
         .route("/api/v1/diagnostics/live", get(live_diagnostics_handler))
         .route("/metrics", get(prometheus_metrics_handler))
@@ -758,4 +760,14 @@ async fn matrix_csv_handler(State(state): State<AppState>) -> Response {
             .into_response();
     }
     (StatusCode::NOT_FOUND, "No capability matrix loaded").into_response()
+}
+
+async fn readiness_handler(State(state): State<AppState>) -> Response {
+    let rep = run_subsystem_readiness_checks(&state.engine, &state.store);
+    let status = if rep.ready {
+        StatusCode::OK
+    } else {
+        StatusCode::SERVICE_UNAVAILABLE
+    };
+    (status, Json(rep)).into_response()
 }
