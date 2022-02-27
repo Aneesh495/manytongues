@@ -17,6 +17,7 @@ pub mod subword_reg;
 pub mod tokenizer_bench;
 pub mod trie;
 pub mod unigram;
+pub mod vocab_diff;
 
 pub use bpe::{BpeMergeRule, BpeModel};
 pub use bpe_trainer_v2::{ByteBpeMerge, ByteLevelBpeModel};
@@ -33,3 +34,4 @@ pub use subword_reg::sample_subword_regularization;
 pub use tokenizer_bench::{benchmark_tokenizers, ScriptTokenizerMetrics, TokenizerBenchmarkReport};
 pub use trie::SubwordTrie;
 pub use unigram::{TrainerConfig, UnigramPiece, UnigramVocab};
+pub use vocab_diff::{diff_vocabs, VocabDiffReport};

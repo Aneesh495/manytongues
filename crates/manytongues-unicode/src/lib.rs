@@ -17,6 +17,7 @@ pub mod orthography_repair;
 pub mod placeholders;
 pub mod punctuation;
 pub mod script;
+pub mod script_block_info;
 pub mod script_profiles;
 pub mod script_tables;
 pub mod translit;
@@ -51,6 +52,10 @@ pub use placeholders::{
 pub use punctuation::{localize_punctuation, PunctuationPolicy};
 pub use script::{
     classify_char_script, profile_scripts, segment_code_switch, split_sentences, ScriptProfileSummary,
+};
+pub use script_block_info::{
+    inspect_unicode_blocks, is_combining_or_mark, primary_block_for_script, unicode_block_name,
+    UnicodeBlockSummary,
 };
 pub use script_profiles::{
     audit_orthographic_compliance, normalize_language_numerals, orthographic_profile,
