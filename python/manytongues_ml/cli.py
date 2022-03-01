@@ -18,6 +18,7 @@ from manytongues_ml.gui_probe import run_gui_and_api_probe
 from manytongues_ml.matrix_builder import build_capability_matrix_summary
 from manytongues_ml.train import run_training_campaign
 from manytongues_ml.verifier import run_acceptance_campaign
+from manytongues_ml.vocab_coverage_py import audit_vocab_on_splits
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 DEFAULT_RUST_BIN = ROOT / "target" / "release" / "manytongues"
@@ -74,6 +75,10 @@ def main(argv: list[str] | None = None) -> int:
     p_insp = sub.add_parser("inspect-mtw")
     p_insp.add_argument("--model", type=pathlib.Path, required=True)
 
+    p_vcov = sub.add_parser("vocab-audit")
+    p_vcov.add_argument("--vocab", type=pathlib.Path, required=True)
+    p_vcov.add_argument("--jsonl", type=pathlib.Path, required=True)
+
     args = parser.parse_args(argv)
     rust_bin = _resolve_rust_bin()
 
@@ -129,6 +134,11 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.cmd == "inspect-mtw":
         rep = inspect_mtw_checkpoint(args.model)
+        print(json.dumps(rep, indent=2))
+        return 0
+
+    if args.cmd == "vocab-audit":
+        rep = audit_vocab_on_splits(args.vocab, args.jsonl)
         print(json.dumps(rep, indent=2))
         return 0
 

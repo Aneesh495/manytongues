@@ -6,6 +6,7 @@ pub mod bootstrap;
 pub mod breakdown;
 pub mod calibration_plot;
 pub mod comet_proxy;
+pub mod confidence_histogram;
 pub mod domain_eval;
 pub mod drift_report;
 pub mod error_taxonomy_rules;
@@ -30,6 +31,10 @@ pub use bootstrap::{paired_bootstrap_chrf, BootstrapComparison};
 pub use breakdown::{compute_granular_breakdown, BucketMetrics, GranularBreakdownReport};
 pub use calibration_plot::{render_comparison_svg, render_reliability_svg};
 pub use comet_proxy::{compute_composite_mt_score, CompositeScoreBreakdown};
+pub use confidence_histogram::{
+    compute_risk_coverage_curve, ConfidenceHistogramBin, RiskCoveragePoint,
+    SelectivePredictionSummary,
+};
 pub use domain_eval::{
     canonical_domain_label, compute_domain_and_script_eval, DomainBucketSummary, DomainEvalReport,
 };
