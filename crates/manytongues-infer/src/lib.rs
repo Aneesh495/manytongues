@@ -6,6 +6,7 @@ pub mod attention_align;
 pub mod batch_exec;
 pub mod beam;
 pub mod beam_constraints;
+pub mod beam_constraints_v2;
 pub mod beam_diagnostics;
 pub mod beam_rescorer_v2;
 pub mod cache_lru;
@@ -29,6 +30,7 @@ pub use attention_align::{analyze_attention_matrix, AlignmentMatrixReport, Atten
 pub use batch_exec::{execute_bounded_batch, BatchProgress};
 pub use beam::{decode_beam, BeamOutput, DecodeStats, StreamDelta};
 pub use beam_constraints::{FsaBeamState, GlossaryConstraintFsa};
+pub use beam_constraints_v2::{MultiSlotConstraintTracker, PhraseConstraint};
 pub use beam_diagnostics::{analyze_beam_decode, ngram_repetition_ratio, BeamStepRecord, BeamTraceReport};
 pub use beam_rescorer_v2::{mbr_select_best, MbrCandidateScore};
 pub use cache_lru::SegmentTranslationCache;

@@ -20,6 +20,7 @@ pub mod qe;
 pub mod qe_features;
 pub mod regression_diff;
 pub mod regression_suite;
+pub mod report_markdown;
 pub mod script_audit;
 pub mod statistical_sig;
 pub mod taxonomy;
@@ -55,6 +56,7 @@ pub use qe::{calibrate_confidence, evaluate_qe_calibration, PlattCalibrator, QeC
 pub use qe_features::{extract_qe_features, score_qe_features, QeFeatureVector, QeFeatureWeights};
 pub use regression_diff::{compare_evidence_bundles, BundleComparisonReport};
 pub use regression_suite::{run_deterministic_invariants, InvariantCheckItem};
+pub use report_markdown::render_verification_markdown;
 pub use script_audit::{audit_target_orthography, OrthographyAudit};
 pub use statistical_sig::{approximate_randomization_chrf, ApproximateRandomizationReport};
 pub use taxonomy::{classify_error_modes, ErrorAuditRecord, ErrorMode};

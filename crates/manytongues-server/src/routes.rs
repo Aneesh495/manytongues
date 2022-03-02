@@ -30,6 +30,7 @@ use uuid::Uuid;
 use crate::audit_routes::build_server_diagnostics;
 use crate::diff_routes::render_matrix_csv;
 use crate::export::render_export;
+use crate::export_xliff::render_xliff_12;
 use crate::glossary_api::{validate_glossary_rules, ValidateGlossaryRequest};
 use crate::health_probe::run_subsystem_readiness_checks;
 use crate::metrics_prom::render_prometheus_metrics;
@@ -110,6 +111,7 @@ pub fn build_router(state: AppState, web_dir: Option<PathBuf>) -> Router {
         .route("/api/v1/batch/{id}/resume", post(resume_batch_handler))
         .route("/api/v1/batch/{id}/cancel", post(cancel_batch_handler))
         .route("/api/v1/export/{id}", get(export_handler))
+        .route("/api/v1/export/{id}/xliff", get(export_xliff_handler))
         .with_state(state)
         .layer(CorsLayer::permissive());
 
@@ -770,4 +772,20 @@ async fn readiness_handler(State(state): State<AppState>) -> Response {
         StatusCode::SERVICE_UNAVAILABLE
     };
     (status, Json(rep)).into_response()
+}
+
+async fn export_xliff_handler(
+    State(state): State<AppState>,
+    Path(id): Path<String>,
+) -> std::result::Result<Response, ApiError> {
+    let res = state
+        .store
+        .get_translation(&id)?
+        .ok_or_else(|| ManyTonguesError::new(ErrorCode::BatchJobNotFound, "Export ID not found"))?;
+    Ok((
+        StatusCode::OK,
+        [(header::CONTENT_TYPE, "application/xliff+xml; charset=utf-8")],
+        render_xliff_12(&res),
+    )
+        .into_response())
 }

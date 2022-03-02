@@ -6,6 +6,7 @@ pub mod benchmark_spec;
 pub mod config;
 pub mod contracts;
 pub mod error;
+pub mod lang_metadata;
 pub mod matrix_schema;
 pub mod policy;
 pub mod quota;
@@ -25,6 +26,9 @@ pub use contracts::{
     TranslationRequest, TranslationResult,
 };
 pub use error::{ErrorCode, ManyTonguesError, Result};
+pub use lang_metadata::{
+    typological_distance, typology_metadata, CanonicalWordOrder, LanguageFamily, TypologyMetadata,
+};
 pub use matrix_schema::{
     diff_capability_matrices, filter_matrix_cells, summarize_script_matrix_coverage,
     MatrixCellDelta, TrajectoryCoverageSummary,
