@@ -8,3 +8,4 @@ pub mod lexicon;
 pub mod quantize;
 pub mod review;
 pub mod seal;
+pub mod verify_matrix;

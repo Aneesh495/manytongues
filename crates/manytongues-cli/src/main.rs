@@ -253,6 +253,11 @@ enum Commands {
         #[arg(long)]
         out: Option<PathBuf>,
     },
+    /// Verify confidence ceilings and status contracts in capability_matrix.json.
+    VerifyMatrix {
+        #[arg(long)]
+        matrix: PathBuf,
+    },
 }
 
 #[derive(Subcommand)]
@@ -955,6 +960,7 @@ async fn run_cli(cli: Cli) -> manytongues_spec::Result<()> {
         Commands::AuditCorpus { corpus, limit, out } => {
             commands::corpus_audit::run_audit_corpus_command(corpus, limit, out)
         }
+        Commands::VerifyMatrix { matrix } => commands::verify_matrix::run_verify_matrix_command(matrix),
     }
 }
 

@@ -18,6 +18,7 @@ pub mod placeholders;
 pub mod punctuation;
 pub mod script;
 pub mod script_block_info;
+pub mod script_matrix_rules;
 pub mod script_profiles;
 pub mod script_tables;
 pub mod translit;
@@ -57,6 +58,7 @@ pub use script_block_info::{
     inspect_unicode_blocks, is_combining_or_mark, primary_block_for_script, unicode_block_name,
     UnicodeBlockSummary,
 };
+pub use script_matrix_rules::{audit_numeric_and_currency_parity, EntityParityReport};
 pub use script_profiles::{
     audit_orthographic_compliance, normalize_language_numerals, orthographic_profile,
     OrthographicComplianceReport, OrthographicProfile,

@@ -16,6 +16,7 @@ from manytongues_ml.error_analysis import analyze_error_slices
 from manytongues_ml.eval_suite import run_comparison_suite
 from manytongues_ml.gui_probe import run_gui_and_api_probe
 from manytongues_ml.matrix_builder import build_capability_matrix_summary
+from manytongues_ml.provenance_audit import verify_release_provenance_chain
 from manytongues_ml.train import run_training_campaign
 from manytongues_ml.verifier import run_acceptance_campaign
 from manytongues_ml.vocab_coverage_py import audit_vocab_on_splits
@@ -79,6 +80,9 @@ def main(argv: list[str] | None = None) -> int:
     p_vcov.add_argument("--vocab", type=pathlib.Path, required=True)
     p_vcov.add_argument("--jsonl", type=pathlib.Path, required=True)
 
+    p_prov = sub.add_parser("verify-provenance")
+    p_prov.add_argument("--run-id", default="latest")
+
     args = parser.parse_args(argv)
     rust_bin = _resolve_rust_bin()
 
@@ -141,6 +145,11 @@ def main(argv: list[str] | None = None) -> int:
         rep = audit_vocab_on_splits(args.vocab, args.jsonl)
         print(json.dumps(rep, indent=2))
         return 0
+
+    if args.cmd == "verify-provenance":
+        rep = verify_release_provenance_chain(ROOT, run_id=args.run_id)
+        print(json.dumps(rep, indent=2))
+        return 0 if rep["provenance_verified"] else 1
 
     return 1
 
