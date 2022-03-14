@@ -211,7 +211,7 @@ def _batch_decode_with_conf(
     )
     lang_tag = tok.data.piece_to_id.get(f"<lang:{tgt_lang}>")
     prefix = [tok.bos_id, lang_tag] if lang_tag is not None else [tok.bos_id]
-    seqs, confs = model.greedy_decode(src_t, prefix, tok.eos_id, max_steps=64)
+    seqs, confs = model.greedy_decode(src_t, prefix, tok.eos_id, max_steps=48)
     return [tok.decode(s) for s in seqs], confs
 
 
@@ -229,22 +229,31 @@ def run_comparison_suite(
     for seed in (17, 42, 99):
         mp = models_dir / f"manytongues_seed{seed}.mtw"
         if mp.exists():
-            seed_results.append(evaluate_model_batched(mp, vocab_path, test_rows, max_rows_per_pair=60))
+            print(f"[eval] Evaluating multilingual seed {seed}...", flush=True)
+            seed_results.append(evaluate_model_batched(mp, vocab_path, test_rows, max_rows_per_pair=24))
 
-    # Direct vs Pivot comparison on direct non-English pairs (deu<->fra, spa<->fra, spa<->por)
+    # Direct vs Pivot comparison on direct non-English pairs
     non_en_rows = [
         r for r in test_rows if r["source_lang"] != "eng_Latn" and r["target_lang"] != "eng_Latn"
     ]
     primary_mp = models_dir / "manytongues_seed17.mtw"
-    direct_cmp = evaluate_model_batched(primary_mp, vocab_path, non_en_rows, max_rows_per_pair=60, via_pivot_en=False)
-    pivot_cmp = evaluate_model_batched(primary_mp, vocab_path, non_en_rows, max_rows_per_pair=60, via_pivot_en=True)
+    print("[eval] Evaluating non-English direct vs pivot...", flush=True)
+    direct_cmp = evaluate_model_batched(primary_mp, vocab_path, non_en_rows, max_rows_per_pair=24, via_pivot_en=False)
+    pivot_cmp = evaluate_model_batched(primary_mp, vocab_path, non_en_rows, max_rows_per_pair=24, via_pivot_en=True)
 
-    # Bilingual baselines
+    # Bilingual baselines evaluated cleanly on their respective native pair slices
+    bilingual_specs = [
+        ("bilingual_eng_spa", {"eng_Latn->spa_Latn", "spa_Latn->eng_Latn"}),
+        ("bilingual_deu_fra", {"deu_Latn->fra_Latn", "fra_Latn->deu_Latn"}),
+        ("bilingual_eng_rus", {"eng_Latn->rus_Cyrl", "rus_Cyrl->eng_Latn"}),
+    ]
     bilingual_cmp = []
-    for bname in ("bilingual_eng_spa", "bilingual_deu_fra", "bilingual_eng_rus"):
+    for bname, pairs in bilingual_specs:
         bp = models_dir / f"{bname}.mtw"
         if bp.exists():
-            bilingual_cmp.append(evaluate_model_batched(bp, vocab_path, test_rows, max_rows_per_pair=60))
+            print(f"[eval] Evaluating {bname}...", flush=True)
+            scoped_rows = [r for r in test_rows if f"{r['source_lang']}->{r['target_lang']}" in pairs]
+            bilingual_cmp.append(evaluate_model_batched(bp, vocab_path, scoped_rows, max_rows_per_pair=30))
 
     # Simple retrieval TM baseline using character 3-gram Jaccard on same test slice
     tm_index: Dict[str, List[Tuple[set, str]]] = defaultdict(list)
