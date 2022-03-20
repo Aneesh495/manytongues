@@ -28,12 +28,16 @@ pub struct LicenseAuditReport {
 
 /// Classifies corpus license strings against open commercial + redistribution compatibility.
 pub fn classify_license_spdx(license: &str) -> LicenseStatus {
-    let norm = license.trim().to_uppercase();
+    let raw = license.trim().to_uppercase();
+    let norm = raw.replace(' ', "-");
     if norm.contains("-NC") || norm.contains("NONCOMMERCIAL") {
         return LicenseStatus::RejectedNonCommercial;
     }
     if norm.contains("-ND") || norm.contains("NODERIVS") {
         return LicenseStatus::RejectedNoDerivatives;
+    }
+    if raw == "MIT" || raw.starts_with("MIT ") || raw.starts_with("MIT(") {
+        return LicenseStatus::PermissiveApproved;
     }
     match norm.as_str() {
         "CC0-1.0" | "CC-BY-2.0" | "CC-BY-2.0-FR" | "CC-BY-3.0" | "CC-BY-4.0" | "MIT"

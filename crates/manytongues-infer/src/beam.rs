@@ -122,7 +122,7 @@ where
                 logits[vocab.special_ids.unk_id as usize] = -1e9;
             }
 
-            // Repetition penalty on already emitted non-placeholder tokens
+            // Repetition penalty + consecutive token & trigram blocking on emitted non-placeholder tokens
             let seen: HashSet<u32> = beam.tokens.iter().copied().collect();
             for &prev in &seen {
                 if let Some(l) = logits.get_mut(prev as usize) {
@@ -130,6 +130,20 @@ where
                         *l /= cfg.repetition_penalty;
                     } else {
                         *l *= cfg.repetition_penalty;
+                    }
+                }
+            }
+            if beam.tokens.len() >= 2 && beam.tokens[beam.tokens.len() - 1] == beam.tokens[beam.tokens.len() - 2] {
+                let rep_tok = beam.tokens[beam.tokens.len() - 1];
+                if rep_tok != eos_id && (rep_tok as usize) < logits.len() {
+                    logits[rep_tok as usize] = -1e9;
+                }
+            }
+            if beam.tokens.len() >= 3 {
+                let tail2 = &beam.tokens[beam.tokens.len() - 2..];
+                for win in beam.tokens.windows(3) {
+                    if &win[0..2] == tail2 && win[2] != eos_id && (win[2] as usize) < logits.len() {
+                        logits[win[2] as usize] = -1e9;
                     }
                 }
             }
