@@ -66,18 +66,20 @@ code, pre {
 
 .tab-nav {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   margin: 18px 0;
 }
 
 .nav-btn {
-  padding: 8px 16px;
+  padding: 8px 14px;
   border: 1px solid var(--border);
   background: var(--surface-alt);
   color: var(--ink);
   border-radius: 6px;
   cursor: pointer;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .nav-btn.active {
@@ -92,6 +94,7 @@ code, pre {
   border-radius: 10px;
   padding: 20px;
   margin-bottom: 20px;
+  overflow-x: auto;
 }
 
 .panel-head {

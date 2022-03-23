@@ -1,0 +1,4532 @@
+{
+  "schema_version": "manytongues.matrix.v1",
+  "generated_at": "2026-12-27T17:35:45.699597Z",
+  "model_id": "manytongues-multi-seed17",
+  "languages": [
+    "arb_Arab",
+    "bel_Cyrl",
+    "ben_Beng",
+    "bul_Cyrl",
+    "deu_Latn",
+    "ell_Grek",
+    "eng_Latn",
+    "fra_Latn",
+    "hin_Deva",
+    "mar_Deva",
+    "pes_Arab",
+    "por_Latn",
+    "rus_Cyrl",
+    "spa_Latn",
+    "swh_Latn",
+    "ukr_Cyrl",
+    "urd_Arab"
+  ],
+  "scripts": [
+    "Latn",
+    "Cyrl",
+    "Arab",
+    "Deva",
+    "Grek"
+  ],
+  "cells": [
+    {
+      "source": "arb_Arab",
+      "target": "bel_Cyrl",
+      "status": "unvalidated_preview",
+      "hops": [
+        "arb_Arab",
+        "bel_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either arb_Arab or bel_Cyrl is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "arb_Arab",
+      "target": "ben_Beng",
+      "status": "unsupported",
+      "hops": [
+        "arb_Arab",
+        "ben_Beng"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Language pair arb_Arab -> ben_Beng includes an unvalidated or unseen script/language trajectory"
+    },
+    {
+      "source": "arb_Arab",
+      "target": "bul_Cyrl",
+      "status": "pivot_degraded",
+      "hops": [
+        "arb_Arab",
+        "eng_Latn",
+        "bul_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.38)"
+    },
+    {
+      "source": "arb_Arab",
+      "target": "deu_Latn",
+      "status": "pivot_degraded",
+      "hops": [
+        "arb_Arab",
+        "eng_Latn",
+        "deu_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.51)"
+    },
+    {
+      "source": "arb_Arab",
+      "target": "ell_Grek",
+      "status": "pivot_degraded",
+      "hops": [
+        "arb_Arab",
+        "eng_Latn",
+        "ell_Grek"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.45)"
+    },
+    {
+      "source": "arb_Arab",
+      "target": "eng_Latn",
+      "status": "validated_direct",
+      "hops": [
+        "arb_Arab",
+        "eng_Latn"
+      ],
+      "train_pairs": 10000,
+      "eval_sentences": 320,
+      "bleu": 0.11747556947726498,
+      "chrf": 9.932231672713321,
+      "qe_ece": null,
+      "numeric_preservation": 1.0,
+      "notes": "Validated direct pair (10000 training pairs)"
+    },
+    {
+      "source": "arb_Arab",
+      "target": "fra_Latn",
+      "status": "validated_direct",
+      "hops": [
+        "arb_Arab",
+        "fra_Latn"
+      ],
+      "train_pairs": 8000,
+      "eval_sentences": 80,
+      "bleu": 1.1908088386087852,
+      "chrf": 12.621314315748219,
+      "qe_ece": null,
+      "numeric_preservation": 1.0,
+      "notes": "Validated direct pair (8000 training pairs)"
+    },
+    {
+      "source": "arb_Arab",
+      "target": "hin_Deva",
+      "status": "pivot_degraded",
+      "hops": [
+        "arb_Arab",
+        "eng_Latn",
+        "hin_Deva"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.45)"
+    },
+    {
+      "source": "arb_Arab",
+      "target": "mar_Deva",
+      "status": "pivot_degraded",
+      "hops": [
+        "arb_Arab",
+        "eng_Latn",
+        "mar_Deva"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.38)"
+    },
+    {
+      "source": "arb_Arab",
+      "target": "pes_Arab",
+      "status": "pivot_degraded",
+      "hops": [
+        "arb_Arab",
+        "eng_Latn",
+        "pes_Arab"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.38)"
+    },
+    {
+      "source": "arb_Arab",
+      "target": "por_Latn",
+      "status": "pivot_degraded",
+      "hops": [
+        "arb_Arab",
+        "eng_Latn",
+        "por_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.45)"
+    },
+    {
+      "source": "arb_Arab",
+      "target": "rus_Cyrl",
+      "status": "pivot_degraded",
+      "hops": [
+        "arb_Arab",
+        "eng_Latn",
+        "rus_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.51)"
+    },
+    {
+      "source": "arb_Arab",
+      "target": "spa_Latn",
+      "status": "pivot_degraded",
+      "hops": [
+        "arb_Arab",
+        "eng_Latn",
+        "spa_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.51)"
+    },
+    {
+      "source": "arb_Arab",
+      "target": "swh_Latn",
+      "status": "pivot_degraded",
+      "hops": [
+        "arb_Arab",
+        "eng_Latn",
+        "swh_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.38)"
+    },
+    {
+      "source": "arb_Arab",
+      "target": "ukr_Cyrl",
+      "status": "pivot_degraded",
+      "hops": [
+        "arb_Arab",
+        "eng_Latn",
+        "ukr_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.45)"
+    },
+    {
+      "source": "arb_Arab",
+      "target": "urd_Arab",
+      "status": "unvalidated_preview",
+      "hops": [
+        "arb_Arab",
+        "urd_Arab"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either arb_Arab or urd_Arab is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "bel_Cyrl",
+      "target": "arb_Arab",
+      "status": "unvalidated_preview",
+      "hops": [
+        "bel_Cyrl",
+        "arb_Arab"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either bel_Cyrl or arb_Arab is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "bel_Cyrl",
+      "target": "ben_Beng",
+      "status": "unsupported",
+      "hops": [
+        "bel_Cyrl",
+        "ben_Beng"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Language pair bel_Cyrl -> ben_Beng includes an unvalidated or unseen script/language trajectory"
+    },
+    {
+      "source": "bel_Cyrl",
+      "target": "bul_Cyrl",
+      "status": "unvalidated_preview",
+      "hops": [
+        "bel_Cyrl",
+        "bul_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either bel_Cyrl or bul_Cyrl is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "bel_Cyrl",
+      "target": "deu_Latn",
+      "status": "unvalidated_preview",
+      "hops": [
+        "bel_Cyrl",
+        "deu_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either bel_Cyrl or deu_Latn is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "bel_Cyrl",
+      "target": "ell_Grek",
+      "status": "unvalidated_preview",
+      "hops": [
+        "bel_Cyrl",
+        "ell_Grek"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either bel_Cyrl or ell_Grek is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "bel_Cyrl",
+      "target": "eng_Latn",
+      "status": "unvalidated_preview",
+      "hops": [
+        "bel_Cyrl",
+        "eng_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either bel_Cyrl or eng_Latn is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "bel_Cyrl",
+      "target": "fra_Latn",
+      "status": "unvalidated_preview",
+      "hops": [
+        "bel_Cyrl",
+        "fra_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either bel_Cyrl or fra_Latn is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "bel_Cyrl",
+      "target": "hin_Deva",
+      "status": "unvalidated_preview",
+      "hops": [
+        "bel_Cyrl",
+        "hin_Deva"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either bel_Cyrl or hin_Deva is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "bel_Cyrl",
+      "target": "mar_Deva",
+      "status": "unvalidated_preview",
+      "hops": [
+        "bel_Cyrl",
+        "mar_Deva"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either bel_Cyrl or mar_Deva is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "bel_Cyrl",
+      "target": "pes_Arab",
+      "status": "unvalidated_preview",
+      "hops": [
+        "bel_Cyrl",
+        "pes_Arab"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either bel_Cyrl or pes_Arab is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "bel_Cyrl",
+      "target": "por_Latn",
+      "status": "unvalidated_preview",
+      "hops": [
+        "bel_Cyrl",
+        "por_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either bel_Cyrl or por_Latn is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "bel_Cyrl",
+      "target": "rus_Cyrl",
+      "status": "unvalidated_preview",
+      "hops": [
+        "bel_Cyrl",
+        "rus_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either bel_Cyrl or rus_Cyrl is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "bel_Cyrl",
+      "target": "spa_Latn",
+      "status": "unvalidated_preview",
+      "hops": [
+        "bel_Cyrl",
+        "spa_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either bel_Cyrl or spa_Latn is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "bel_Cyrl",
+      "target": "swh_Latn",
+      "status": "unvalidated_preview",
+      "hops": [
+        "bel_Cyrl",
+        "swh_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either bel_Cyrl or swh_Latn is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "bel_Cyrl",
+      "target": "ukr_Cyrl",
+      "status": "unvalidated_preview",
+      "hops": [
+        "bel_Cyrl",
+        "ukr_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either bel_Cyrl or ukr_Cyrl is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "bel_Cyrl",
+      "target": "urd_Arab",
+      "status": "unvalidated_preview",
+      "hops": [
+        "bel_Cyrl",
+        "urd_Arab"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either bel_Cyrl or urd_Arab is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "ben_Beng",
+      "target": "arb_Arab",
+      "status": "unsupported",
+      "hops": [
+        "ben_Beng",
+        "arb_Arab"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Language pair ben_Beng -> arb_Arab includes an unvalidated or unseen script/language trajectory"
+    },
+    {
+      "source": "ben_Beng",
+      "target": "bel_Cyrl",
+      "status": "unsupported",
+      "hops": [
+        "ben_Beng",
+        "bel_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Language pair ben_Beng -> bel_Cyrl includes an unvalidated or unseen script/language trajectory"
+    },
+    {
+      "source": "ben_Beng",
+      "target": "bul_Cyrl",
+      "status": "unsupported",
+      "hops": [
+        "ben_Beng",
+        "bul_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Language pair ben_Beng -> bul_Cyrl includes an unvalidated or unseen script/language trajectory"
+    },
+    {
+      "source": "ben_Beng",
+      "target": "deu_Latn",
+      "status": "unsupported",
+      "hops": [
+        "ben_Beng",
+        "deu_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Language pair ben_Beng -> deu_Latn includes an unvalidated or unseen script/language trajectory"
+    },
+    {
+      "source": "ben_Beng",
+      "target": "ell_Grek",
+      "status": "unsupported",
+      "hops": [
+        "ben_Beng",
+        "ell_Grek"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Language pair ben_Beng -> ell_Grek includes an unvalidated or unseen script/language trajectory"
+    },
+    {
+      "source": "ben_Beng",
+      "target": "eng_Latn",
+      "status": "unsupported",
+      "hops": [
+        "ben_Beng",
+        "eng_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Language pair ben_Beng -> eng_Latn includes an unvalidated or unseen script/language trajectory"
+    },
+    {
+      "source": "ben_Beng",
+      "target": "fra_Latn",
+      "status": "unsupported",
+      "hops": [
+        "ben_Beng",
+        "fra_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Language pair ben_Beng -> fra_Latn includes an unvalidated or unseen script/language trajectory"
+    },
+    {
+      "source": "ben_Beng",
+      "target": "hin_Deva",
+      "status": "unsupported",
+      "hops": [
+        "ben_Beng",
+        "hin_Deva"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Language pair ben_Beng -> hin_Deva includes an unvalidated or unseen script/language trajectory"
+    },
+    {
+      "source": "ben_Beng",
+      "target": "mar_Deva",
+      "status": "unsupported",
+      "hops": [
+        "ben_Beng",
+        "mar_Deva"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Language pair ben_Beng -> mar_Deva includes an unvalidated or unseen script/language trajectory"
+    },
+    {
+      "source": "ben_Beng",
+      "target": "pes_Arab",
+      "status": "unsupported",
+      "hops": [
+        "ben_Beng",
+        "pes_Arab"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Language pair ben_Beng -> pes_Arab includes an unvalidated or unseen script/language trajectory"
+    },
+    {
+      "source": "ben_Beng",
+      "target": "por_Latn",
+      "status": "unsupported",
+      "hops": [
+        "ben_Beng",
+        "por_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Language pair ben_Beng -> por_Latn includes an unvalidated or unseen script/language trajectory"
+    },
+    {
+      "source": "ben_Beng",
+      "target": "rus_Cyrl",
+      "status": "unsupported",
+      "hops": [
+        "ben_Beng",
+        "rus_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Language pair ben_Beng -> rus_Cyrl includes an unvalidated or unseen script/language trajectory"
+    },
+    {
+      "source": "ben_Beng",
+      "target": "spa_Latn",
+      "status": "unsupported",
+      "hops": [
+        "ben_Beng",
+        "spa_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Language pair ben_Beng -> spa_Latn includes an unvalidated or unseen script/language trajectory"
+    },
+    {
+      "source": "ben_Beng",
+      "target": "swh_Latn",
+      "status": "unsupported",
+      "hops": [
+        "ben_Beng",
+        "swh_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Language pair ben_Beng -> swh_Latn includes an unvalidated or unseen script/language trajectory"
+    },
+    {
+      "source": "ben_Beng",
+      "target": "ukr_Cyrl",
+      "status": "unsupported",
+      "hops": [
+        "ben_Beng",
+        "ukr_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Language pair ben_Beng -> ukr_Cyrl includes an unvalidated or unseen script/language trajectory"
+    },
+    {
+      "source": "ben_Beng",
+      "target": "urd_Arab",
+      "status": "unsupported",
+      "hops": [
+        "ben_Beng",
+        "urd_Arab"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Language pair ben_Beng -> urd_Arab includes an unvalidated or unseen script/language trajectory"
+    },
+    {
+      "source": "bul_Cyrl",
+      "target": "arb_Arab",
+      "status": "pivot_degraded",
+      "hops": [
+        "bul_Cyrl",
+        "eng_Latn",
+        "arb_Arab"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.38)"
+    },
+    {
+      "source": "bul_Cyrl",
+      "target": "bel_Cyrl",
+      "status": "unvalidated_preview",
+      "hops": [
+        "bul_Cyrl",
+        "bel_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either bul_Cyrl or bel_Cyrl is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "bul_Cyrl",
+      "target": "ben_Beng",
+      "status": "unsupported",
+      "hops": [
+        "bul_Cyrl",
+        "ben_Beng"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Language pair bul_Cyrl -> ben_Beng includes an unvalidated or unseen script/language trajectory"
+    },
+    {
+      "source": "bul_Cyrl",
+      "target": "deu_Latn",
+      "status": "pivot_degraded",
+      "hops": [
+        "bul_Cyrl",
+        "eng_Latn",
+        "deu_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.43)"
+    },
+    {
+      "source": "bul_Cyrl",
+      "target": "ell_Grek",
+      "status": "pivot_degraded",
+      "hops": [
+        "bul_Cyrl",
+        "eng_Latn",
+        "ell_Grek"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.38)"
+    },
+    {
+      "source": "bul_Cyrl",
+      "target": "eng_Latn",
+      "status": "validated_direct",
+      "hops": [
+        "bul_Cyrl",
+        "eng_Latn"
+      ],
+      "train_pairs": 4000,
+      "eval_sentences": 24,
+      "bleu": null,
+      "chrf": 6.79,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Validated direct pair (4000 training pairs)"
+    },
+    {
+      "source": "bul_Cyrl",
+      "target": "fra_Latn",
+      "status": "pivot_degraded",
+      "hops": [
+        "bul_Cyrl",
+        "eng_Latn",
+        "fra_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.43)"
+    },
+    {
+      "source": "bul_Cyrl",
+      "target": "hin_Deva",
+      "status": "pivot_degraded",
+      "hops": [
+        "bul_Cyrl",
+        "eng_Latn",
+        "hin_Deva"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.38)"
+    },
+    {
+      "source": "bul_Cyrl",
+      "target": "mar_Deva",
+      "status": "pivot_degraded",
+      "hops": [
+        "bul_Cyrl",
+        "eng_Latn",
+        "mar_Deva"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.32)"
+    },
+    {
+      "source": "bul_Cyrl",
+      "target": "pes_Arab",
+      "status": "pivot_degraded",
+      "hops": [
+        "bul_Cyrl",
+        "eng_Latn",
+        "pes_Arab"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.32)"
+    },
+    {
+      "source": "bul_Cyrl",
+      "target": "por_Latn",
+      "status": "pivot_degraded",
+      "hops": [
+        "bul_Cyrl",
+        "eng_Latn",
+        "por_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.38)"
+    },
+    {
+      "source": "bul_Cyrl",
+      "target": "rus_Cyrl",
+      "status": "pivot_degraded",
+      "hops": [
+        "bul_Cyrl",
+        "eng_Latn",
+        "rus_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.43)"
+    },
+    {
+      "source": "bul_Cyrl",
+      "target": "spa_Latn",
+      "status": "pivot_degraded",
+      "hops": [
+        "bul_Cyrl",
+        "eng_Latn",
+        "spa_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.43)"
+    },
+    {
+      "source": "bul_Cyrl",
+      "target": "swh_Latn",
+      "status": "pivot_degraded",
+      "hops": [
+        "bul_Cyrl",
+        "eng_Latn",
+        "swh_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.32)"
+    },
+    {
+      "source": "bul_Cyrl",
+      "target": "ukr_Cyrl",
+      "status": "pivot_degraded",
+      "hops": [
+        "bul_Cyrl",
+        "eng_Latn",
+        "ukr_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.38)"
+    },
+    {
+      "source": "bul_Cyrl",
+      "target": "urd_Arab",
+      "status": "unvalidated_preview",
+      "hops": [
+        "bul_Cyrl",
+        "urd_Arab"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either bul_Cyrl or urd_Arab is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "deu_Latn",
+      "target": "arb_Arab",
+      "status": "pivot_degraded",
+      "hops": [
+        "deu_Latn",
+        "eng_Latn",
+        "arb_Arab"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.51)"
+    },
+    {
+      "source": "deu_Latn",
+      "target": "bel_Cyrl",
+      "status": "unvalidated_preview",
+      "hops": [
+        "deu_Latn",
+        "bel_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either deu_Latn or bel_Cyrl is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "deu_Latn",
+      "target": "ben_Beng",
+      "status": "unsupported",
+      "hops": [
+        "deu_Latn",
+        "ben_Beng"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Language pair deu_Latn -> ben_Beng includes an unvalidated or unseen script/language trajectory"
+    },
+    {
+      "source": "deu_Latn",
+      "target": "bul_Cyrl",
+      "status": "pivot_degraded",
+      "hops": [
+        "deu_Latn",
+        "eng_Latn",
+        "bul_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.43)"
+    },
+    {
+      "source": "deu_Latn",
+      "target": "ell_Grek",
+      "status": "pivot_degraded",
+      "hops": [
+        "deu_Latn",
+        "eng_Latn",
+        "ell_Grek"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.51)"
+    },
+    {
+      "source": "deu_Latn",
+      "target": "eng_Latn",
+      "status": "validated_direct",
+      "hops": [
+        "deu_Latn",
+        "eng_Latn"
+      ],
+      "train_pairs": 20000,
+      "eval_sentences": 24,
+      "bleu": null,
+      "chrf": 6.98,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Validated direct pair (20000 training pairs)"
+    },
+    {
+      "source": "deu_Latn",
+      "target": "fra_Latn",
+      "status": "validated_direct",
+      "hops": [
+        "deu_Latn",
+        "fra_Latn"
+      ],
+      "train_pairs": 14000,
+      "eval_sentences": 24,
+      "bleu": null,
+      "chrf": 4.4,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Validated direct pair (14000 training pairs)"
+    },
+    {
+      "source": "deu_Latn",
+      "target": "hin_Deva",
+      "status": "pivot_degraded",
+      "hops": [
+        "deu_Latn",
+        "eng_Latn",
+        "hin_Deva"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.51)"
+    },
+    {
+      "source": "deu_Latn",
+      "target": "mar_Deva",
+      "status": "pivot_degraded",
+      "hops": [
+        "deu_Latn",
+        "eng_Latn",
+        "mar_Deva"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.43)"
+    },
+    {
+      "source": "deu_Latn",
+      "target": "pes_Arab",
+      "status": "pivot_degraded",
+      "hops": [
+        "deu_Latn",
+        "eng_Latn",
+        "pes_Arab"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.43)"
+    },
+    {
+      "source": "deu_Latn",
+      "target": "por_Latn",
+      "status": "validated_pivot",
+      "hops": [
+        "deu_Latn",
+        "spa_Latn",
+        "por_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub spa_Latn (est. confidence 0.53)"
+    },
+    {
+      "source": "deu_Latn",
+      "target": "rus_Cyrl",
+      "status": "validated_direct",
+      "hops": [
+        "deu_Latn",
+        "rus_Cyrl"
+      ],
+      "train_pairs": 10000,
+      "eval_sentences": 24,
+      "bleu": null,
+      "chrf": 3.39,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Validated direct pair (10000 training pairs)"
+    },
+    {
+      "source": "deu_Latn",
+      "target": "spa_Latn",
+      "status": "validated_direct",
+      "hops": [
+        "deu_Latn",
+        "spa_Latn"
+      ],
+      "train_pairs": 12000,
+      "eval_sentences": 24,
+      "bleu": null,
+      "chrf": 8.31,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Validated direct pair (12000 training pairs)"
+    },
+    {
+      "source": "deu_Latn",
+      "target": "swh_Latn",
+      "status": "pivot_degraded",
+      "hops": [
+        "deu_Latn",
+        "eng_Latn",
+        "swh_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.43)"
+    },
+    {
+      "source": "deu_Latn",
+      "target": "ukr_Cyrl",
+      "status": "pivot_degraded",
+      "hops": [
+        "deu_Latn",
+        "eng_Latn",
+        "ukr_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.51)"
+    },
+    {
+      "source": "deu_Latn",
+      "target": "urd_Arab",
+      "status": "unvalidated_preview",
+      "hops": [
+        "deu_Latn",
+        "urd_Arab"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either deu_Latn or urd_Arab is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "ell_Grek",
+      "target": "arb_Arab",
+      "status": "pivot_degraded",
+      "hops": [
+        "ell_Grek",
+        "eng_Latn",
+        "arb_Arab"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.45)"
+    },
+    {
+      "source": "ell_Grek",
+      "target": "bel_Cyrl",
+      "status": "unvalidated_preview",
+      "hops": [
+        "ell_Grek",
+        "bel_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either ell_Grek or bel_Cyrl is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "ell_Grek",
+      "target": "ben_Beng",
+      "status": "unsupported",
+      "hops": [
+        "ell_Grek",
+        "ben_Beng"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Language pair ell_Grek -> ben_Beng includes an unvalidated or unseen script/language trajectory"
+    },
+    {
+      "source": "ell_Grek",
+      "target": "bul_Cyrl",
+      "status": "pivot_degraded",
+      "hops": [
+        "ell_Grek",
+        "eng_Latn",
+        "bul_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.38)"
+    },
+    {
+      "source": "ell_Grek",
+      "target": "deu_Latn",
+      "status": "pivot_degraded",
+      "hops": [
+        "ell_Grek",
+        "eng_Latn",
+        "deu_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.51)"
+    },
+    {
+      "source": "ell_Grek",
+      "target": "eng_Latn",
+      "status": "validated_direct",
+      "hops": [
+        "ell_Grek",
+        "eng_Latn"
+      ],
+      "train_pairs": 10000,
+      "eval_sentences": 24,
+      "bleu": null,
+      "chrf": 5.96,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Validated direct pair (10000 training pairs)"
+    },
+    {
+      "source": "ell_Grek",
+      "target": "fra_Latn",
+      "status": "pivot_degraded",
+      "hops": [
+        "ell_Grek",
+        "eng_Latn",
+        "fra_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.51)"
+    },
+    {
+      "source": "ell_Grek",
+      "target": "hin_Deva",
+      "status": "pivot_degraded",
+      "hops": [
+        "ell_Grek",
+        "eng_Latn",
+        "hin_Deva"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.45)"
+    },
+    {
+      "source": "ell_Grek",
+      "target": "mar_Deva",
+      "status": "pivot_degraded",
+      "hops": [
+        "ell_Grek",
+        "eng_Latn",
+        "mar_Deva"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.38)"
+    },
+    {
+      "source": "ell_Grek",
+      "target": "pes_Arab",
+      "status": "pivot_degraded",
+      "hops": [
+        "ell_Grek",
+        "eng_Latn",
+        "pes_Arab"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.38)"
+    },
+    {
+      "source": "ell_Grek",
+      "target": "por_Latn",
+      "status": "pivot_degraded",
+      "hops": [
+        "ell_Grek",
+        "eng_Latn",
+        "por_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.45)"
+    },
+    {
+      "source": "ell_Grek",
+      "target": "rus_Cyrl",
+      "status": "pivot_degraded",
+      "hops": [
+        "ell_Grek",
+        "eng_Latn",
+        "rus_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.51)"
+    },
+    {
+      "source": "ell_Grek",
+      "target": "spa_Latn",
+      "status": "pivot_degraded",
+      "hops": [
+        "ell_Grek",
+        "eng_Latn",
+        "spa_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.51)"
+    },
+    {
+      "source": "ell_Grek",
+      "target": "swh_Latn",
+      "status": "pivot_degraded",
+      "hops": [
+        "ell_Grek",
+        "eng_Latn",
+        "swh_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.38)"
+    },
+    {
+      "source": "ell_Grek",
+      "target": "ukr_Cyrl",
+      "status": "pivot_degraded",
+      "hops": [
+        "ell_Grek",
+        "eng_Latn",
+        "ukr_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.45)"
+    },
+    {
+      "source": "ell_Grek",
+      "target": "urd_Arab",
+      "status": "unvalidated_preview",
+      "hops": [
+        "ell_Grek",
+        "urd_Arab"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either ell_Grek or urd_Arab is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "eng_Latn",
+      "target": "arb_Arab",
+      "status": "validated_direct",
+      "hops": [
+        "eng_Latn",
+        "arb_Arab"
+      ],
+      "train_pairs": 10000,
+      "eval_sentences": 24,
+      "bleu": null,
+      "chrf": 2.74,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Validated direct pair (10000 training pairs)"
+    },
+    {
+      "source": "eng_Latn",
+      "target": "bel_Cyrl",
+      "status": "unvalidated_preview",
+      "hops": [
+        "eng_Latn",
+        "bel_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either eng_Latn or bel_Cyrl is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "eng_Latn",
+      "target": "ben_Beng",
+      "status": "unsupported",
+      "hops": [
+        "eng_Latn",
+        "ben_Beng"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Language pair eng_Latn -> ben_Beng includes an unvalidated or unseen script/language trajectory"
+    },
+    {
+      "source": "eng_Latn",
+      "target": "bul_Cyrl",
+      "status": "validated_direct",
+      "hops": [
+        "eng_Latn",
+        "bul_Cyrl"
+      ],
+      "train_pairs": 4000,
+      "eval_sentences": 24,
+      "bleu": null,
+      "chrf": 6.57,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Validated direct pair (4000 training pairs)"
+    },
+    {
+      "source": "eng_Latn",
+      "target": "deu_Latn",
+      "status": "validated_direct",
+      "hops": [
+        "eng_Latn",
+        "deu_Latn"
+      ],
+      "train_pairs": 20000,
+      "eval_sentences": 24,
+      "bleu": null,
+      "chrf": 9.66,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Validated direct pair (20000 training pairs)"
+    },
+    {
+      "source": "eng_Latn",
+      "target": "ell_Grek",
+      "status": "validated_direct",
+      "hops": [
+        "eng_Latn",
+        "ell_Grek"
+      ],
+      "train_pairs": 10000,
+      "eval_sentences": 24,
+      "bleu": null,
+      "chrf": 3.4,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Validated direct pair (10000 training pairs)"
+    },
+    {
+      "source": "eng_Latn",
+      "target": "fra_Latn",
+      "status": "validated_direct",
+      "hops": [
+        "eng_Latn",
+        "fra_Latn"
+      ],
+      "train_pairs": 20000,
+      "eval_sentences": 24,
+      "bleu": null,
+      "chrf": 5.14,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Validated direct pair (20000 training pairs)"
+    },
+    {
+      "source": "eng_Latn",
+      "target": "hin_Deva",
+      "status": "validated_direct",
+      "hops": [
+        "eng_Latn",
+        "hin_Deva"
+      ],
+      "train_pairs": 10000,
+      "eval_sentences": 24,
+      "bleu": null,
+      "chrf": 1.49,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Validated direct pair (10000 training pairs)"
+    },
+    {
+      "source": "eng_Latn",
+      "target": "mar_Deva",
+      "status": "validated_direct",
+      "hops": [
+        "eng_Latn",
+        "mar_Deva"
+      ],
+      "train_pairs": 4000,
+      "eval_sentences": 24,
+      "bleu": null,
+      "chrf": 5.92,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Validated direct pair (4000 training pairs)"
+    },
+    {
+      "source": "eng_Latn",
+      "target": "pes_Arab",
+      "status": "validated_direct",
+      "hops": [
+        "eng_Latn",
+        "pes_Arab"
+      ],
+      "train_pairs": 4000,
+      "eval_sentences": 24,
+      "bleu": null,
+      "chrf": 2.52,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Validated direct pair (4000 training pairs)"
+    },
+    {
+      "source": "eng_Latn",
+      "target": "por_Latn",
+      "status": "validated_direct",
+      "hops": [
+        "eng_Latn",
+        "por_Latn"
+      ],
+      "train_pairs": 10000,
+      "eval_sentences": 24,
+      "bleu": null,
+      "chrf": 9.18,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Validated direct pair (10000 training pairs)"
+    },
+    {
+      "source": "eng_Latn",
+      "target": "rus_Cyrl",
+      "status": "validated_direct",
+      "hops": [
+        "eng_Latn",
+        "rus_Cyrl"
+      ],
+      "train_pairs": 20000,
+      "eval_sentences": 24,
+      "bleu": null,
+      "chrf": 5.87,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Validated direct pair (20000 training pairs)"
+    },
+    {
+      "source": "eng_Latn",
+      "target": "spa_Latn",
+      "status": "validated_direct",
+      "hops": [
+        "eng_Latn",
+        "spa_Latn"
+      ],
+      "train_pairs": 20000,
+      "eval_sentences": 24,
+      "bleu": null,
+      "chrf": 5.93,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Validated direct pair (20000 training pairs)"
+    },
+    {
+      "source": "eng_Latn",
+      "target": "swh_Latn",
+      "status": "validated_direct",
+      "hops": [
+        "eng_Latn",
+        "swh_Latn"
+      ],
+      "train_pairs": 4000,
+      "eval_sentences": 24,
+      "bleu": null,
+      "chrf": 6.38,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Validated direct pair (4000 training pairs)"
+    },
+    {
+      "source": "eng_Latn",
+      "target": "ukr_Cyrl",
+      "status": "validated_direct",
+      "hops": [
+        "eng_Latn",
+        "ukr_Cyrl"
+      ],
+      "train_pairs": 10000,
+      "eval_sentences": 24,
+      "bleu": null,
+      "chrf": 5.71,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Validated direct pair (10000 training pairs)"
+    },
+    {
+      "source": "eng_Latn",
+      "target": "urd_Arab",
+      "status": "unvalidated_preview",
+      "hops": [
+        "eng_Latn",
+        "urd_Arab"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either eng_Latn or urd_Arab is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "fra_Latn",
+      "target": "arb_Arab",
+      "status": "validated_direct",
+      "hops": [
+        "fra_Latn",
+        "arb_Arab"
+      ],
+      "train_pairs": 8000,
+      "eval_sentences": 24,
+      "bleu": null,
+      "chrf": 2.56,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Validated direct pair (8000 training pairs)"
+    },
+    {
+      "source": "fra_Latn",
+      "target": "bel_Cyrl",
+      "status": "unvalidated_preview",
+      "hops": [
+        "fra_Latn",
+        "bel_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either fra_Latn or bel_Cyrl is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "fra_Latn",
+      "target": "ben_Beng",
+      "status": "unsupported",
+      "hops": [
+        "fra_Latn",
+        "ben_Beng"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Language pair fra_Latn -> ben_Beng includes an unvalidated or unseen script/language trajectory"
+    },
+    {
+      "source": "fra_Latn",
+      "target": "bul_Cyrl",
+      "status": "pivot_degraded",
+      "hops": [
+        "fra_Latn",
+        "eng_Latn",
+        "bul_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.43)"
+    },
+    {
+      "source": "fra_Latn",
+      "target": "deu_Latn",
+      "status": "validated_direct",
+      "hops": [
+        "fra_Latn",
+        "deu_Latn"
+      ],
+      "train_pairs": 14000,
+      "eval_sentences": 24,
+      "bleu": null,
+      "chrf": 9.79,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Validated direct pair (14000 training pairs)"
+    },
+    {
+      "source": "fra_Latn",
+      "target": "ell_Grek",
+      "status": "pivot_degraded",
+      "hops": [
+        "fra_Latn",
+        "eng_Latn",
+        "ell_Grek"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.51)"
+    },
+    {
+      "source": "fra_Latn",
+      "target": "eng_Latn",
+      "status": "validated_direct",
+      "hops": [
+        "fra_Latn",
+        "eng_Latn"
+      ],
+      "train_pairs": 20000,
+      "eval_sentences": 24,
+      "bleu": null,
+      "chrf": 5.92,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Validated direct pair (20000 training pairs)"
+    },
+    {
+      "source": "fra_Latn",
+      "target": "hin_Deva",
+      "status": "pivot_degraded",
+      "hops": [
+        "fra_Latn",
+        "eng_Latn",
+        "hin_Deva"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.51)"
+    },
+    {
+      "source": "fra_Latn",
+      "target": "mar_Deva",
+      "status": "pivot_degraded",
+      "hops": [
+        "fra_Latn",
+        "eng_Latn",
+        "mar_Deva"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.43)"
+    },
+    {
+      "source": "fra_Latn",
+      "target": "pes_Arab",
+      "status": "pivot_degraded",
+      "hops": [
+        "fra_Latn",
+        "eng_Latn",
+        "pes_Arab"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.43)"
+    },
+    {
+      "source": "fra_Latn",
+      "target": "por_Latn",
+      "status": "validated_pivot",
+      "hops": [
+        "fra_Latn",
+        "spa_Latn",
+        "por_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub spa_Latn (est. confidence 0.54)"
+    },
+    {
+      "source": "fra_Latn",
+      "target": "rus_Cyrl",
+      "status": "validated_direct",
+      "hops": [
+        "fra_Latn",
+        "rus_Cyrl"
+      ],
+      "train_pairs": 10000,
+      "eval_sentences": 24,
+      "bleu": null,
+      "chrf": 7.69,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Validated direct pair (10000 training pairs)"
+    },
+    {
+      "source": "fra_Latn",
+      "target": "spa_Latn",
+      "status": "validated_direct",
+      "hops": [
+        "fra_Latn",
+        "spa_Latn"
+      ],
+      "train_pairs": 14000,
+      "eval_sentences": 24,
+      "bleu": null,
+      "chrf": 8.16,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Validated direct pair (14000 training pairs)"
+    },
+    {
+      "source": "fra_Latn",
+      "target": "swh_Latn",
+      "status": "pivot_degraded",
+      "hops": [
+        "fra_Latn",
+        "eng_Latn",
+        "swh_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.43)"
+    },
+    {
+      "source": "fra_Latn",
+      "target": "ukr_Cyrl",
+      "status": "pivot_degraded",
+      "hops": [
+        "fra_Latn",
+        "eng_Latn",
+        "ukr_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.51)"
+    },
+    {
+      "source": "fra_Latn",
+      "target": "urd_Arab",
+      "status": "unvalidated_preview",
+      "hops": [
+        "fra_Latn",
+        "urd_Arab"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either fra_Latn or urd_Arab is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "hin_Deva",
+      "target": "arb_Arab",
+      "status": "pivot_degraded",
+      "hops": [
+        "hin_Deva",
+        "eng_Latn",
+        "arb_Arab"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.45)"
+    },
+    {
+      "source": "hin_Deva",
+      "target": "bel_Cyrl",
+      "status": "unvalidated_preview",
+      "hops": [
+        "hin_Deva",
+        "bel_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either hin_Deva or bel_Cyrl is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "hin_Deva",
+      "target": "ben_Beng",
+      "status": "unsupported",
+      "hops": [
+        "hin_Deva",
+        "ben_Beng"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Language pair hin_Deva -> ben_Beng includes an unvalidated or unseen script/language trajectory"
+    },
+    {
+      "source": "hin_Deva",
+      "target": "bul_Cyrl",
+      "status": "pivot_degraded",
+      "hops": [
+        "hin_Deva",
+        "eng_Latn",
+        "bul_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.38)"
+    },
+    {
+      "source": "hin_Deva",
+      "target": "deu_Latn",
+      "status": "pivot_degraded",
+      "hops": [
+        "hin_Deva",
+        "eng_Latn",
+        "deu_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.51)"
+    },
+    {
+      "source": "hin_Deva",
+      "target": "ell_Grek",
+      "status": "pivot_degraded",
+      "hops": [
+        "hin_Deva",
+        "eng_Latn",
+        "ell_Grek"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.45)"
+    },
+    {
+      "source": "hin_Deva",
+      "target": "eng_Latn",
+      "status": "validated_direct",
+      "hops": [
+        "hin_Deva",
+        "eng_Latn"
+      ],
+      "train_pairs": 10000,
+      "eval_sentences": 24,
+      "bleu": null,
+      "chrf": 5.35,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Validated direct pair (10000 training pairs)"
+    },
+    {
+      "source": "hin_Deva",
+      "target": "fra_Latn",
+      "status": "pivot_degraded",
+      "hops": [
+        "hin_Deva",
+        "eng_Latn",
+        "fra_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.51)"
+    },
+    {
+      "source": "hin_Deva",
+      "target": "mar_Deva",
+      "status": "pivot_degraded",
+      "hops": [
+        "hin_Deva",
+        "eng_Latn",
+        "mar_Deva"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.38)"
+    },
+    {
+      "source": "hin_Deva",
+      "target": "pes_Arab",
+      "status": "pivot_degraded",
+      "hops": [
+        "hin_Deva",
+        "eng_Latn",
+        "pes_Arab"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.38)"
+    },
+    {
+      "source": "hin_Deva",
+      "target": "por_Latn",
+      "status": "pivot_degraded",
+      "hops": [
+        "hin_Deva",
+        "eng_Latn",
+        "por_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.45)"
+    },
+    {
+      "source": "hin_Deva",
+      "target": "rus_Cyrl",
+      "status": "pivot_degraded",
+      "hops": [
+        "hin_Deva",
+        "eng_Latn",
+        "rus_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.51)"
+    },
+    {
+      "source": "hin_Deva",
+      "target": "spa_Latn",
+      "status": "pivot_degraded",
+      "hops": [
+        "hin_Deva",
+        "eng_Latn",
+        "spa_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.51)"
+    },
+    {
+      "source": "hin_Deva",
+      "target": "swh_Latn",
+      "status": "pivot_degraded",
+      "hops": [
+        "hin_Deva",
+        "eng_Latn",
+        "swh_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.38)"
+    },
+    {
+      "source": "hin_Deva",
+      "target": "ukr_Cyrl",
+      "status": "pivot_degraded",
+      "hops": [
+        "hin_Deva",
+        "eng_Latn",
+        "ukr_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.45)"
+    },
+    {
+      "source": "hin_Deva",
+      "target": "urd_Arab",
+      "status": "unvalidated_preview",
+      "hops": [
+        "hin_Deva",
+        "urd_Arab"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either hin_Deva or urd_Arab is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "mar_Deva",
+      "target": "arb_Arab",
+      "status": "pivot_degraded",
+      "hops": [
+        "mar_Deva",
+        "eng_Latn",
+        "arb_Arab"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.38)"
+    },
+    {
+      "source": "mar_Deva",
+      "target": "bel_Cyrl",
+      "status": "unvalidated_preview",
+      "hops": [
+        "mar_Deva",
+        "bel_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either mar_Deva or bel_Cyrl is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "mar_Deva",
+      "target": "ben_Beng",
+      "status": "unsupported",
+      "hops": [
+        "mar_Deva",
+        "ben_Beng"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Language pair mar_Deva -> ben_Beng includes an unvalidated or unseen script/language trajectory"
+    },
+    {
+      "source": "mar_Deva",
+      "target": "bul_Cyrl",
+      "status": "pivot_degraded",
+      "hops": [
+        "mar_Deva",
+        "eng_Latn",
+        "bul_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.32)"
+    },
+    {
+      "source": "mar_Deva",
+      "target": "deu_Latn",
+      "status": "pivot_degraded",
+      "hops": [
+        "mar_Deva",
+        "eng_Latn",
+        "deu_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.43)"
+    },
+    {
+      "source": "mar_Deva",
+      "target": "ell_Grek",
+      "status": "pivot_degraded",
+      "hops": [
+        "mar_Deva",
+        "eng_Latn",
+        "ell_Grek"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.38)"
+    },
+    {
+      "source": "mar_Deva",
+      "target": "eng_Latn",
+      "status": "validated_direct",
+      "hops": [
+        "mar_Deva",
+        "eng_Latn"
+      ],
+      "train_pairs": 4000,
+      "eval_sentences": 24,
+      "bleu": null,
+      "chrf": 6.8,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Validated direct pair (4000 training pairs)"
+    },
+    {
+      "source": "mar_Deva",
+      "target": "fra_Latn",
+      "status": "pivot_degraded",
+      "hops": [
+        "mar_Deva",
+        "eng_Latn",
+        "fra_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.43)"
+    },
+    {
+      "source": "mar_Deva",
+      "target": "hin_Deva",
+      "status": "pivot_degraded",
+      "hops": [
+        "mar_Deva",
+        "eng_Latn",
+        "hin_Deva"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.38)"
+    },
+    {
+      "source": "mar_Deva",
+      "target": "pes_Arab",
+      "status": "pivot_degraded",
+      "hops": [
+        "mar_Deva",
+        "eng_Latn",
+        "pes_Arab"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.32)"
+    },
+    {
+      "source": "mar_Deva",
+      "target": "por_Latn",
+      "status": "pivot_degraded",
+      "hops": [
+        "mar_Deva",
+        "eng_Latn",
+        "por_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.38)"
+    },
+    {
+      "source": "mar_Deva",
+      "target": "rus_Cyrl",
+      "status": "pivot_degraded",
+      "hops": [
+        "mar_Deva",
+        "eng_Latn",
+        "rus_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.43)"
+    },
+    {
+      "source": "mar_Deva",
+      "target": "spa_Latn",
+      "status": "pivot_degraded",
+      "hops": [
+        "mar_Deva",
+        "eng_Latn",
+        "spa_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.43)"
+    },
+    {
+      "source": "mar_Deva",
+      "target": "swh_Latn",
+      "status": "pivot_degraded",
+      "hops": [
+        "mar_Deva",
+        "eng_Latn",
+        "swh_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.32)"
+    },
+    {
+      "source": "mar_Deva",
+      "target": "ukr_Cyrl",
+      "status": "pivot_degraded",
+      "hops": [
+        "mar_Deva",
+        "eng_Latn",
+        "ukr_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.38)"
+    },
+    {
+      "source": "mar_Deva",
+      "target": "urd_Arab",
+      "status": "unvalidated_preview",
+      "hops": [
+        "mar_Deva",
+        "urd_Arab"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either mar_Deva or urd_Arab is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "pes_Arab",
+      "target": "arb_Arab",
+      "status": "pivot_degraded",
+      "hops": [
+        "pes_Arab",
+        "eng_Latn",
+        "arb_Arab"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.38)"
+    },
+    {
+      "source": "pes_Arab",
+      "target": "bel_Cyrl",
+      "status": "unvalidated_preview",
+      "hops": [
+        "pes_Arab",
+        "bel_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either pes_Arab or bel_Cyrl is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "pes_Arab",
+      "target": "ben_Beng",
+      "status": "unsupported",
+      "hops": [
+        "pes_Arab",
+        "ben_Beng"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Language pair pes_Arab -> ben_Beng includes an unvalidated or unseen script/language trajectory"
+    },
+    {
+      "source": "pes_Arab",
+      "target": "bul_Cyrl",
+      "status": "pivot_degraded",
+      "hops": [
+        "pes_Arab",
+        "eng_Latn",
+        "bul_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.32)"
+    },
+    {
+      "source": "pes_Arab",
+      "target": "deu_Latn",
+      "status": "pivot_degraded",
+      "hops": [
+        "pes_Arab",
+        "eng_Latn",
+        "deu_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.43)"
+    },
+    {
+      "source": "pes_Arab",
+      "target": "ell_Grek",
+      "status": "pivot_degraded",
+      "hops": [
+        "pes_Arab",
+        "eng_Latn",
+        "ell_Grek"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.38)"
+    },
+    {
+      "source": "pes_Arab",
+      "target": "eng_Latn",
+      "status": "validated_direct",
+      "hops": [
+        "pes_Arab",
+        "eng_Latn"
+      ],
+      "train_pairs": 4000,
+      "eval_sentences": 24,
+      "bleu": null,
+      "chrf": 5.55,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Validated direct pair (4000 training pairs)"
+    },
+    {
+      "source": "pes_Arab",
+      "target": "fra_Latn",
+      "status": "pivot_degraded",
+      "hops": [
+        "pes_Arab",
+        "eng_Latn",
+        "fra_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.43)"
+    },
+    {
+      "source": "pes_Arab",
+      "target": "hin_Deva",
+      "status": "pivot_degraded",
+      "hops": [
+        "pes_Arab",
+        "eng_Latn",
+        "hin_Deva"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.38)"
+    },
+    {
+      "source": "pes_Arab",
+      "target": "mar_Deva",
+      "status": "pivot_degraded",
+      "hops": [
+        "pes_Arab",
+        "eng_Latn",
+        "mar_Deva"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.32)"
+    },
+    {
+      "source": "pes_Arab",
+      "target": "por_Latn",
+      "status": "pivot_degraded",
+      "hops": [
+        "pes_Arab",
+        "eng_Latn",
+        "por_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.38)"
+    },
+    {
+      "source": "pes_Arab",
+      "target": "rus_Cyrl",
+      "status": "pivot_degraded",
+      "hops": [
+        "pes_Arab",
+        "eng_Latn",
+        "rus_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.43)"
+    },
+    {
+      "source": "pes_Arab",
+      "target": "spa_Latn",
+      "status": "pivot_degraded",
+      "hops": [
+        "pes_Arab",
+        "eng_Latn",
+        "spa_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.43)"
+    },
+    {
+      "source": "pes_Arab",
+      "target": "swh_Latn",
+      "status": "pivot_degraded",
+      "hops": [
+        "pes_Arab",
+        "eng_Latn",
+        "swh_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.32)"
+    },
+    {
+      "source": "pes_Arab",
+      "target": "ukr_Cyrl",
+      "status": "pivot_degraded",
+      "hops": [
+        "pes_Arab",
+        "eng_Latn",
+        "ukr_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.38)"
+    },
+    {
+      "source": "pes_Arab",
+      "target": "urd_Arab",
+      "status": "unvalidated_preview",
+      "hops": [
+        "pes_Arab",
+        "urd_Arab"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either pes_Arab or urd_Arab is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "por_Latn",
+      "target": "arb_Arab",
+      "status": "pivot_degraded",
+      "hops": [
+        "por_Latn",
+        "eng_Latn",
+        "arb_Arab"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.45)"
+    },
+    {
+      "source": "por_Latn",
+      "target": "bel_Cyrl",
+      "status": "unvalidated_preview",
+      "hops": [
+        "por_Latn",
+        "bel_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either por_Latn or bel_Cyrl is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "por_Latn",
+      "target": "ben_Beng",
+      "status": "unsupported",
+      "hops": [
+        "por_Latn",
+        "ben_Beng"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Language pair por_Latn -> ben_Beng includes an unvalidated or unseen script/language trajectory"
+    },
+    {
+      "source": "por_Latn",
+      "target": "bul_Cyrl",
+      "status": "pivot_degraded",
+      "hops": [
+        "por_Latn",
+        "eng_Latn",
+        "bul_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.38)"
+    },
+    {
+      "source": "por_Latn",
+      "target": "deu_Latn",
+      "status": "validated_pivot",
+      "hops": [
+        "por_Latn",
+        "spa_Latn",
+        "deu_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub spa_Latn (est. confidence 0.53)"
+    },
+    {
+      "source": "por_Latn",
+      "target": "ell_Grek",
+      "status": "pivot_degraded",
+      "hops": [
+        "por_Latn",
+        "eng_Latn",
+        "ell_Grek"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.45)"
+    },
+    {
+      "source": "por_Latn",
+      "target": "eng_Latn",
+      "status": "validated_direct",
+      "hops": [
+        "por_Latn",
+        "eng_Latn"
+      ],
+      "train_pairs": 10000,
+      "eval_sentences": 24,
+      "bleu": null,
+      "chrf": 7.98,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Validated direct pair (10000 training pairs)"
+    },
+    {
+      "source": "por_Latn",
+      "target": "fra_Latn",
+      "status": "validated_pivot",
+      "hops": [
+        "por_Latn",
+        "spa_Latn",
+        "fra_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub spa_Latn (est. confidence 0.54)"
+    },
+    {
+      "source": "por_Latn",
+      "target": "hin_Deva",
+      "status": "pivot_degraded",
+      "hops": [
+        "por_Latn",
+        "eng_Latn",
+        "hin_Deva"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.45)"
+    },
+    {
+      "source": "por_Latn",
+      "target": "mar_Deva",
+      "status": "pivot_degraded",
+      "hops": [
+        "por_Latn",
+        "eng_Latn",
+        "mar_Deva"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.38)"
+    },
+    {
+      "source": "por_Latn",
+      "target": "pes_Arab",
+      "status": "pivot_degraded",
+      "hops": [
+        "por_Latn",
+        "eng_Latn",
+        "pes_Arab"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.38)"
+    },
+    {
+      "source": "por_Latn",
+      "target": "rus_Cyrl",
+      "status": "pivot_degraded",
+      "hops": [
+        "por_Latn",
+        "eng_Latn",
+        "rus_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.51)"
+    },
+    {
+      "source": "por_Latn",
+      "target": "spa_Latn",
+      "status": "validated_direct",
+      "hops": [
+        "por_Latn",
+        "spa_Latn"
+      ],
+      "train_pairs": 14000,
+      "eval_sentences": 24,
+      "bleu": null,
+      "chrf": 7.78,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Validated direct pair (14000 training pairs)"
+    },
+    {
+      "source": "por_Latn",
+      "target": "swh_Latn",
+      "status": "pivot_degraded",
+      "hops": [
+        "por_Latn",
+        "eng_Latn",
+        "swh_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.38)"
+    },
+    {
+      "source": "por_Latn",
+      "target": "ukr_Cyrl",
+      "status": "pivot_degraded",
+      "hops": [
+        "por_Latn",
+        "eng_Latn",
+        "ukr_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.45)"
+    },
+    {
+      "source": "por_Latn",
+      "target": "urd_Arab",
+      "status": "unvalidated_preview",
+      "hops": [
+        "por_Latn",
+        "urd_Arab"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either por_Latn or urd_Arab is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "rus_Cyrl",
+      "target": "arb_Arab",
+      "status": "pivot_degraded",
+      "hops": [
+        "rus_Cyrl",
+        "eng_Latn",
+        "arb_Arab"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.51)"
+    },
+    {
+      "source": "rus_Cyrl",
+      "target": "bel_Cyrl",
+      "status": "unvalidated_preview",
+      "hops": [
+        "rus_Cyrl",
+        "bel_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either rus_Cyrl or bel_Cyrl is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "rus_Cyrl",
+      "target": "ben_Beng",
+      "status": "unsupported",
+      "hops": [
+        "rus_Cyrl",
+        "ben_Beng"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Language pair rus_Cyrl -> ben_Beng includes an unvalidated or unseen script/language trajectory"
+    },
+    {
+      "source": "rus_Cyrl",
+      "target": "bul_Cyrl",
+      "status": "pivot_degraded",
+      "hops": [
+        "rus_Cyrl",
+        "eng_Latn",
+        "bul_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.43)"
+    },
+    {
+      "source": "rus_Cyrl",
+      "target": "deu_Latn",
+      "status": "validated_direct",
+      "hops": [
+        "rus_Cyrl",
+        "deu_Latn"
+      ],
+      "train_pairs": 10000,
+      "eval_sentences": 24,
+      "bleu": null,
+      "chrf": 7.38,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Validated direct pair (10000 training pairs)"
+    },
+    {
+      "source": "rus_Cyrl",
+      "target": "ell_Grek",
+      "status": "pivot_degraded",
+      "hops": [
+        "rus_Cyrl",
+        "eng_Latn",
+        "ell_Grek"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.51)"
+    },
+    {
+      "source": "rus_Cyrl",
+      "target": "eng_Latn",
+      "status": "validated_direct",
+      "hops": [
+        "rus_Cyrl",
+        "eng_Latn"
+      ],
+      "train_pairs": 20000,
+      "eval_sentences": 24,
+      "bleu": null,
+      "chrf": 6.71,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Validated direct pair (20000 training pairs)"
+    },
+    {
+      "source": "rus_Cyrl",
+      "target": "fra_Latn",
+      "status": "validated_direct",
+      "hops": [
+        "rus_Cyrl",
+        "fra_Latn"
+      ],
+      "train_pairs": 10000,
+      "eval_sentences": 24,
+      "bleu": null,
+      "chrf": 4.85,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Validated direct pair (10000 training pairs)"
+    },
+    {
+      "source": "rus_Cyrl",
+      "target": "hin_Deva",
+      "status": "pivot_degraded",
+      "hops": [
+        "rus_Cyrl",
+        "eng_Latn",
+        "hin_Deva"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.51)"
+    },
+    {
+      "source": "rus_Cyrl",
+      "target": "mar_Deva",
+      "status": "pivot_degraded",
+      "hops": [
+        "rus_Cyrl",
+        "eng_Latn",
+        "mar_Deva"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.43)"
+    },
+    {
+      "source": "rus_Cyrl",
+      "target": "pes_Arab",
+      "status": "pivot_degraded",
+      "hops": [
+        "rus_Cyrl",
+        "eng_Latn",
+        "pes_Arab"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.43)"
+    },
+    {
+      "source": "rus_Cyrl",
+      "target": "por_Latn",
+      "status": "pivot_degraded",
+      "hops": [
+        "rus_Cyrl",
+        "eng_Latn",
+        "por_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.51)"
+    },
+    {
+      "source": "rus_Cyrl",
+      "target": "spa_Latn",
+      "status": "validated_direct",
+      "hops": [
+        "rus_Cyrl",
+        "spa_Latn"
+      ],
+      "train_pairs": 10000,
+      "eval_sentences": 24,
+      "bleu": null,
+      "chrf": 5.71,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Validated direct pair (10000 training pairs)"
+    },
+    {
+      "source": "rus_Cyrl",
+      "target": "swh_Latn",
+      "status": "pivot_degraded",
+      "hops": [
+        "rus_Cyrl",
+        "eng_Latn",
+        "swh_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.43)"
+    },
+    {
+      "source": "rus_Cyrl",
+      "target": "ukr_Cyrl",
+      "status": "pivot_degraded",
+      "hops": [
+        "rus_Cyrl",
+        "eng_Latn",
+        "ukr_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.51)"
+    },
+    {
+      "source": "rus_Cyrl",
+      "target": "urd_Arab",
+      "status": "unvalidated_preview",
+      "hops": [
+        "rus_Cyrl",
+        "urd_Arab"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either rus_Cyrl or urd_Arab is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "spa_Latn",
+      "target": "arb_Arab",
+      "status": "pivot_degraded",
+      "hops": [
+        "spa_Latn",
+        "eng_Latn",
+        "arb_Arab"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.51)"
+    },
+    {
+      "source": "spa_Latn",
+      "target": "bel_Cyrl",
+      "status": "unvalidated_preview",
+      "hops": [
+        "spa_Latn",
+        "bel_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either spa_Latn or bel_Cyrl is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "spa_Latn",
+      "target": "ben_Beng",
+      "status": "unsupported",
+      "hops": [
+        "spa_Latn",
+        "ben_Beng"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Language pair spa_Latn -> ben_Beng includes an unvalidated or unseen script/language trajectory"
+    },
+    {
+      "source": "spa_Latn",
+      "target": "bul_Cyrl",
+      "status": "pivot_degraded",
+      "hops": [
+        "spa_Latn",
+        "eng_Latn",
+        "bul_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.43)"
+    },
+    {
+      "source": "spa_Latn",
+      "target": "deu_Latn",
+      "status": "validated_direct",
+      "hops": [
+        "spa_Latn",
+        "deu_Latn"
+      ],
+      "train_pairs": 12000,
+      "eval_sentences": 24,
+      "bleu": null,
+      "chrf": 9.35,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Validated direct pair (12000 training pairs)"
+    },
+    {
+      "source": "spa_Latn",
+      "target": "ell_Grek",
+      "status": "pivot_degraded",
+      "hops": [
+        "spa_Latn",
+        "eng_Latn",
+        "ell_Grek"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.51)"
+    },
+    {
+      "source": "spa_Latn",
+      "target": "eng_Latn",
+      "status": "validated_direct",
+      "hops": [
+        "spa_Latn",
+        "eng_Latn"
+      ],
+      "train_pairs": 20000,
+      "eval_sentences": 24,
+      "bleu": null,
+      "chrf": 7.12,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Validated direct pair (20000 training pairs)"
+    },
+    {
+      "source": "spa_Latn",
+      "target": "fra_Latn",
+      "status": "validated_direct",
+      "hops": [
+        "spa_Latn",
+        "fra_Latn"
+      ],
+      "train_pairs": 14000,
+      "eval_sentences": 24,
+      "bleu": null,
+      "chrf": 4.79,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Validated direct pair (14000 training pairs)"
+    },
+    {
+      "source": "spa_Latn",
+      "target": "hin_Deva",
+      "status": "pivot_degraded",
+      "hops": [
+        "spa_Latn",
+        "eng_Latn",
+        "hin_Deva"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.51)"
+    },
+    {
+      "source": "spa_Latn",
+      "target": "mar_Deva",
+      "status": "pivot_degraded",
+      "hops": [
+        "spa_Latn",
+        "eng_Latn",
+        "mar_Deva"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.43)"
+    },
+    {
+      "source": "spa_Latn",
+      "target": "pes_Arab",
+      "status": "pivot_degraded",
+      "hops": [
+        "spa_Latn",
+        "eng_Latn",
+        "pes_Arab"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.43)"
+    },
+    {
+      "source": "spa_Latn",
+      "target": "por_Latn",
+      "status": "validated_direct",
+      "hops": [
+        "spa_Latn",
+        "por_Latn"
+      ],
+      "train_pairs": 14000,
+      "eval_sentences": 24,
+      "bleu": null,
+      "chrf": 7.16,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Validated direct pair (14000 training pairs)"
+    },
+    {
+      "source": "spa_Latn",
+      "target": "rus_Cyrl",
+      "status": "validated_direct",
+      "hops": [
+        "spa_Latn",
+        "rus_Cyrl"
+      ],
+      "train_pairs": 10000,
+      "eval_sentences": 24,
+      "bleu": null,
+      "chrf": 2.78,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Validated direct pair (10000 training pairs)"
+    },
+    {
+      "source": "spa_Latn",
+      "target": "swh_Latn",
+      "status": "pivot_degraded",
+      "hops": [
+        "spa_Latn",
+        "eng_Latn",
+        "swh_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.43)"
+    },
+    {
+      "source": "spa_Latn",
+      "target": "ukr_Cyrl",
+      "status": "pivot_degraded",
+      "hops": [
+        "spa_Latn",
+        "eng_Latn",
+        "ukr_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.51)"
+    },
+    {
+      "source": "spa_Latn",
+      "target": "urd_Arab",
+      "status": "unvalidated_preview",
+      "hops": [
+        "spa_Latn",
+        "urd_Arab"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either spa_Latn or urd_Arab is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "swh_Latn",
+      "target": "arb_Arab",
+      "status": "pivot_degraded",
+      "hops": [
+        "swh_Latn",
+        "eng_Latn",
+        "arb_Arab"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.38)"
+    },
+    {
+      "source": "swh_Latn",
+      "target": "bel_Cyrl",
+      "status": "unvalidated_preview",
+      "hops": [
+        "swh_Latn",
+        "bel_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either swh_Latn or bel_Cyrl is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "swh_Latn",
+      "target": "ben_Beng",
+      "status": "unsupported",
+      "hops": [
+        "swh_Latn",
+        "ben_Beng"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Language pair swh_Latn -> ben_Beng includes an unvalidated or unseen script/language trajectory"
+    },
+    {
+      "source": "swh_Latn",
+      "target": "bul_Cyrl",
+      "status": "pivot_degraded",
+      "hops": [
+        "swh_Latn",
+        "eng_Latn",
+        "bul_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.32)"
+    },
+    {
+      "source": "swh_Latn",
+      "target": "deu_Latn",
+      "status": "pivot_degraded",
+      "hops": [
+        "swh_Latn",
+        "eng_Latn",
+        "deu_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.43)"
+    },
+    {
+      "source": "swh_Latn",
+      "target": "ell_Grek",
+      "status": "pivot_degraded",
+      "hops": [
+        "swh_Latn",
+        "eng_Latn",
+        "ell_Grek"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.38)"
+    },
+    {
+      "source": "swh_Latn",
+      "target": "eng_Latn",
+      "status": "validated_direct",
+      "hops": [
+        "swh_Latn",
+        "eng_Latn"
+      ],
+      "train_pairs": 4000,
+      "eval_sentences": 24,
+      "bleu": null,
+      "chrf": 6.71,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Validated direct pair (4000 training pairs)"
+    },
+    {
+      "source": "swh_Latn",
+      "target": "fra_Latn",
+      "status": "pivot_degraded",
+      "hops": [
+        "swh_Latn",
+        "eng_Latn",
+        "fra_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.43)"
+    },
+    {
+      "source": "swh_Latn",
+      "target": "hin_Deva",
+      "status": "pivot_degraded",
+      "hops": [
+        "swh_Latn",
+        "eng_Latn",
+        "hin_Deva"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.38)"
+    },
+    {
+      "source": "swh_Latn",
+      "target": "mar_Deva",
+      "status": "pivot_degraded",
+      "hops": [
+        "swh_Latn",
+        "eng_Latn",
+        "mar_Deva"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.32)"
+    },
+    {
+      "source": "swh_Latn",
+      "target": "pes_Arab",
+      "status": "pivot_degraded",
+      "hops": [
+        "swh_Latn",
+        "eng_Latn",
+        "pes_Arab"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.32)"
+    },
+    {
+      "source": "swh_Latn",
+      "target": "por_Latn",
+      "status": "pivot_degraded",
+      "hops": [
+        "swh_Latn",
+        "eng_Latn",
+        "por_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.38)"
+    },
+    {
+      "source": "swh_Latn",
+      "target": "rus_Cyrl",
+      "status": "pivot_degraded",
+      "hops": [
+        "swh_Latn",
+        "eng_Latn",
+        "rus_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.43)"
+    },
+    {
+      "source": "swh_Latn",
+      "target": "spa_Latn",
+      "status": "pivot_degraded",
+      "hops": [
+        "swh_Latn",
+        "eng_Latn",
+        "spa_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.43)"
+    },
+    {
+      "source": "swh_Latn",
+      "target": "ukr_Cyrl",
+      "status": "pivot_degraded",
+      "hops": [
+        "swh_Latn",
+        "eng_Latn",
+        "ukr_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.38)"
+    },
+    {
+      "source": "swh_Latn",
+      "target": "urd_Arab",
+      "status": "unvalidated_preview",
+      "hops": [
+        "swh_Latn",
+        "urd_Arab"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either swh_Latn or urd_Arab is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "ukr_Cyrl",
+      "target": "arb_Arab",
+      "status": "pivot_degraded",
+      "hops": [
+        "ukr_Cyrl",
+        "eng_Latn",
+        "arb_Arab"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.45)"
+    },
+    {
+      "source": "ukr_Cyrl",
+      "target": "bel_Cyrl",
+      "status": "unvalidated_preview",
+      "hops": [
+        "ukr_Cyrl",
+        "bel_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either ukr_Cyrl or bel_Cyrl is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "ukr_Cyrl",
+      "target": "ben_Beng",
+      "status": "unsupported",
+      "hops": [
+        "ukr_Cyrl",
+        "ben_Beng"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Language pair ukr_Cyrl -> ben_Beng includes an unvalidated or unseen script/language trajectory"
+    },
+    {
+      "source": "ukr_Cyrl",
+      "target": "bul_Cyrl",
+      "status": "pivot_degraded",
+      "hops": [
+        "ukr_Cyrl",
+        "eng_Latn",
+        "bul_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.38)"
+    },
+    {
+      "source": "ukr_Cyrl",
+      "target": "deu_Latn",
+      "status": "pivot_degraded",
+      "hops": [
+        "ukr_Cyrl",
+        "eng_Latn",
+        "deu_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.51)"
+    },
+    {
+      "source": "ukr_Cyrl",
+      "target": "ell_Grek",
+      "status": "pivot_degraded",
+      "hops": [
+        "ukr_Cyrl",
+        "eng_Latn",
+        "ell_Grek"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.45)"
+    },
+    {
+      "source": "ukr_Cyrl",
+      "target": "eng_Latn",
+      "status": "validated_direct",
+      "hops": [
+        "ukr_Cyrl",
+        "eng_Latn"
+      ],
+      "train_pairs": 10000,
+      "eval_sentences": 24,
+      "bleu": null,
+      "chrf": 5.75,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Validated direct pair (10000 training pairs)"
+    },
+    {
+      "source": "ukr_Cyrl",
+      "target": "fra_Latn",
+      "status": "pivot_degraded",
+      "hops": [
+        "ukr_Cyrl",
+        "eng_Latn",
+        "fra_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.51)"
+    },
+    {
+      "source": "ukr_Cyrl",
+      "target": "hin_Deva",
+      "status": "pivot_degraded",
+      "hops": [
+        "ukr_Cyrl",
+        "eng_Latn",
+        "hin_Deva"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.45)"
+    },
+    {
+      "source": "ukr_Cyrl",
+      "target": "mar_Deva",
+      "status": "pivot_degraded",
+      "hops": [
+        "ukr_Cyrl",
+        "eng_Latn",
+        "mar_Deva"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.38)"
+    },
+    {
+      "source": "ukr_Cyrl",
+      "target": "pes_Arab",
+      "status": "pivot_degraded",
+      "hops": [
+        "ukr_Cyrl",
+        "eng_Latn",
+        "pes_Arab"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.38)"
+    },
+    {
+      "source": "ukr_Cyrl",
+      "target": "por_Latn",
+      "status": "pivot_degraded",
+      "hops": [
+        "ukr_Cyrl",
+        "eng_Latn",
+        "por_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.45)"
+    },
+    {
+      "source": "ukr_Cyrl",
+      "target": "rus_Cyrl",
+      "status": "pivot_degraded",
+      "hops": [
+        "ukr_Cyrl",
+        "eng_Latn",
+        "rus_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.51)"
+    },
+    {
+      "source": "ukr_Cyrl",
+      "target": "spa_Latn",
+      "status": "pivot_degraded",
+      "hops": [
+        "ukr_Cyrl",
+        "eng_Latn",
+        "spa_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.51)"
+    },
+    {
+      "source": "ukr_Cyrl",
+      "target": "swh_Latn",
+      "status": "pivot_degraded",
+      "hops": [
+        "ukr_Cyrl",
+        "eng_Latn",
+        "swh_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "No direct edge; routed via hub eng_Latn (est. confidence 0.38)"
+    },
+    {
+      "source": "ukr_Cyrl",
+      "target": "urd_Arab",
+      "status": "unvalidated_preview",
+      "hops": [
+        "ukr_Cyrl",
+        "urd_Arab"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either ukr_Cyrl or urd_Arab is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "urd_Arab",
+      "target": "arb_Arab",
+      "status": "unvalidated_preview",
+      "hops": [
+        "urd_Arab",
+        "arb_Arab"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either urd_Arab or arb_Arab is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "urd_Arab",
+      "target": "bel_Cyrl",
+      "status": "unvalidated_preview",
+      "hops": [
+        "urd_Arab",
+        "bel_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either urd_Arab or bel_Cyrl is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "urd_Arab",
+      "target": "ben_Beng",
+      "status": "unsupported",
+      "hops": [
+        "urd_Arab",
+        "ben_Beng"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Language pair urd_Arab -> ben_Beng includes an unvalidated or unseen script/language trajectory"
+    },
+    {
+      "source": "urd_Arab",
+      "target": "bul_Cyrl",
+      "status": "unvalidated_preview",
+      "hops": [
+        "urd_Arab",
+        "bul_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either urd_Arab or bul_Cyrl is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "urd_Arab",
+      "target": "deu_Latn",
+      "status": "unvalidated_preview",
+      "hops": [
+        "urd_Arab",
+        "deu_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either urd_Arab or deu_Latn is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "urd_Arab",
+      "target": "ell_Grek",
+      "status": "unvalidated_preview",
+      "hops": [
+        "urd_Arab",
+        "ell_Grek"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either urd_Arab or ell_Grek is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "urd_Arab",
+      "target": "eng_Latn",
+      "status": "unvalidated_preview",
+      "hops": [
+        "urd_Arab",
+        "eng_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either urd_Arab or eng_Latn is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "urd_Arab",
+      "target": "fra_Latn",
+      "status": "unvalidated_preview",
+      "hops": [
+        "urd_Arab",
+        "fra_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either urd_Arab or fra_Latn is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "urd_Arab",
+      "target": "hin_Deva",
+      "status": "unvalidated_preview",
+      "hops": [
+        "urd_Arab",
+        "hin_Deva"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either urd_Arab or hin_Deva is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "urd_Arab",
+      "target": "mar_Deva",
+      "status": "unvalidated_preview",
+      "hops": [
+        "urd_Arab",
+        "mar_Deva"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either urd_Arab or mar_Deva is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "urd_Arab",
+      "target": "pes_Arab",
+      "status": "unvalidated_preview",
+      "hops": [
+        "urd_Arab",
+        "pes_Arab"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either urd_Arab or pes_Arab is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "urd_Arab",
+      "target": "por_Latn",
+      "status": "unvalidated_preview",
+      "hops": [
+        "urd_Arab",
+        "por_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either urd_Arab or por_Latn is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "urd_Arab",
+      "target": "rus_Cyrl",
+      "status": "unvalidated_preview",
+      "hops": [
+        "urd_Arab",
+        "rus_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either urd_Arab or rus_Cyrl is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "urd_Arab",
+      "target": "spa_Latn",
+      "status": "unvalidated_preview",
+      "hops": [
+        "urd_Arab",
+        "spa_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either urd_Arab or spa_Latn is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "urd_Arab",
+      "target": "swh_Latn",
+      "status": "unvalidated_preview",
+      "hops": [
+        "urd_Arab",
+        "swh_Latn"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either urd_Arab or swh_Latn is reserved/untrained; capped to unvalidated preview"
+    },
+    {
+      "source": "urd_Arab",
+      "target": "ukr_Cyrl",
+      "status": "unvalidated_preview",
+      "hops": [
+        "urd_Arab",
+        "ukr_Cyrl"
+      ],
+      "train_pairs": 0,
+      "eval_sentences": 0,
+      "bleu": null,
+      "chrf": null,
+      "qe_ece": null,
+      "numeric_preservation": null,
+      "notes": "Either urd_Arab or ukr_Cyrl is reserved/untrained; capped to unvalidated preview"
+    }
+  ],
+  "summary": {
+    "PivotDegraded": 136,
+    "Unsupported": 32,
+    "UnvalidatedPreview": 58,
+    "ValidatedDirect": 42,
+    "ValidatedPivot": 4
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "base_url": "http://127.0.0.1:8791",
+  "checks": {
+    "health": {
+      "status": "ok",
+      "offline_only": true,
+      "model_id": "manytongues-multi-seed17",
+      "model_sha256": "3dfa1844099e1929838efd79eea04364d9323bd288c97ce800dca62d514430c1",
+      "vocab_sha256": "46ccba450848abad15abdcbe3fdd53063f5ae8111b36d5f4855848277b2f33cb",
+      "vocab_size": 8192,
+      "registry_revision": 18,
+      "tm_entries": 40000
+    },
+    "capabilities_count": {
+      "languages": 17
+    },
+    "spa_shell": {
+      "bytes": 437,
+      "ok": true
+    },
+    "code_switched_translate": {
+      "request_id": "9440258d-88a2-49c0-ae19-9321ed80cc20",
+      "status": "validated_direct",
+      "confidence": 0.10000000149011612,
+      "placeholders": "7/7",
+      "has_pivot_comparison": true
+    },
+    "revision": {
+      "revisions_count": 1
+    },
+    "exports": {
+      "jsonl": 10638,
+      "tmx": 1379,
+      "tsv": 1072,
+      "markdown": 2164
+    },
+    "telemetry_and_sessions": {
+      "sessions": 1,
+      "glossary_valid": true,
+      "metrics_bytes": 1308
+    },
+    "unseen_safety_gate": {
+      "status": "abstained_low_confidence",
+      "confidence": 0.10000000149011612,
+      "capped": true
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "corpus_path": "data/processed/train.jsonl",
+  "license_cleared": true,
+  "rejected_licenses": [],
+  "stats": {
+    "total_records": 5000,
+    "unique_source_hashes": 5000,
+    "back_translated_records": 0,
+    "pairs": {
+      "arb_Arab->eng_Latn": 1450,
+      "arb_Arab->fra_Latn": 1410,
+      "bul_Cyrl->eng_Latn": 1509,
+      "deu_Latn->eng_Latn": 631
+    },
+    "licenses": {
+      "CC-BY 2.0 FR": 3589,
+      "CC-BY-SA 3.0": 1410,
+      "MIT (ManyTongues Synthetic Fixture)": 1
+    },
+    "domains": {
+      "Conversational": 3589,
+      "Encyclopedic": 1410,
+      "ProductNote": 1
+    },
+    "mean_source_chars": 50.1312,
+    "mean_target_chars": 57.4826,
+    "mean_char_length_ratio": 1.1746043962209451,
+    "p95_source_chars": 176,
+    "records_with_numbers": 600
+  }
+}

@@ -18,11 +18,16 @@ __pycache__/
 /web/dist/
 /web/.vite/
 
-# Large downloaded corpora, checkpoints, and scratch runs
+# Large downloaded corpora, binary weights, runtime DBs, and scratch runs
 /data/raw/
 /data/cache/
 /data/checkpoints/
+/data/processed/*.jsonl
+/data/manytongues.db
 /models/checkpoints/
+/models/*.mtw
+/models/*.mtvoc
+/evidence/runs/latest
 /evidence/tmp/
 /tmp/
 

@@ -98,8 +98,10 @@ def build_capability_matrix_summary(
         for cell in summary["top_evaluated_cells"]:
             chrf_s = f"{cell['chrf']:.2f}" if cell["chrf"] is not None else "N/A"
             num_s = f"{cell['numeric_preservation']:.2%}" if cell["numeric_preservation"] is not None else "N/A"
+            ceil_v = cell.get("ceiling")
+            ceil_s = f"{ceil_v:.2f}" if ceil_v is not None else "-"
             lines.append(
-                f"| `{cell['pair']}` | `{cell['status']}` | `{cell['hops']}` | {cell['eval_sentences']} | {chrf_s} | {num_s} | {cell['ceiling']:.2f} |"
+                f"| `{cell['pair']}` | `{cell['status']}` | `{cell['hops']}` | {cell['eval_sentences']} | {chrf_s} | {num_s} | {ceil_s} |"
             )
 
         out_md.parent.mkdir(parents=True, exist_ok=True)

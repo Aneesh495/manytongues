@@ -1,0 +1,25 @@
+{
+  "kv_arena_stats": {
+    "active_sessions": 0,
+    "allocated_bytes": 0,
+    "peak_bytes": 737280,
+    "rejected_allocations": 0
+  },
+  "latency": {
+    "max_ms": 1885.977042,
+    "mean_ms": 1215.2059583,
+    "min_ms": 588.2423329999999,
+    "p50_ms": 1350.4054999999998,
+    "p95_ms": 1885.977042,
+    "p99_ms": 1885.977042,
+    "sample_count": 10,
+    "sentences_per_sec": 0.8229057742598134
+  },
+  "memory_footprint": {
+    "compression_ratio": 4.0,
+    "fp32_bytes": 12872320,
+    "int8_bytes": 3218080,
+    "param_count": 3218080
+  },
+  "model_id": "manytongues-multi-seed17"
+}

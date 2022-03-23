@@ -19,7 +19,7 @@ ManyTongues is a standalone, from-scratch multilingual neural machine translatio
 7. **Evaluation, Calibration, and Verification (`crates/manytongues-eval`)**
    - From-scratch corpus/sentence BLEU-4, chrF++, TER, numeric preservation, Platt confidence calibration (ECE, Brier), paired bootstrap resampling (1,000 resamples), 9-class bilingual error taxonomy, and independent evidence verification with five semantic negative controls.
 8. **HTTP/SSE Server, CLI, and Web UI (`crates/manytongues-server`, `crates/manytongues-cli`, `web/`)**
-   - Axum REST and SSE server, SQLite persistence for translation revisions and pausable/resumable batch jobs, provenance-preserving exporters (`JSONL`, `TMX`, `TSV`, `Markdown`), unified `manytongues` CLI, and an original 6-tab React workbench.
+   - Axum REST and SSE server, SQLite persistence for translation revisions and pausable/resumable batch jobs, provenance-preserving exporters (`JSONL`, `TMX`, `TSV`, `Markdown`, `XLIFF 1.2`), unified `manytongues` CLI, and an original 13-tab React workbench.
 
 ## Architecture Diagrams
 

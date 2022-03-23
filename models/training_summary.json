@@ -1,0 +1,339 @@
+{
+  "schema_version": "manytongues.training_summary.v1",
+  "vocab_sha256": "46ccba450848abad15abdcbe3fdd53063f5ae8111b36d5f4855848277b2f33cb",
+  "split_manifest_sha256": "1372292184ca0a948c9e3b6a5e3bb053fc68973f4f068283d5dc9b920244009a",
+  "multilingual_seeds": [
+    {
+      "model_id": "manytongues-multi-seed17",
+      "seed": 17,
+      "device": "mps",
+      "param_count": 3222112,
+      "steps": 1000,
+      "back_translated_added": 242,
+      "final_train_loss": 5.604,
+      "dev_loss": 5.4172,
+      "loss_history": [
+        [
+          100,
+          7.1297
+        ],
+        [
+          200,
+          6.2537
+        ],
+        [
+          300,
+          6.0314
+        ],
+        [
+          400,
+          5.8071
+        ],
+        [
+          500,
+          5.7805
+        ],
+        [
+          600,
+          5.7732
+        ],
+        [
+          700,
+          5.5464
+        ],
+        [
+          800,
+          5.6057
+        ],
+        [
+          900,
+          5.4796
+        ],
+        [
+          1000,
+          5.604
+        ]
+      ],
+      "wall_seconds": 183.5,
+      "mtw_path": "models/manytongues_seed17.mtw",
+      "mtw_sha256": "3dfa1844099e1929838efd79eea04364d9323bd288c97ce800dca62d514430c1"
+    },
+    {
+      "model_id": "manytongues-multi-seed42",
+      "seed": 42,
+      "device": "mps",
+      "param_count": 3222112,
+      "steps": 1000,
+      "back_translated_added": 286,
+      "final_train_loss": 5.4981,
+      "dev_loss": 5.3889,
+      "loss_history": [
+        [
+          100,
+          7.0362
+        ],
+        [
+          200,
+          6.2956
+        ],
+        [
+          300,
+          6.068
+        ],
+        [
+          400,
+          5.8166
+        ],
+        [
+          500,
+          5.662
+        ],
+        [
+          600,
+          5.6355
+        ],
+        [
+          700,
+          5.4905
+        ],
+        [
+          800,
+          5.5405
+        ],
+        [
+          900,
+          5.5805
+        ],
+        [
+          1000,
+          5.4981
+        ]
+      ],
+      "wall_seconds": 168.82,
+      "mtw_path": "models/manytongues_seed42.mtw",
+      "mtw_sha256": "f063adb9169fac94ccda692e52342d811823ef22198c1efec72be94836ffe73e"
+    },
+    {
+      "model_id": "manytongues-multi-seed99",
+      "seed": 99,
+      "device": "mps",
+      "param_count": 3222112,
+      "steps": 1000,
+      "back_translated_added": 275,
+      "final_train_loss": 5.4946,
+      "dev_loss": 5.4094,
+      "loss_history": [
+        [
+          100,
+          7.1226
+        ],
+        [
+          200,
+          6.2131
+        ],
+        [
+          300,
+          6.0375
+        ],
+        [
+          400,
+          5.9201
+        ],
+        [
+          500,
+          5.7129
+        ],
+        [
+          600,
+          5.7855
+        ],
+        [
+          700,
+          5.5457
+        ],
+        [
+          800,
+          5.4719
+        ],
+        [
+          900,
+          5.6291
+        ],
+        [
+          1000,
+          5.4946
+        ]
+      ],
+      "wall_seconds": 206.52,
+      "mtw_path": "models/manytongues_seed99.mtw",
+      "mtw_sha256": "00017c8206010f00e782706363958743d08071e08626c824001db70fc1d44c75"
+    }
+  ],
+  "bilingual_baselines": [
+    {
+      "model_id": "bilingual_eng_spa",
+      "seed": 17,
+      "device": "mps",
+      "param_count": 2430848,
+      "steps": 500,
+      "back_translated_added": 0,
+      "final_train_loss": 4.938,
+      "dev_loss": 5.2963,
+      "loss_history": [
+        [
+          50,
+          6.8282
+        ],
+        [
+          100,
+          6.0632
+        ],
+        [
+          150,
+          5.7308
+        ],
+        [
+          200,
+          5.5516
+        ],
+        [
+          250,
+          5.314
+        ],
+        [
+          300,
+          5.0934
+        ],
+        [
+          350,
+          5.3598
+        ],
+        [
+          400,
+          5.0294
+        ],
+        [
+          450,
+          4.9964
+        ],
+        [
+          500,
+          4.938
+        ]
+      ],
+      "wall_seconds": 51.56,
+      "mtw_path": "models/bilingual_eng_spa.mtw",
+      "mtw_sha256": "a2b090c9b1b09eebc9d1c59c7d0115930c4895890386dcbd7e6b8e0054936638"
+    },
+    {
+      "model_id": "bilingual_deu_fra",
+      "seed": 17,
+      "device": "mps",
+      "param_count": 2430848,
+      "steps": 500,
+      "back_translated_added": 0,
+      "final_train_loss": 5.2403,
+      "dev_loss": 5.3347,
+      "loss_history": [
+        [
+          50,
+          6.8879
+        ],
+        [
+          100,
+          6.0705
+        ],
+        [
+          150,
+          5.864
+        ],
+        [
+          200,
+          5.5661
+        ],
+        [
+          250,
+          5.3216
+        ],
+        [
+          300,
+          5.529
+        ],
+        [
+          350,
+          5.5511
+        ],
+        [
+          400,
+          5.3929
+        ],
+        [
+          450,
+          5.2705
+        ],
+        [
+          500,
+          5.2403
+        ]
+      ],
+      "wall_seconds": 37.11,
+      "mtw_path": "models/bilingual_deu_fra.mtw",
+      "mtw_sha256": "aef7d9c2700ebd98270b8007792e0edcd3f3d8947afb2caf4924fbc21e30cbf9"
+    },
+    {
+      "model_id": "bilingual_eng_rus",
+      "seed": 17,
+      "device": "mps",
+      "param_count": 2430848,
+      "steps": 500,
+      "back_translated_added": 0,
+      "final_train_loss": 4.8117,
+      "dev_loss": 5.1331,
+      "loss_history": [
+        [
+          50,
+          6.91
+        ],
+        [
+          100,
+          5.9334
+        ],
+        [
+          150,
+          5.6587
+        ],
+        [
+          200,
+          5.2731
+        ],
+        [
+          250,
+          5.2833
+        ],
+        [
+          300,
+          4.7936
+        ],
+        [
+          350,
+          4.8019
+        ],
+        [
+          400,
+          4.8654
+        ],
+        [
+          450,
+          4.7607
+        ],
+        [
+          500,
+          4.8117
+        ]
+      ],
+      "wall_seconds": 43.92,
+      "mtw_path": "models/bilingual_eng_rus.mtw",
+      "mtw_sha256": "b14b25ffe96879810086ad0c0fe7fe462e7589532269c052fce1345d5f20f5aa"
+    }
+  ]
+}

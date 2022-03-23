@@ -1,0 +1,122 @@
+[
+  {
+    "item_id": "Tatoeba:ar-en:f:1391",
+    "source_lang": "arb_Arab",
+    "target_lang": "eng_Latn",
+    "source_text": "انعقد الإجتماع هنا.",
+    "hypothesis_text": "You are on ing the a?",
+    "reference_text": "The meeting was held here.",
+    "auto_detected_modes": [],
+    "suggested_rating": "mistranslated",
+    "reviewer_rating": null,
+    "reviewer_notes": null
+  },
+  {
+    "item_id": "Tatoeba:ar-en:f:3657",
+    "source_lang": "arb_Arab",
+    "target_lang": "eng_Latn",
+    "source_text": "انت مخطئ في هذه الحالة",
+    "hypothesis_text": "You are on ing the a?",
+    "reference_text": "You're wrong in this case.",
+    "auto_detected_modes": [],
+    "suggested_rating": "mistranslated",
+    "reviewer_rating": null,
+    "reviewer_notes": null
+  },
+  {
+    "item_id": "Tatoeba:ar-en:f:840",
+    "source_lang": "arb_Arab",
+    "target_lang": "eng_Latn",
+    "source_text": "لمَ لا يمكنك المجيء؟",
+    "hypothesis_text": "You are on ing to a?",
+    "reference_text": "Why can't you come?",
+    "auto_detected_modes": [],
+    "suggested_rating": "mistranslated",
+    "reviewer_rating": null,
+    "reviewer_notes": null
+  },
+  {
+    "item_id": "Tatoeba:ar-en:f:3950",
+    "source_lang": "arb_Arab",
+    "target_lang": "eng_Latn",
+    "source_text": "أنا مدين لك كثيرًا لكل ما فعلته لأجلي.",
+    "hypothesis_text": "You are on't to the ing was a it in the make ow.",
+    "reference_text": "I am greatly indebted to you for all you have done for me.",
+    "auto_detected_modes": [],
+    "suggested_rating": "mistranslated",
+    "reviewer_rating": null,
+    "reviewer_notes": null
+  },
+  {
+    "item_id": "Tatoeba:ar-en:f:1486",
+    "source_lang": "arb_Arab",
+    "target_lang": "eng_Latn",
+    "source_text": "انا مسرور للذهاب الى مزرعته خلال العطلة الصيفية .",
+    "hypothesis_text": "You are on ing to the was a in the cry.",
+    "reference_text": "I delighted in going to his farm during the summer vacation.",
+    "auto_detected_modes": [],
+    "suggested_rating": "mistranslated",
+    "reviewer_rating": null,
+    "reviewer_notes": null
+  },
+  {
+    "item_id": "wikimedia:ar-fr:f:708",
+    "source_lang": "arb_Arab",
+    "target_lang": "fra_Latn",
+    "source_text": "الأعمال الأخرى",
+    "hypothesis_text": "Mon",
+    "reference_text": "Autres œuvres",
+    "auto_detected_modes": [],
+    "suggested_rating": "mistranslated",
+    "reviewer_rating": null,
+    "reviewer_notes": null
+  },
+  {
+    "item_id": "wikimedia:ar-fr:f:3083",
+    "source_lang": "arb_Arab",
+    "target_lang": "fra_Latn",
+    "source_text": "يتم تصنيع جميع المنتجات بأيدي خبراء تونسيين متخصصين في استخدام المواد الطبيعية للحصول على أفضل النتائج.",
+    "hypothesis_text": "Mon dans de la les un que und ure des (AAle de l'a a jun l''a cé us le les d''s les de lans danans uunn les en quin uéés que l'tich les est est à lasttileecéées asstonéé les l'stiiasééingéé et et que d'as de que de l’asxxee a la l'anstééée de lireeisiséé de là de se les au les et et de a de les à l",
+    "reference_text": "Tous les produits sont fabriqués par des experts tunisiens et à partir de matériaux naturels pour obtenir les meilleurs résultats.",
+    "auto_detected_modes": [],
+    "suggested_rating": "mistranslated",
+    "reviewer_rating": null,
+    "reviewer_notes": null
+  },
+  {
+    "item_id": "wikimedia:ar-fr:f:3491",
+    "source_lang": "arb_Arab",
+    "target_lang": "fra_Latn",
+    "source_text": "تفاصيل من وجه غانيمادس و رأس النسر",
+    "hypothesis_text": "Mon dans de la un des que les d'a les und ure de l'ttéé à la le les de lans",
+    "reference_text": "Détail du visage de Ganymède et de la tête de l'aigle.",
+    "auto_detected_modes": [],
+    "suggested_rating": "mistranslated",
+    "reviewer_rating": null,
+    "reviewer_notes": null
+  },
+  {
+    "item_id": "wikimedia:ar-fr:f:3947",
+    "source_lang": "arb_Arab",
+    "target_lang": "fra_Latn",
+    "source_text": "بيايو",
+    "hypothesis_text": "Les",
+    "reference_text": "Baiu",
+    "auto_detected_modes": [],
+    "suggested_rating": "mistranslated",
+    "reviewer_rating": null,
+    "reviewer_notes": null
+  },
+  {
+    "item_id": "wikimedia:ar-fr:f:197",
+    "source_lang": "arb_Arab",
+    "target_lang": "fra_Latn",
+    "source_text": "أبو رويم وفي بعض النسخ (رؤيم) والأشهر بالواو، ويقال أبو الحسن ويقال أبو نعيم ويقال أبو محمد ويقال أبو عبد الله بن عبد الرحمن مولى جعونة بن شعوب الليثي الكناني حليف حمزة عم رسول الله ، وقيل حليف العباس أخي حمزة.",
+    "hypothesis_text": "Mon dans de la les un que und ure des (on l'a a jun la péé les d''as le les en les de l''tichn ne que l's uun dieréén uéé à l'ile les est est les et et asttéélecééstiias les lass (AAleera par que céé de lanans que danan''anana se a laa us a de l’ééée de que de ((unéées les au les du les le qui uin les à la l'ouou udd que le le me que fait de son Bon je que à les pour de uons on de lesn (a (u",
+    "reference_text": "Abû Ruwaym, dans certaines versions Abû Ru'aym, le premier étant le plus célèbre. Il est aussi surnommé Abû Naim, Abû Mohammad, Abû Abdillah ibn Abd Ar-Rahmân Mawlâ Jaûnah ibn Ch'aûb Al-Laithi Al-Kinânî allié de Hamza, oncle du prophète Muhammad `alayhi salātou wa salām, ou encore allié de Al-'Abbas frère de Hamza.",
+    "auto_detected_modes": [],
+    "suggested_rating": "mistranslated",
+    "reviewer_rating": null,
+    "reviewer_notes": null
+  }
+]

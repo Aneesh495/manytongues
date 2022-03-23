@@ -1,0 +1,60 @@
+{
+  "negative_controls": [
+    {
+      "control_id": "NC-01_NUMBERS_CHANGED",
+      "description": "Altered numeric quantities in hypothesis with recomputed SHA-256",
+      "rejection_reason": "Verification failed: Numeric preservation drift: claimed 1.0000, recomputed 0.9886; Validated outputs dropped numeric quantities (preservation=0.9886)",
+      "tampered_sha256": "292ef1c233c45996bdac30c056f767dfcab70e7dab3c4affb8d2d822cfcfb230",
+      "verifier_rejected": true
+    },
+    {
+      "control_id": "NC-02_UNSUPPORTED_HIGH_CONFIDENCE",
+      "description": "Unsupported pair assigned 0.96 confidence with recomputed SHA-256",
+      "rejection_reason": "Verification failed: Example 'Tatoeba:ar-en:f:1391' exceeds confidence ceiling for Unsupported: 0.960 > 0.000; Unsupported example 'Tatoeba:ar-en:f:1391' emitted non-zero confidence 0.960",
+      "tampered_sha256": "36cba040f9132847ba9c690b60d800490c4e8d14b22116e752e968661380e618",
+      "verifier_rejected": true
+    },
+    {
+      "control_id": "NC-03_SUMMARY_SCORE_INFLATION",
+      "description": "Inflated claimed chrF++ by +18.0 with recomputed SHA-256",
+      "rejection_reason": "Verification failed: chrF++ drift: claimed 28.470, recomputed 10.470",
+      "tampered_sha256": "4a721fb3486ad0343414f3d9915f6fab4d3d4843453714c3abfce458412285f5",
+      "verifier_rejected": true
+    },
+    {
+      "control_id": "NC-04_PROVENANCE_TAMPER",
+      "description": "Mutated revision history text with recomputed bundle SHA-256",
+      "rejection_reason": "Verification failed: Provenance revision hash mismatch at seg 0 rev 1",
+      "tampered_sha256": "478a878516747771ae14e75efeab390ef3509f06ec2ad7c224b17e3666836fce",
+      "verifier_rejected": true
+    },
+    {
+      "control_id": "NC-05_LEAKAGE_UNCHECKED",
+      "description": "Cleared split leakage verification gate with recomputed SHA-256",
+      "rejection_reason": "Verification failed: leakage_checked is false",
+      "tampered_sha256": "21dbedee4a1e7acf777fa9bee668519c7302885c7ac61998e15d1e4cf6e386eb",
+      "verifier_rejected": true
+    }
+  ],
+  "verification": {
+    "bundle_sha256_valid": true,
+    "checks_passed": [
+      "schema_version",
+      "bundle_sha256",
+      "leakage_checked",
+      "sample_count",
+      "recomputed_bleu4",
+      "recomputed_chrf_pp",
+      "recomputed_numeric_preservation",
+      "confidence_ceilings",
+      "validated_numeric_preservation",
+      "provenance_revisions"
+    ],
+    "failures": [],
+    "recomputed_bleu4": 0.9868651503526196,
+    "recomputed_chrf_pp": 10.470048201320305,
+    "recomputed_ece": 0.1088035227819012,
+    "recomputed_numeric_preservation": 1.0,
+    "verified": true
+  }
+}

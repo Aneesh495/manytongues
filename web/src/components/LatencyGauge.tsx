@@ -51,7 +51,7 @@ export const LatencyGauge: React.FC<Props> = ({ quantiles = DEFAULT_QUANTILES })
                 strokeDasharray="3 3"
                 strokeWidth="1.2"
               />
-              <text x={218 + barW} y={y + 13} fontSize="11" fill="#171a21">
+              <text x={Math.max(218 + barW, budgetX + 8)} y={y + 13} fontSize="10.5" fill="#171a21">
                 {q.ms.toFixed(1)} ms (SLA {q.budgetMs} ms)
               </text>
             </g>

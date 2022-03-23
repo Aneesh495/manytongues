@@ -8,6 +8,9 @@ import json
 import pathlib
 from typing import Dict
 
+from manytongues_ml.checkpoint_inspector import inspect_mtw_checkpoint
+from manytongues_ml.vocab import load_vocab
+
 
 def _sha256_file(path: pathlib.Path) -> str:
     h = hashlib.sha256()
@@ -18,7 +21,7 @@ def _sha256_file(path: pathlib.Path) -> str:
 
 
 def verify_release_provenance_chain(root: pathlib.Path, run_id: str = "latest") -> Dict:
-    """Verifies SHA-256 cross-links between corpus splits, vocab, model, and evidence bundle."""
+    """Verifies canonical SHA-256 cross-links between corpus splits, vocab, model, and evidence bundle."""
     ev_dir = root / "evidence" / "runs" / run_id
     bundle_path = ev_dir / "evidence_bundle.json"
     verify_path = ev_dir / "verification_report.json"
@@ -32,12 +35,16 @@ def verify_release_provenance_chain(root: pathlib.Path, run_id: str = "latest") 
 
     bundle = json.loads(bundle_path.read_text(encoding="utf-8"))
     ver = json.loads(verify_path.read_text(encoding="utf-8"))
+    vocab_data = load_vocab(vocab_path)
+    mtw_info = inspect_mtw_checkpoint(model_path)
 
     actual_manifest_sha = _sha256_file(manifest_path)
-    actual_vocab_sha = _sha256_file(vocab_path)
-    actual_model_sha = _sha256_file(model_path)
+    actual_vocab_sha = vocab_data.sha256
+    actual_model_sha = str(mtw_info["payload_sha256"])
 
     mismatches = []
+    if not mtw_info.get("sha_valid"):
+        mismatches.append("mtw internal payload_sha256 mismatch")
     if bundle.get("split_manifest_sha256") != actual_manifest_sha:
         mismatches.append("split_manifest_sha256 mismatch")
     if bundle.get("vocab_sha256") != actual_vocab_sha:

@@ -1,0 +1,210 @@
+{
+  "total_examples": 400,
+  "by_length": [
+    {
+      "slice_name": "long (15-24 words)",
+      "count": 19,
+      "mean_chrf": 26.17,
+      "numeric_exact_rate": 0.9474,
+      "mean_len_ratio": 2.594
+    },
+    {
+      "slice_name": "medium (7-14 words)",
+      "count": 53,
+      "mean_chrf": 20.47,
+      "numeric_exact_rate": 1.0,
+      "mean_len_ratio": 1.537
+    },
+    {
+      "slice_name": "short (1-6 words)",
+      "count": 303,
+      "mean_chrf": 14.98,
+      "numeric_exact_rate": 1.0,
+      "mean_len_ratio": 1.124
+    },
+    {
+      "slice_name": "very_long (25+ words)",
+      "count": 25,
+      "mean_chrf": 26.31,
+      "numeric_exact_rate": 0.88,
+      "mean_len_ratio": 2.336
+    }
+  ],
+  "by_script_pair": [
+    {
+      "slice_name": "Arab->Latn",
+      "count": 400,
+      "mean_chrf": 16.95,
+      "numeric_exact_rate": 0.99,
+      "mean_len_ratio": 1.325
+    }
+  ],
+  "by_numeric_presence": [
+    {
+      "slice_name": "has_numbers",
+      "count": 28,
+      "mean_chrf": 24.53,
+      "numeric_exact_rate": 0.8571,
+      "mean_len_ratio": 3.007
+    },
+    {
+      "slice_name": "no_numbers",
+      "count": 372,
+      "mean_chrf": 16.38,
+      "numeric_exact_rate": 1.0,
+      "mean_len_ratio": 1.198
+    }
+  ],
+  "worst_residuals": [
+    {
+      "id": "wikimedia:ar-fr:f:708",
+      "pair": "arb_Arab->fra_Latn",
+      "source_text": "\u0627\u0644\u0623\u0639\u0645\u0627\u0644 \u0627\u0644\u0623\u062e\u0631\u0649",
+      "hypothesis_text": "Mon",
+      "reference_text": "Autres \u0153uvres",
+      "chrf": 0.0,
+      "numeric_ok": true,
+      "len_ratio": 0.214
+    },
+    {
+      "id": "wikimedia:ar-fr:f:3947",
+      "pair": "arb_Arab->fra_Latn",
+      "source_text": "\u0628\u064a\u0627\u064a\u0648",
+      "hypothesis_text": "Les",
+      "reference_text": "Baiu",
+      "chrf": 0.0,
+      "numeric_ok": true,
+      "len_ratio": 0.6
+    },
+    {
+      "id": "wikimedia:ar-fr:f:2455",
+      "pair": "arb_Arab->fra_Latn",
+      "source_text": "\u0628\u0631\u0646\u0627\u0645\u062c \u0627\u0644\u0645\u0646\u0638\u0645\u0629 \u0648\u0646\u0638\u0627\u0645\u0647\u0627",
+      "hypothesis_text": "Mon dans de la un",
+      "reference_text": "\u0628\u0631\u0646\u0627\u0645\u062c \u0627\u0644\u0645\u0646\u0638\u0645\u0629",
+      "chrf": 0.0,
+      "numeric_ok": true,
+      "len_ratio": 0.773
+    },
+    {
+      "id": "wikimedia:ar-fr:f:2465",
+      "pair": "arb_Arab->fra_Latn",
+      "source_text": "\u0623\u0639\u0645\u0627\u0644\u0647\u0627:",
+      "hypothesis_text": "Mon",
+      "reference_text": "Ce qu'elle a fait:",
+      "chrf": 0.0,
+      "numeric_ok": true,
+      "len_ratio": 0.375
+    },
+    {
+      "id": "wikimedia:ar-fr:f:1169",
+      "pair": "arb_Arab->fra_Latn",
+      "source_text": "\u0641\u0646\u0627\u0646\u0648\u0646",
+      "hypothesis_text": "Mon",
+      "reference_text": "Les artistes.",
+      "chrf": 0.0,
+      "numeric_ok": true,
+      "len_ratio": 0.5
+    },
+    {
+      "id": "wikimedia:ar-fr:f:2483",
+      "pair": "arb_Arab->fra_Latn",
+      "source_text": "\u0633\u0648\u063a\u064a\u062a\u0648",
+      "hypothesis_text": "Les",
+      "reference_text": "Sughito",
+      "chrf": 0.0,
+      "numeric_ok": true,
+      "len_ratio": 0.5
+    },
+    {
+      "id": "wikimedia:ar-fr:f:1344",
+      "pair": "arb_Arab->fra_Latn",
+      "source_text": "\u0642\u0644\u0639\u0629 \u0627\u0644\u0633\u0644\u0637",
+      "hypothesis_text": "Mon",
+      "reference_text": "ch\u00e2teau de Salt",
+      "chrf": 0.0,
+      "numeric_ok": true,
+      "len_ratio": 0.3
+    },
+    {
+      "id": "wikimedia:ar-fr:f:1912",
+      "pair": "arb_Arab->fra_Latn",
+      "source_text": "\u0645\u0642\u062a\u0644 \u0627\u0644\u063a\u0632\u064a",
+      "hypothesis_text": "Mon",
+      "reference_text": "L'assassinat d'Al-Ghazi",
+      "chrf": 1.83,
+      "numeric_ok": true,
+      "len_ratio": 0.3
+    },
+    {
+      "id": "wikimedia:ar-fr:f:1968",
+      "pair": "arb_Arab->fra_Latn",
+      "source_text": "\u0645\u0648\u0642\u0639 \u0644\u064a\u0644\u0649 \u0627\u0644\u0634\u0627\u064a\u0628 \u0627\u0644\u062c\u0632\u064a\u0631\u0629 \u0646\u062a",
+      "hypothesis_text": "Mon dans",
+      "reference_text": "Site Web de Laila Chaieb Al Jazeera",
+      "chrf": 2.03,
+      "numeric_ok": true,
+      "len_ratio": 0.296
+    },
+    {
+      "id": "wikimedia:ar-fr:f:2996",
+      "pair": "arb_Arab->fra_Latn",
+      "source_text": "\u0627\u0633\u0645 \u0627\u0644\u062c\u0627\u0626\u0632\u0629",
+      "hypothesis_text": "Mon dans",
+      "reference_text": "Etymologie",
+      "chrf": 2.66,
+      "numeric_ok": true,
+      "len_ratio": 0.727
+    },
+    {
+      "id": "wikimedia:ar-fr:f:4548",
+      "pair": "arb_Arab->fra_Latn",
+      "source_text": "\u0631\u062d\u0644\u0629 \u0645\u0646\u0638\u0645\u0629",
+      "hypothesis_text": "Mon",
+      "reference_text": "Voyage \u00e0 forfait",
+      "chrf": 2.82,
+      "numeric_ok": true,
+      "len_ratio": 0.3
+    },
+    {
+      "id": "wikimedia:ar-fr:f:569",
+      "pair": "arb_Arab->fra_Latn",
+      "source_text": "\u0627\u0644\u062a\u062d\u0636\u064a\u0631\u0627\u062a",
+      "hypothesis_text": "Les",
+      "reference_text": "Pr\u00e9parations",
+      "chrf": 3.27,
+      "numeric_ok": true,
+      "len_ratio": 0.333
+    },
+    {
+      "id": "wikimedia:ar-fr:f:594",
+      "pair": "arb_Arab->fra_Latn",
+      "source_text": "\u0645\u0633\u0627\u0631\u0647",
+      "hypothesis_text": "Mon",
+      "reference_text": "Parcours",
+      "chrf": 4.76,
+      "numeric_ok": true,
+      "len_ratio": 0.6
+    },
+    {
+      "id": "Tatoeba:ar-en:f:3470",
+      "pair": "arb_Arab->eng_Latn",
+      "source_text": "\u0647\u0630\u0627 \u0643\u062a\u0627\u0628 \u0635\u063a\u064a\u0631",
+      "hypothesis_text": "You are ing?",
+      "reference_text": "This is a small book.",
+      "chrf": 4.81,
+      "numeric_ok": true,
+      "len_ratio": 0.923
+    },
+    {
+      "id": "Tatoeba:ar-en:f:98",
+      "pair": "arb_Arab->eng_Latn",
+      "source_text": "\u0623\u0646\u0627 \u0628\u062f\u064a\u0646\u0629 \u062c\u062f\u0627\u064b.",
+      "hypothesis_text": "You are ing on a?",
+      "reference_text": "I'm so fat.",
+      "chrf": 5.1,
+      "numeric_ok": true,
+      "len_ratio": 1.133
+    }
+  ]
+}

@@ -1,0 +1,252 @@
+[
+  {
+    "corpus_id": "opus_tatoeba_v2023_04_12",
+    "url": "https://object.pouta.csc.fi/OPUS-Tatoeba/v2023-04-12/moses/en-es.txt.zip",
+    "license": "CC-BY 2.0 FR",
+    "domain": "conversational",
+    "pair": "eng_Latn->spa_Latn",
+    "downloaded": true,
+    "zip_sha256": "a26e7675cae64c93ce45e6cae48f38424bf26e0923cec9d7881b1fa2bb636227",
+    "extracted_records": 10000
+  },
+  {
+    "corpus_id": "opus_tatoeba_v2023_04_12",
+    "url": "https://object.pouta.csc.fi/OPUS-Tatoeba/v2023-04-12/moses/en-fr.txt.zip",
+    "license": "CC-BY 2.0 FR",
+    "domain": "conversational",
+    "pair": "eng_Latn->fra_Latn",
+    "downloaded": true,
+    "zip_sha256": "be06c23bb4d5e477a6ae5c71ddcbacd8799cde4292b40e2a40fc616a0c7538e8",
+    "extracted_records": 10000
+  },
+  {
+    "corpus_id": "opus_tatoeba_v2023_04_12",
+    "url": "https://object.pouta.csc.fi/OPUS-Tatoeba/v2023-04-12/moses/de-en.txt.zip",
+    "license": "CC-BY 2.0 FR",
+    "domain": "conversational",
+    "pair": "deu_Latn->eng_Latn",
+    "downloaded": true,
+    "zip_sha256": "d76daf81f91af4baf8b0ed0112b32f8aac5385340193744b32847c1a319927d4",
+    "extracted_records": 10000
+  },
+  {
+    "corpus_id": "opus_tatoeba_v2023_04_12",
+    "url": "https://object.pouta.csc.fi/OPUS-Tatoeba/v2023-04-12/moses/en-pt.txt.zip",
+    "license": "CC-BY 2.0 FR",
+    "domain": "conversational",
+    "pair": "eng_Latn->por_Latn",
+    "downloaded": true,
+    "zip_sha256": "7f8dc65ad762a133431ed0a6d4fee73a8339111b8acee1e5a9d1d74bd27c1383",
+    "extracted_records": 9000
+  },
+  {
+    "corpus_id": "opus_tatoeba_v2023_04_12",
+    "url": "https://object.pouta.csc.fi/OPUS-Tatoeba/v2023-04-12/moses/en-ru.txt.zip",
+    "license": "CC-BY 2.0 FR",
+    "domain": "conversational",
+    "pair": "eng_Latn->rus_Cyrl",
+    "downloaded": true,
+    "zip_sha256": "bfd33998994ead97b769ecea87f4ca65f022807294dad47da6a91c72c0c433cc",
+    "extracted_records": 10000
+  },
+  {
+    "corpus_id": "opus_tatoeba_v2023_04_12",
+    "url": "https://object.pouta.csc.fi/OPUS-Tatoeba/v2023-04-12/moses/en-uk.txt.zip",
+    "license": "CC-BY 2.0 FR",
+    "domain": "conversational",
+    "pair": "eng_Latn->ukr_Cyrl",
+    "downloaded": true,
+    "zip_sha256": "d298fa525dad1b17221c437e0baef608e8f76329851398fc5dcee78c5e2a4cc2",
+    "extracted_records": 8000
+  },
+  {
+    "corpus_id": "opus_tatoeba_v2023_04_12",
+    "url": "https://object.pouta.csc.fi/OPUS-Tatoeba/v2023-04-12/moses/bg-en.txt.zip",
+    "license": "CC-BY 2.0 FR",
+    "domain": "conversational",
+    "pair": "bul_Cyrl->eng_Latn",
+    "downloaded": true,
+    "zip_sha256": "c0ebb1d06fd1d5ae4f261c7b2f88ea3de437c40e0e2c943d3b85e935344db8e1",
+    "extracted_records": 7000
+  },
+  {
+    "corpus_id": "opus_tatoeba_v2023_04_12",
+    "url": "https://object.pouta.csc.fi/OPUS-Tatoeba/v2023-04-12/moses/ar-en.txt.zip",
+    "license": "CC-BY 2.0 FR",
+    "domain": "conversational",
+    "pair": "arb_Arab->eng_Latn",
+    "downloaded": true,
+    "zip_sha256": "5fddf00ddec30717e221fdf33f5d2a3770db44277fe467c41e024e31d367009a",
+    "extracted_records": 8000
+  },
+  {
+    "corpus_id": "opus_tatoeba_v2023_04_12",
+    "url": "https://object.pouta.csc.fi/OPUS-Tatoeba/v2023-04-12/moses/en-hi.txt.zip",
+    "license": "CC-BY 2.0 FR",
+    "domain": "conversational",
+    "pair": "eng_Latn->hin_Deva",
+    "downloaded": true,
+    "zip_sha256": "6478347baf2de5aa0eaae162bc2e989bc6e55f59600938456a37aa4a5151c4db",
+    "extracted_records": 7000
+  },
+  {
+    "corpus_id": "opus_tatoeba_v2023_04_12",
+    "url": "https://object.pouta.csc.fi/OPUS-Tatoeba/v2023-04-12/moses/en-mr.txt.zip",
+    "license": "CC-BY 2.0 FR",
+    "domain": "conversational",
+    "pair": "eng_Latn->mar_Deva",
+    "downloaded": true,
+    "zip_sha256": "17850db1f5a6fe86fc27a1055f1cc7ea997e7cec5753fa42f83b5e7fb038c6fb",
+    "extracted_records": 7000
+  },
+  {
+    "corpus_id": "opus_tatoeba_v2023_04_12",
+    "url": "https://object.pouta.csc.fi/OPUS-Tatoeba/v2023-04-12/moses/el-en.txt.zip",
+    "license": "CC-BY 2.0 FR",
+    "domain": "conversational",
+    "pair": "ell_Grek->eng_Latn",
+    "downloaded": true,
+    "zip_sha256": "a3260b6c5f1d007af44b0fe31722d49bf9c379285c4b9a63a90349aa3f12802f",
+    "extracted_records": 7000
+  },
+  {
+    "corpus_id": "opus_tatoeba_v2023_04_12",
+    "url": "https://object.pouta.csc.fi/OPUS-Tatoeba/v2023-04-12/moses/de-fr.txt.zip",
+    "license": "CC-BY 2.0 FR",
+    "domain": "conversational",
+    "pair": "deu_Latn->fra_Latn",
+    "downloaded": true,
+    "zip_sha256": "dfe582b6e8945e2d1d6463a7bb51b380f421607132b9a82f43e2deec2fe62e06",
+    "extracted_records": 9000
+  },
+  {
+    "corpus_id": "opus_tatoeba_v2023_04_12",
+    "url": "https://object.pouta.csc.fi/OPUS-Tatoeba/v2023-04-12/moses/es-fr.txt.zip",
+    "license": "CC-BY 2.0 FR",
+    "domain": "conversational",
+    "pair": "spa_Latn->fra_Latn",
+    "downloaded": true,
+    "zip_sha256": "4c0f6b7d034ba37dce35b34bc1e81ade975accbddc7ea17d77dceb9da061e95e",
+    "extracted_records": 9000
+  },
+  {
+    "corpus_id": "opus_tatoeba_v2023_04_12",
+    "url": "https://object.pouta.csc.fi/OPUS-Tatoeba/v2023-04-12/moses/es-pt.txt.zip",
+    "license": "CC-BY 2.0 FR",
+    "domain": "conversational",
+    "pair": "spa_Latn->por_Latn",
+    "downloaded": true,
+    "zip_sha256": "950667536f2cb54f9e2e916eb9e7526f33af14bdecea4f269a9147a35128c3b2",
+    "extracted_records": 9000
+  },
+  {
+    "corpus_id": "opus_tatoeba_v2023_04_12",
+    "url": "https://object.pouta.csc.fi/OPUS-Tatoeba/v2023-04-12/moses/de-es.txt.zip",
+    "license": "CC-BY 2.0 FR",
+    "domain": "conversational",
+    "pair": "deu_Latn->spa_Latn",
+    "downloaded": true,
+    "zip_sha256": "9341936ac44681ab078b3747053e38cdb6eba4af3633c730c99281c571c9f8bf",
+    "extracted_records": 8000
+  },
+  {
+    "corpus_id": "opus_tatoeba_v2023_04_12",
+    "url": "https://object.pouta.csc.fi/OPUS-Tatoeba/v2023-04-12/moses/fr-ru.txt.zip",
+    "license": "CC-BY 2.0 FR",
+    "domain": "conversational",
+    "pair": "fra_Latn->rus_Cyrl",
+    "downloaded": true,
+    "zip_sha256": "3c479649571deae2d2569a8f62aabfd7cdfe1cb9283bbf8e4f31dcffce264a7d",
+    "extracted_records": 8000
+  },
+  {
+    "corpus_id": "opus_wikimedia_v20230407",
+    "url": "https://object.pouta.csc.fi/OPUS-wikimedia/v20230407/moses/en-fa.txt.zip",
+    "license": "CC-BY-SA 3.0",
+    "domain": "encyclopedic",
+    "pair": "eng_Latn->pes_Arab",
+    "downloaded": true,
+    "zip_sha256": "feb705059323c22cbadc1b794e2c7efa8ee000c56a4f08275477fa977588e1a6",
+    "extracted_records": 8000
+  },
+  {
+    "corpus_id": "opus_wikimedia_v20230407",
+    "url": "https://object.pouta.csc.fi/OPUS-wikimedia/v20230407/moses/en-sw.txt.zip",
+    "license": "CC-BY-SA 3.0",
+    "domain": "encyclopedic",
+    "pair": "eng_Latn->swh_Latn",
+    "downloaded": true,
+    "zip_sha256": "04ab1fdf61d511e8a5c83457cfbc5c66271d92478ca87c23dc8f9199836633b9",
+    "extracted_records": 7000
+  },
+  {
+    "corpus_id": "opus_wikimedia_v20230407",
+    "url": "https://object.pouta.csc.fi/OPUS-wikimedia/v20230407/moses/en-hi.txt.zip",
+    "license": "CC-BY-SA 3.0",
+    "domain": "encyclopedic",
+    "pair": "eng_Latn->hin_Deva",
+    "downloaded": true,
+    "zip_sha256": "6884a85b7ddb74c4216391d0598c06853de7150a88e56117c2607d081a4fd6df",
+    "extracted_records": 5000
+  },
+  {
+    "corpus_id": "opus_wikimedia_v20230407",
+    "url": "https://object.pouta.csc.fi/OPUS-wikimedia/v20230407/moses/ar-fr.txt.zip",
+    "license": "CC-BY-SA 3.0",
+    "domain": "encyclopedic",
+    "pair": "arb_Arab->fra_Latn",
+    "downloaded": true,
+    "zip_sha256": "d9917110dcdc44ef01474e751a928bf7c363877a3fa5ae16623a35465ddc2f58",
+    "extracted_records": 6000
+  },
+  {
+    "corpus_id": "opus_wikimedia_v20230407",
+    "url": "https://object.pouta.csc.fi/OPUS-wikimedia/v20230407/moses/de-ru.txt.zip",
+    "license": "CC-BY-SA 3.0",
+    "domain": "encyclopedic",
+    "pair": "deu_Latn->rus_Cyrl",
+    "downloaded": true,
+    "zip_sha256": "c6d2a7fd62467889ea5a7fc98c0a47e96a0686e5edee12dbc6a97951fd67f4de",
+    "extracted_records": 6000
+  },
+  {
+    "corpus_id": "opus_wikimedia_v20230407",
+    "url": "https://object.pouta.csc.fi/OPUS-wikimedia/v20230407/moses/es-ru.txt.zip",
+    "license": "CC-BY-SA 3.0",
+    "domain": "encyclopedic",
+    "pair": "spa_Latn->rus_Cyrl",
+    "downloaded": true,
+    "zip_sha256": "6086dfe33a15d9bdc7ec3295021c1b35816df14a6bcf5d8ee14fca58ad468a54",
+    "extracted_records": 6000
+  },
+  {
+    "corpus_id": "opus_tatoeba_v2023_04_12",
+    "url": "https://object.pouta.csc.fi/OPUS-Tatoeba/v2023-04-12/moses/en-ur.txt.zip",
+    "license": "CC-BY 2.0 FR",
+    "domain": "conversational",
+    "pair": "eng_Latn->urd_Arab",
+    "downloaded": true,
+    "zip_sha256": "ae5269203481a4860e610f8cf82094ea7cf0035883ffa922df09ac15ec942976",
+    "extracted_records": 450
+  },
+  {
+    "corpus_id": "opus_tatoeba_v2023_04_12",
+    "url": "https://object.pouta.csc.fi/OPUS-Tatoeba/v2023-04-12/moses/be-en.txt.zip",
+    "license": "CC-BY 2.0 FR",
+    "domain": "conversational",
+    "pair": "bel_Cyrl->eng_Latn",
+    "downloaded": true,
+    "zip_sha256": "e17e4716d2cce6cd015bea2c044390257696324e7db3b8735792813063a2daaf",
+    "extracted_records": 450
+  },
+  {
+    "corpus_id": "opus_tatoeba_v2023_04_12",
+    "url": "https://object.pouta.csc.fi/OPUS-Tatoeba/v2023-04-12/moses/bn-en.txt.zip",
+    "license": "CC-BY 2.0 FR",
+    "domain": "conversational",
+    "pair": "ben_Beng->eng_Latn",
+    "downloaded": true,
+    "zip_sha256": "b0381a89d194ef915aa8c02d41251dd4c6cf3f83a79bd1be6b56138aba11452f",
+    "extracted_records": 450
+  }
+]

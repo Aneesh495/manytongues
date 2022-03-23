@@ -1,0 +1,11 @@
+{
+  "memory": {
+    "compression_ratio": 4.0,
+    "fp32_bytes": 12872320,
+    "int8_bytes": 3218080,
+    "param_count": 3218080
+  },
+  "model_id": "manytongues-multi-seed17",
+  "model_sha256": "3dfa1844099e1929838efd79eea04364d9323bd288c97ce800dca62d514430c1",
+  "shared_embed_int8_cosine": 0.9999171375360256
+}

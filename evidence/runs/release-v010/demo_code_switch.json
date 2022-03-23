@@ -1,0 +1,1162 @@
+{
+  "request_id": "919b114a-bb21-4611-ac32-f75317c95028",
+  "detected_source_lang": "deu_Latn",
+  "source_detection_confidence": 1.0,
+  "target_lang": "fra_Latn",
+  "status": "validated_direct",
+  "confidence": 0.1,
+  "translation": "Mon dans la un que und les (on ure des jun l'a les de la las ué le us que l'tich uunn a se une uing je (unéén Bonca ((undéés (AAlee (a asttiia ora On jjundireerore les danans les en la de l''asstile a l'anstias de lanss son les l's bba me que de l’a par ua in uons a de a pue ud que dier que est est que c'est à laa turas des de uza jon de qui quera 12 NovaCore 34.5% Mon dans un la les que und de l'a ure des des les de la l''s que la le le les d''a la de l’éé à la puera ne uun d's danans dieréés jun les en l'tich (unéélecééingéées as les lassttiichéé ops@novacore.io €490 de",
+  "transliteration": null,
+  "route": {
+    "hops": [
+      "deu_Latn",
+      "fra_Latn"
+    ],
+    "mode_used": "direct",
+    "is_pivot": false,
+    "pivot_language": null,
+    "status": "validated_direct",
+    "rationale": "Validated direct pair (14000 training pairs)"
+  },
+  "pivot_comparison": {
+    "request_id": "b649e9f8-d03d-48a2-a866-b324689841eb",
+    "detected_source_lang": "deu_Latn",
+    "source_detection_confidence": 1.0,
+    "target_lang": "fra_Latn",
+    "status": "validated_pivot",
+    "confidence": 0.010000001,
+    "translation": "Mon dans un la jun ure und que (on ya les ich uun de l'a la lans des us que la mais uéés ne uwn (unn je uonéén jong a uin ((undasttiia Beereeora as ni jjuundiichch a l''a faa (a ilee aa se ua les lassta bba queras de la n'est (ii (AAla wa u uza My uson qui umon les de que de uvon l's les dananston,, les en laasa on de ja tua 12 NovaCore 34.5% Mon dans la un que und les ure ué de l'a la l''a jun des (un la mais que la le les d''ich uunn l's us je une uzéés les de las danans d'as asttiichééleeree les en l'ila les la pééiia a que de lans de l’ass que au ua se a lanan''stias de les à laa ingg les et que des de lirire a de qui u uora son me que n'est de que est est que fait de par les le udd que saéé de uque queque les, que céé à u'a ops@novacore.io €490",
+    "transliteration": null,
+    "route": {
+      "hops": [
+        "deu_Latn",
+        "eng_Latn",
+        "fra_Latn"
+      ],
+      "mode_used": "pivot",
+      "is_pivot": true,
+      "pivot_language": "eng_Latn",
+      "status": "validated_pivot",
+      "rationale": "Comparison pivot route via eng_Latn (propagated confidence 0.57)"
+    },
+    "pivot_comparison": null,
+    "segments": [
+      {
+        "index": 0,
+        "source_text": "NovaCore v2.4 reduces inference latency by 34.5% across 12 shards; note that latency budget remains strict (परिवर्तनशील नहीं).",
+        "normalized_source": "NovaCore v2.4 reduces inference latency by 34.5% across 12 shards; note that latency budget remains strict (परिवर्तनशील नहीं).",
+        "target_text": "Mon dans un la jun ure und que (on ya les ich uun de l'a la lans des us que la mais uéés ne uwn (unn je uonéén jong a uin ((undasttiia Beereeora as ni jjuundiichch a l''a faa (a ilee aa se ua les lassta bba queras de la n'est (ii (AAla wa u uza My uson qui umon les de que de uvon l's les dananston,, les en laasa on de ja tua 12 NovaCore 34.5%",
+        "transliterated_target": null,
+        "source_spans": [
+          {
+            "start_byte": 0,
+            "end_byte": 8,
+            "text": "NovaCore",
+            "kind": "protected_brand",
+            "script": "Latn",
+            "language_hint": null,
+            "placeholder_id": null
+          },
+          {
+            "start_byte": 8,
+            "end_byte": 9,
+            "text": " ",
+            "kind": "punctuation",
+            "script": "Unknown",
+            "language_hint": null,
+            "placeholder_id": null
+          },
+          {
+            "start_byte": 9,
+            "end_byte": 13,
+            "text": "v2.4",
+            "kind": "native_text",
+            "script": "Latn",
+            "language_hint": null,
+            "placeholder_id": null
+          },
+          {
+            "start_byte": 13,
+            "end_byte": 14,
+            "text": " ",
+            "kind": "punctuation",
+            "script": "Unknown",
+            "language_hint": null,
+            "placeholder_id": null
+          },
+          {
+            "start_byte": 14,
+            "end_byte": 21,
+            "text": "reduces",
+            "kind": "native_text",
+            "script": "Latn",
+            "language_hint": null,
+            "placeholder_id": null
+          },
+          {
+            "start_byte": 21,
+            "end_byte": 22,
+            "text": " ",
+            "kind": "punctuation",
+            "script": "Unknown",
+            "language_hint": null,
+            "placeholder_id": null
+          },
+          {
+            "start_byte": 22,
+            "end_byte": 31,
+            "text": "inference",
+            "kind": "native_text",
+            "script": "Latn",
+            "language_hint": null,
+            "placeholder_id": null
+          },
+          {
+            "start_byte": 31,
+            "end_byte": 32,
+            "text": " ",
+            "kind": "punctuation",
+            "script": "Unknown",
+            "language_hint": null,
+            "placeholder_id": null
+          },
+          {
+            "start_byte": 32,
+            "end_byte": 39,
+            "text": "latency",
+            "kind": "native_text",
+            "script": "Latn",
+            "language_hint": null,
+            "placeholder_id": null
+          },
+          {
+            "start_byte": 39,
+            "end_byte": 40,
+            "text": " ",
+            "kind": "punctuation",
+            "script": "Unknown",
+            "language_hint": null,
+            "placeholder_id": null
+          },
+          {
+            "start_byte": 40,
+            "end_byte": 42,
+            "text": "by",
+            "kind": "native_text",
+            "script": "Latn",
+            "language_hint": null,
+            "placeholder_id": null
+          },
+          {
+            "start_byte": 42,
+            "end_byte": 43,
+            "text": " ",
+            "kind": "punctuation",
+            "script": "Unknown",
+            "language_hint": null,
+            "placeholder_id": null
+          },
+          {
+            "start_byte": 43,
+            "end_byte": 48,
+            "text": "34.5%",
+            "kind": "currency_unit",
+            "script": "Unknown",
+            "language_hint": null,
+            "placeholder_id": null
+          },
+          {
+            "start_byte": 48,
+            "end_byte": 49,
+            "text": " ",
+            "kind": "punctuation",
+            "script": "Unknown",
+            "language_hint": null,
+            "placeholder_id": null
+          },
+          {
+            "start_byte": 49,
+            "end_byte": 55,
+            "text": "across",
+            "kind": "native_text",
+            "script": "Latn",
+            "language_hint": null,
+            "placeholder_id": null
+          },
+          {
+            "start_byte": 55,
+            "end_byte": 56,
+            "text": " ",
+            "kind": "punctuation",
+            "script": "Unknown",
+            "language_hint": null,
+            "placeholder_id": null
+          },
+          {
+            "start_byte": 56,
+            "end_byte": 58,
+            "text": "12",
+            "kind": "numeric_quantity",
+            "script": "Unknown",
+            "language_hint": null,
+            "placeholder_id": null
+          },
+          {
+            "start_byte": 58,
+            "end_byte": 59,
+            "text": " ",
+            "kind": "punctuation",
+            "script": "Unknown",
+            "language_hint": null,
+            "placeholder_id": null
+          },
+          {
+            "start_byte": 59,
+            "end_byte": 65,
+            "text": "shards",
+            "kind": "native_text",
+            "script": "Latn",
+            "language_hint": null,
+            "placeholder_id": null
+          },
+          {
+            "start_byte": 65,
+            "end_byte": 66,
+            "text": ";",
+            "kind": "punctuation",
+            "script": "Unknown",
+            "language_hint": null,
+            "placeholder_id": null
+          },
+          {
+            "start_byte": 66,
+            "end_byte": 67,
+            "text": " ",
+            "kind": "punctuation",
+            "script": "Unknown",
+            "language_hint": null,
+            "placeholder_id": null
+          },
+          {
+            "start_byte": 67,
+            "end_byte": 71,
+            "text": "note",
+            "kind": "native_text",
+            "script": "Latn",
+            "language_hint": null,
+            "placeholder_id": null
+          },
+          {
+            "start_byte": 71,
+            "end_byte": 72,
+            "text": " ",
+            "kind": "punctuation",
+            "script": "Unknown",
+            "language_hint": null,
+            "placeholder_id": null
+          },
+          {
+            "start_byte": 72,
+            "end_byte": 76,
+            "text": "that",
+            "kind": "native_text",
+            "script": "Latn",
+            "language_hint": null,
+            "placeholder_id": null
+          },
+          {
+            "start_byte": 76,
+            "end_byte": 77,
+            "text": " ",
+            "kind": "punctuation",
+            "script": "Unknown",
+            "language_hint": null,
+            "placeholder_id": null
+          },
+          {
+            "start_byte": 77,
+            "end_byte": 84,
+            "text": "latency",
+            "kind": "native_text",
+            "script": "Latn",
+            "language_hint": null,
+            "placeholder_id": null
+          },
+          {
+            "start_byte": 84,
+            "end_byte": 85,
+            "text": " ",
+            "kind": "punctuation",
+            "script": "Unknown",
+            "language_hint": null,
+            "placeholder_id": null
+          },
+          {
+            "start_byte": 85,
+            "end_byte": 91,
+            "text": "budget",
+            "kind": "native_text",
+            "script": "Latn",
+            "language_hint": null,
+            "placeholder_id": null
+          },
+          {
+            "start_byte": 91,
+            "end_byte": 92,
+            "text": " ",
+            "kind": "punctuation",
+            "script": "Unknown",
+            "language_hint": null,
+            "placeholder_id": null
+          },
+          {
+            "start_byte": 92,
+            "end_byte": 99,
+            "text": "remains",
+            "kind": "native_text",
+            "script": "Latn",
+            "language_hint": null,
+            "placeholder_id": null
+          },
+          {
+            "start_byte": 99,
+            "end_byte": 100,
+            "text": " ",
+            "kind": "punctuation",
+            "script": "Unknown",
+            "language_hint": null,
+            "placeholder_id": null
+          },
+          {
+            "start_byte": 100,
+            "end_byte": 106,
+            "text": "strict",
+            "kind": "native_text",
+            "script": "Latn",
+            "language_hint": null,
+            "placeholder_id": null
+          },
+          {
+            "start_byte": 106,
+            "end_byte": 107,
+            "text": " ",
+            "kind": "punctuation",
+            "script": "Unknown",
+            "language_hint": null,
+            "placeholder_id": null
+          },
+          {
+            "start_byte": 107,
+            "end_byte": 108,
+            "text": "(",
+            "kind": "punctuation",
+            "script": "Unknown",
+            "language_hint": null,
+            "placeholder_id": null
+          },
+          {
+            "start_byte": 108,
+            "end_byte": 141,
+            "text": "परिवर्तनशील",
+            "kind": "code_switch_foreign",
+            "script": "Deva",
+            "language_hint": "hin_Deva",
+            "placeholder_id": null
+          },
+          {
+            "start_byte": 141,
+            "end_byte": 142,
+            "text": " ",
+            "kind": "punctuation",
+            "script": "Unknown",
+            "language_hint": null,
+            "placeholder_id": null
+          },
+          {
+            "start_byte": 142,
+            "end_byte": 154,
+            "text": "नहीं",
+            "kind": "code_switch_foreign",
+            "script": "Deva",
+            "language_hint": "hin_Deva",
+            "placeholder_id": null
+          },
+          {
+            "start_byte": 154,
+            "end_byte": 155,
+            "text": ")",
+            "kind": "punctuation",
+            "script": "Unknown",
+            "language_hint": null,
+            "placeholder_id": null
+          },
+          {
+            "start_byte": 155,
+            "end_byte": 156,
+            "text": ".",
+            "kind": "native_text",
+            "script": "Unknown",
+            "language_hint": null,
+            "placeholder_id": null
+          }
+        ],
+        "placeholders": [
+          {
+            "token": "⟦BRAND:0⟧",
+            "kind": "brand_name",
+            "original_surface": "NovaCore",
+            "normalized_value": "NovaCore",
+            "preserved_in_target": true
+          },
+          {
+            "token": "⟦UNIT:1⟧",
+            "kind": "quantity_unit",
+            "original_surface": "34.5%",
+            "normalized_value": "34.5%",
+            "preserved_in_target": true
+          },
+          {
+            "token": "⟦NUM:2⟧",
+            "kind": "number",
+            "original_surface": "12",
+            "normalized_value": "12",
+            "preserved_in_target": true
+          }
+        ],
+        "glossary_checks": [],
+        "confidence": 0.010000001,
+        "route_used": {
+          "hops": [
+            "deu_Latn",
+            "eng_Latn",
+            "fra_Latn"
+          ],
+          "mode_used": "pivot",
+          "is_pivot": true,
+          "pivot_language": "eng_Latn",
+          "status": "validated_pivot",
+          "rationale": "Comparison pivot route via eng_Latn (propagated confidence 0.57)"
+        }
+      },
+      {
+        "index": 1,
+        "source_text": "Contact ops@novacore.io for €490 enterprise tiers.",
+        "normalized_source": "Contact ops@novacore.io for €490 enterprise tiers.",
+        "target_text": "Mon dans la un que und les ure ué de l'a la l''a jun des (un la mais que la le les d''ich uunn l's us je une uzéés les de las danans d'as asttiichééleeree les en l'ila les la pééiia a que de lans de l’ass que au ua se a lanan''stias de les à laa ingg les et que des de lirire a de qui u uora son me que n'est de que est est que fait de par les le udd que saéé de uque queque les, que céé à u'a ops@novacore.io €490",
+        "transliterated_target": null,
+        "source_spans": [
+          {
+            "start_byte": 0,
+            "end_byte": 7,
+            "text": "Contact",
+            "kind": "native_text",
+            "script": "Latn",
+            "language_hint": null,
+            "placeholder_id": null
+          },
+          {
+            "start_byte": 7,
+            "end_byte": 8,
+            "text": " ",
+            "kind": "punctuation",
+            "script": "Unknown",
+            "language_hint": null,
+            "placeholder_id": null
+          },
+          {
+            "start_byte": 8,
+            "end_byte": 23,
+            "text": "ops@novacore.io",
+            "kind": "url_or_email",
+            "script": "Latn",
+            "language_hint": null,
+            "placeholder_id": null
+          },
+          {
+            "start_byte": 23,
+            "end_byte": 24,
+            "text": " ",
+            "kind": "punctuation",
+            "script": "Unknown",
+            "language_hint": null,
+            "placeholder_id": null
+          },
+          {
+            "start_byte": 24,
+            "end_byte": 27,
+            "text": "for",
+            "kind": "native_text",
+            "script": "Latn",
+            "language_hint": null,
+            "placeholder_id": null
+          },
+          {
+            "start_byte": 27,
+            "end_byte": 28,
+            "text": " ",
+            "kind": "punctuation",
+            "script": "Unknown",
+            "language_hint": null,
+            "placeholder_id": null
+          },
+          {
+            "start_byte": 28,
+            "end_byte": 34,
+            "text": "€490",
+            "kind": "currency_unit",
+            "script": "Unknown",
+            "language_hint": null,
+            "placeholder_id": null
+          },
+          {
+            "start_byte": 34,
+            "end_byte": 35,
+            "text": " ",
+            "kind": "punctuation",
+            "script": "Unknown",
+            "language_hint": null,
+            "placeholder_id": null
+          },
+          {
+            "start_byte": 35,
+            "end_byte": 45,
+            "text": "enterprise",
+            "kind": "native_text",
+            "script": "Latn",
+            "language_hint": null,
+            "placeholder_id": null
+          },
+          {
+            "start_byte": 45,
+            "end_byte": 46,
+            "text": " ",
+            "kind": "punctuation",
+            "script": "Unknown",
+            "language_hint": null,
+            "placeholder_id": null
+          },
+          {
+            "start_byte": 46,
+            "end_byte": 52,
+            "text": "tiers.",
+            "kind": "native_text",
+            "script": "Latn",
+            "language_hint": null,
+            "placeholder_id": null
+          }
+        ],
+        "placeholders": [
+          {
+            "token": "⟦EMAIL:0⟧",
+            "kind": "email",
+            "original_surface": "ops@novacore.io",
+            "normalized_value": "ops@novacore.io",
+            "preserved_in_target": true
+          },
+          {
+            "token": "⟦UNIT:1⟧",
+            "kind": "quantity_unit",
+            "original_surface": "€490",
+            "normalized_value": "€490",
+            "preserved_in_target": true
+          }
+        ],
+        "glossary_checks": [],
+        "confidence": 0.010000001,
+        "route_used": {
+          "hops": [
+            "deu_Latn",
+            "eng_Latn",
+            "fra_Latn"
+          ],
+          "mode_used": "pivot",
+          "is_pivot": true,
+          "pivot_language": "eng_Latn",
+          "status": "validated_pivot",
+          "rationale": "Comparison pivot route via eng_Latn (propagated confidence 0.57)"
+        }
+      }
+    ],
+    "warnings": [],
+    "metrics": {
+      "latency_ms": 8766.868916,
+      "source_tokens": 578,
+      "target_tokens": 904,
+      "encoder_steps": 578,
+      "decoder_steps": 904,
+      "peak_arena_bytes": 5242880,
+      "placeholders_expected": 5,
+      "placeholders_preserved": 5,
+      "glossary_hits": 0,
+      "glossary_satisfied": 0
+    },
+    "provenance": {
+      "request_id": "b649e9f8-d03d-48a2-a866-b324689841eb",
+      "source_sha256": "a8351e9e205183dd8021c12f1f845389578c730122e5ed090cad5d3a085793ec",
+      "model_id": "manytongues-multi-seed17",
+      "model_sha256": "3dfa1844099e1929838efd79eea04364d9323bd288c97ce800dca62d514430c1",
+      "vocab_sha256": "46ccba450848abad15abdcbe3fdd53063f5ae8111b36d5f4855848277b2f33cb",
+      "registry_revision": 18,
+      "created_at": "2026-12-27T17:39:55.753646Z",
+      "revisions": []
+    }
+  },
+  "segments": [
+    {
+      "index": 0,
+      "source_text": "NovaCore v2.4 reduces inference latency by 34.5% across 12 shards; note that latency budget remains strict (परिवर्तनशील नहीं).",
+      "normalized_source": "NovaCore v2.4 reduces inference latency by 34.5% across 12 shards; note that latency budget remains strict (परिवर्तनशील नहीं).",
+      "target_text": "Mon dans la un que und les (on ure des jun l'a les de la las ué le us que l'tich uunn a se une uing je (unéén Bonca ((undéés (AAlee (a asttiia ora On jjundireerore les danans les en la de l''asstile a l'anstias de lanss son les l's bba me que de l’a par ua in uons a de a pue ud que dier que est est que c'est à laa turas des de uza jon de qui quera 12 NovaCore 34.5%",
+      "transliterated_target": null,
+      "source_spans": [
+        {
+          "start_byte": 0,
+          "end_byte": 8,
+          "text": "NovaCore",
+          "kind": "protected_brand",
+          "script": "Latn",
+          "language_hint": null,
+          "placeholder_id": null
+        },
+        {
+          "start_byte": 8,
+          "end_byte": 9,
+          "text": " ",
+          "kind": "punctuation",
+          "script": "Unknown",
+          "language_hint": null,
+          "placeholder_id": null
+        },
+        {
+          "start_byte": 9,
+          "end_byte": 13,
+          "text": "v2.4",
+          "kind": "native_text",
+          "script": "Latn",
+          "language_hint": null,
+          "placeholder_id": null
+        },
+        {
+          "start_byte": 13,
+          "end_byte": 14,
+          "text": " ",
+          "kind": "punctuation",
+          "script": "Unknown",
+          "language_hint": null,
+          "placeholder_id": null
+        },
+        {
+          "start_byte": 14,
+          "end_byte": 21,
+          "text": "reduces",
+          "kind": "native_text",
+          "script": "Latn",
+          "language_hint": null,
+          "placeholder_id": null
+        },
+        {
+          "start_byte": 21,
+          "end_byte": 22,
+          "text": " ",
+          "kind": "punctuation",
+          "script": "Unknown",
+          "language_hint": null,
+          "placeholder_id": null
+        },
+        {
+          "start_byte": 22,
+          "end_byte": 31,
+          "text": "inference",
+          "kind": "native_text",
+          "script": "Latn",
+          "language_hint": null,
+          "placeholder_id": null
+        },
+        {
+          "start_byte": 31,
+          "end_byte": 32,
+          "text": " ",
+          "kind": "punctuation",
+          "script": "Unknown",
+          "language_hint": null,
+          "placeholder_id": null
+        },
+        {
+          "start_byte": 32,
+          "end_byte": 39,
+          "text": "latency",
+          "kind": "native_text",
+          "script": "Latn",
+          "language_hint": null,
+          "placeholder_id": null
+        },
+        {
+          "start_byte": 39,
+          "end_byte": 40,
+          "text": " ",
+          "kind": "punctuation",
+          "script": "Unknown",
+          "language_hint": null,
+          "placeholder_id": null
+        },
+        {
+          "start_byte": 40,
+          "end_byte": 42,
+          "text": "by",
+          "kind": "native_text",
+          "script": "Latn",
+          "language_hint": null,
+          "placeholder_id": null
+        },
+        {
+          "start_byte": 42,
+          "end_byte": 43,
+          "text": " ",
+          "kind": "punctuation",
+          "script": "Unknown",
+          "language_hint": null,
+          "placeholder_id": null
+        },
+        {
+          "start_byte": 43,
+          "end_byte": 48,
+          "text": "34.5%",
+          "kind": "currency_unit",
+          "script": "Unknown",
+          "language_hint": null,
+          "placeholder_id": null
+        },
+        {
+          "start_byte": 48,
+          "end_byte": 49,
+          "text": " ",
+          "kind": "punctuation",
+          "script": "Unknown",
+          "language_hint": null,
+          "placeholder_id": null
+        },
+        {
+          "start_byte": 49,
+          "end_byte": 55,
+          "text": "across",
+          "kind": "native_text",
+          "script": "Latn",
+          "language_hint": null,
+          "placeholder_id": null
+        },
+        {
+          "start_byte": 55,
+          "end_byte": 56,
+          "text": " ",
+          "kind": "punctuation",
+          "script": "Unknown",
+          "language_hint": null,
+          "placeholder_id": null
+        },
+        {
+          "start_byte": 56,
+          "end_byte": 58,
+          "text": "12",
+          "kind": "numeric_quantity",
+          "script": "Unknown",
+          "language_hint": null,
+          "placeholder_id": null
+        },
+        {
+          "start_byte": 58,
+          "end_byte": 59,
+          "text": " ",
+          "kind": "punctuation",
+          "script": "Unknown",
+          "language_hint": null,
+          "placeholder_id": null
+        },
+        {
+          "start_byte": 59,
+          "end_byte": 65,
+          "text": "shards",
+          "kind": "native_text",
+          "script": "Latn",
+          "language_hint": null,
+          "placeholder_id": null
+        },
+        {
+          "start_byte": 65,
+          "end_byte": 66,
+          "text": ";",
+          "kind": "punctuation",
+          "script": "Unknown",
+          "language_hint": null,
+          "placeholder_id": null
+        },
+        {
+          "start_byte": 66,
+          "end_byte": 67,
+          "text": " ",
+          "kind": "punctuation",
+          "script": "Unknown",
+          "language_hint": null,
+          "placeholder_id": null
+        },
+        {
+          "start_byte": 67,
+          "end_byte": 71,
+          "text": "note",
+          "kind": "native_text",
+          "script": "Latn",
+          "language_hint": null,
+          "placeholder_id": null
+        },
+        {
+          "start_byte": 71,
+          "end_byte": 72,
+          "text": " ",
+          "kind": "punctuation",
+          "script": "Unknown",
+          "language_hint": null,
+          "placeholder_id": null
+        },
+        {
+          "start_byte": 72,
+          "end_byte": 76,
+          "text": "that",
+          "kind": "native_text",
+          "script": "Latn",
+          "language_hint": null,
+          "placeholder_id": null
+        },
+        {
+          "start_byte": 76,
+          "end_byte": 77,
+          "text": " ",
+          "kind": "punctuation",
+          "script": "Unknown",
+          "language_hint": null,
+          "placeholder_id": null
+        },
+        {
+          "start_byte": 77,
+          "end_byte": 84,
+          "text": "latency",
+          "kind": "native_text",
+          "script": "Latn",
+          "language_hint": null,
+          "placeholder_id": null
+        },
+        {
+          "start_byte": 84,
+          "end_byte": 85,
+          "text": " ",
+          "kind": "punctuation",
+          "script": "Unknown",
+          "language_hint": null,
+          "placeholder_id": null
+        },
+        {
+          "start_byte": 85,
+          "end_byte": 91,
+          "text": "budget",
+          "kind": "native_text",
+          "script": "Latn",
+          "language_hint": null,
+          "placeholder_id": null
+        },
+        {
+          "start_byte": 91,
+          "end_byte": 92,
+          "text": " ",
+          "kind": "punctuation",
+          "script": "Unknown",
+          "language_hint": null,
+          "placeholder_id": null
+        },
+        {
+          "start_byte": 92,
+          "end_byte": 99,
+          "text": "remains",
+          "kind": "native_text",
+          "script": "Latn",
+          "language_hint": null,
+          "placeholder_id": null
+        },
+        {
+          "start_byte": 99,
+          "end_byte": 100,
+          "text": " ",
+          "kind": "punctuation",
+          "script": "Unknown",
+          "language_hint": null,
+          "placeholder_id": null
+        },
+        {
+          "start_byte": 100,
+          "end_byte": 106,
+          "text": "strict",
+          "kind": "native_text",
+          "script": "Latn",
+          "language_hint": null,
+          "placeholder_id": null
+        },
+        {
+          "start_byte": 106,
+          "end_byte": 107,
+          "text": " ",
+          "kind": "punctuation",
+          "script": "Unknown",
+          "language_hint": null,
+          "placeholder_id": null
+        },
+        {
+          "start_byte": 107,
+          "end_byte": 108,
+          "text": "(",
+          "kind": "punctuation",
+          "script": "Unknown",
+          "language_hint": null,
+          "placeholder_id": null
+        },
+        {
+          "start_byte": 108,
+          "end_byte": 141,
+          "text": "परिवर्तनशील",
+          "kind": "code_switch_foreign",
+          "script": "Deva",
+          "language_hint": "hin_Deva",
+          "placeholder_id": null
+        },
+        {
+          "start_byte": 141,
+          "end_byte": 142,
+          "text": " ",
+          "kind": "punctuation",
+          "script": "Unknown",
+          "language_hint": null,
+          "placeholder_id": null
+        },
+        {
+          "start_byte": 142,
+          "end_byte": 154,
+          "text": "नहीं",
+          "kind": "code_switch_foreign",
+          "script": "Deva",
+          "language_hint": "hin_Deva",
+          "placeholder_id": null
+        },
+        {
+          "start_byte": 154,
+          "end_byte": 155,
+          "text": ")",
+          "kind": "punctuation",
+          "script": "Unknown",
+          "language_hint": null,
+          "placeholder_id": null
+        },
+        {
+          "start_byte": 155,
+          "end_byte": 156,
+          "text": ".",
+          "kind": "native_text",
+          "script": "Unknown",
+          "language_hint": null,
+          "placeholder_id": null
+        }
+      ],
+      "placeholders": [
+        {
+          "token": "⟦BRAND:0⟧",
+          "kind": "brand_name",
+          "original_surface": "NovaCore",
+          "normalized_value": "NovaCore",
+          "preserved_in_target": true
+        },
+        {
+          "token": "⟦UNIT:1⟧",
+          "kind": "quantity_unit",
+          "original_surface": "34.5%",
+          "normalized_value": "34.5%",
+          "preserved_in_target": true
+        },
+        {
+          "token": "⟦NUM:2⟧",
+          "kind": "number",
+          "original_surface": "12",
+          "normalized_value": "12",
+          "preserved_in_target": true
+        }
+      ],
+      "glossary_checks": [],
+      "confidence": 0.1,
+      "route_used": {
+        "hops": [
+          "deu_Latn",
+          "fra_Latn"
+        ],
+        "mode_used": "direct",
+        "is_pivot": false,
+        "pivot_language": null,
+        "status": "validated_direct",
+        "rationale": "Validated direct pair (14000 training pairs)"
+      }
+    },
+    {
+      "index": 1,
+      "source_text": "Contact ops@novacore.io for €490 enterprise tiers.",
+      "normalized_source": "Contact ops@novacore.io for €490 enterprise tiers.",
+      "target_text": "Mon dans un la les que und de l'a ure des des les de la l''s que la le le les d''a la de l’éé à la puera ne uun d's danans dieréés jun les en l'tich (unéélecééingéées as les lassttiichéé ops@novacore.io €490 de",
+      "transliterated_target": null,
+      "source_spans": [
+        {
+          "start_byte": 0,
+          "end_byte": 7,
+          "text": "Contact",
+          "kind": "native_text",
+          "script": "Latn",
+          "language_hint": null,
+          "placeholder_id": null
+        },
+        {
+          "start_byte": 7,
+          "end_byte": 8,
+          "text": " ",
+          "kind": "punctuation",
+          "script": "Unknown",
+          "language_hint": null,
+          "placeholder_id": null
+        },
+        {
+          "start_byte": 8,
+          "end_byte": 23,
+          "text": "ops@novacore.io",
+          "kind": "url_or_email",
+          "script": "Latn",
+          "language_hint": null,
+          "placeholder_id": null
+        },
+        {
+          "start_byte": 23,
+          "end_byte": 24,
+          "text": " ",
+          "kind": "punctuation",
+          "script": "Unknown",
+          "language_hint": null,
+          "placeholder_id": null
+        },
+        {
+          "start_byte": 24,
+          "end_byte": 27,
+          "text": "for",
+          "kind": "native_text",
+          "script": "Latn",
+          "language_hint": null,
+          "placeholder_id": null
+        },
+        {
+          "start_byte": 27,
+          "end_byte": 28,
+          "text": " ",
+          "kind": "punctuation",
+          "script": "Unknown",
+          "language_hint": null,
+          "placeholder_id": null
+        },
+        {
+          "start_byte": 28,
+          "end_byte": 34,
+          "text": "€490",
+          "kind": "currency_unit",
+          "script": "Unknown",
+          "language_hint": null,
+          "placeholder_id": null
+        },
+        {
+          "start_byte": 34,
+          "end_byte": 35,
+          "text": " ",
+          "kind": "punctuation",
+          "script": "Unknown",
+          "language_hint": null,
+          "placeholder_id": null
+        },
+        {
+          "start_byte": 35,
+          "end_byte": 45,
+          "text": "enterprise",
+          "kind": "native_text",
+          "script": "Latn",
+          "language_hint": null,
+          "placeholder_id": null
+        },
+        {
+          "start_byte": 45,
+          "end_byte": 46,
+          "text": " ",
+          "kind": "punctuation",
+          "script": "Unknown",
+          "language_hint": null,
+          "placeholder_id": null
+        },
+        {
+          "start_byte": 46,
+          "end_byte": 52,
+          "text": "tiers.",
+          "kind": "native_text",
+          "script": "Latn",
+          "language_hint": null,
+          "placeholder_id": null
+        }
+      ],
+      "placeholders": [
+        {
+          "token": "⟦EMAIL:0⟧",
+          "kind": "email",
+          "original_surface": "ops@novacore.io",
+          "normalized_value": "ops@novacore.io",
+          "preserved_in_target": true
+        },
+        {
+          "token": "⟦UNIT:1⟧",
+          "kind": "quantity_unit",
+          "original_surface": "€490",
+          "normalized_value": "€490",
+          "preserved_in_target": true
+        }
+      ],
+      "glossary_checks": [],
+      "confidence": 0.1,
+      "route_used": {
+        "hops": [
+          "deu_Latn",
+          "fra_Latn"
+        ],
+        "mode_used": "direct",
+        "is_pivot": false,
+        "pivot_language": null,
+        "status": "validated_direct",
+        "rationale": "Validated direct pair (14000 training pairs)"
+      }
+    }
+  ],
+  "warnings": [],
+  "metrics": {
+    "latency_ms": 2522.402333,
+    "source_tokens": 140,
+    "target_tokens": 390,
+    "encoder_steps": 140,
+    "decoder_steps": 390,
+    "peak_arena_bytes": 5242880,
+    "placeholders_expected": 5,
+    "placeholders_preserved": 5,
+    "glossary_hits": 0,
+    "glossary_satisfied": 0
+  },
+  "provenance": {
+    "request_id": "919b114a-bb21-4611-ac32-f75317c95028",
+    "source_sha256": "a8351e9e205183dd8021c12f1f845389578c730122e5ed090cad5d3a085793ec",
+    "model_id": "manytongues-multi-seed17",
+    "model_sha256": "3dfa1844099e1929838efd79eea04364d9323bd288c97ce800dca62d514430c1",
+    "vocab_sha256": "46ccba450848abad15abdcbe3fdd53063f5ae8111b36d5f4855848277b2f33cb",
+    "registry_revision": 18,
+    "created_at": "2026-12-27T17:39:49.509140Z",
+    "revisions": []
+  }
+}

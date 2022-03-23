@@ -1,0 +1,95 @@
+{
+  "vocab_size": 8192,
+  "per_language": {
+    "arb_Arab": {
+      "language": "arb_Arab",
+      "script": "Arab",
+      "sentences": 640,
+      "words": 6498,
+      "unigram_tokens": 20731,
+      "unigram_fertility": 3.1903662665435517,
+      "byte_fallback_rate": 0.00028942163909121603,
+      "bpe_tokens": 21953,
+      "bpe_fertility": 3.378424130501693,
+      "exact_round_trip_rate": 0.984375
+    },
+    "bul_Cyrl": {
+      "language": "bul_Cyrl",
+      "script": "Cyrl",
+      "sentences": 320,
+      "words": 1845,
+      "unigram_tokens": 5973,
+      "unigram_fertility": 3.2373983739837398,
+      "byte_fallback_rate": 0.0,
+      "bpe_tokens": 6995,
+      "bpe_fertility": 3.7913279132791327,
+      "exact_round_trip_rate": 1.0
+    },
+    "deu_Latn": {
+      "language": "deu_Latn",
+      "script": "Latn",
+      "sentences": 1040,
+      "words": 10388,
+      "unigram_tokens": 29160,
+      "unigram_fertility": 2.8070850981902193,
+      "byte_fallback_rate": 0.0,
+      "bpe_tokens": 32712,
+      "bpe_fertility": 3.14901809780516,
+      "exact_round_trip_rate": 0.9817307692307692
+    },
+    "eng_Latn": {
+      "language": "eng_Latn",
+      "script": "Latn",
+      "sentences": 960,
+      "words": 6219,
+      "unigram_tokens": 11519,
+      "unigram_fertility": 1.8522270461488985,
+      "byte_fallback_rate": 0.0,
+      "bpe_tokens": 21268,
+      "bpe_fertility": 3.4198424183952403,
+      "exact_round_trip_rate": 1.0
+    },
+    "fra_Latn": {
+      "language": "fra_Latn",
+      "script": "Latn",
+      "sentences": 640,
+      "words": 8318,
+      "unigram_tokens": 20333,
+      "unigram_fertility": 2.4444578023563355,
+      "byte_fallback_rate": 0.0003934490729356219,
+      "bpe_tokens": 32314,
+      "bpe_fertility": 3.88482808367396,
+      "exact_round_trip_rate": 0.9609375
+    },
+    "rus_Cyrl": {
+      "language": "rus_Cyrl",
+      "script": "Cyrl",
+      "sentences": 320,
+      "words": 4666,
+      "unigram_tokens": 17590,
+      "unigram_fertility": 3.7698242606086585,
+      "byte_fallback_rate": 0.0,
+      "bpe_tokens": 24885,
+      "bpe_fertility": 5.333261894556365,
+      "exact_round_trip_rate": 0.996875
+    },
+    "spa_Latn": {
+      "language": "spa_Latn",
+      "script": "Latn",
+      "sentences": 80,
+      "words": 510,
+      "unigram_tokens": 1187,
+      "unigram_fertility": 2.327450980392157,
+      "byte_fallback_rate": 0.0,
+      "bpe_tokens": 1915,
+      "bpe_fertility": 3.7549019607843137,
+      "exact_round_trip_rate": 1.0
+    }
+  },
+  "lexicon_coverage": {
+    "total_terms": 0,
+    "single_piece_source_terms": 0,
+    "single_piece_target_terms": 0,
+    "avg_target_subwords_per_term": 0.0
+  }
+}

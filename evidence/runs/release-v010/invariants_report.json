@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "total_checks": 6,
+  "passed_checks": 6,
+  "failed_checks": [],
+  "checks": [
+    {
+      "check_id": "INV-01_PLACEHOLDER_ROUNDTRIP",
+      "passed": true,
+      "detail": "preserved 3/3"
+    },
+    {
+      "check_id": "INV-02_UNSUPPORTED_CEILING",
+      "passed": true,
+      "detail": "Unsupported=0.0, UnvalidatedPreview<=0.45, Beng=untrained"
+    },
+    {
+      "check_id": "INV-03_LANGUAGE_ID_CONTRACT",
+      "passed": true,
+      "detail": "mar_Deva resolves to ScriptCode::Deva"
+    },
+    {
+      "check_id": "INV-RUNTIME-WEIGHTS",
+      "passed": true,
+      "detail": "3222112 params across 78 tensors, all_finite=true"
+    },
+    {
+      "check_id": "INV-RUNTIME-PLACEHOLDERS",
+      "passed": true,
+      "detail": "preserved 4/4"
+    },
+    {
+      "check_id": "INV-RUNTIME-UNSEEN-CEILING",
+      "passed": true,
+      "detail": "urd_Arab obeys unvalidated confidence ceiling or abstains"
+    }
+  ]
+}

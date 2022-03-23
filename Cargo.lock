@@ -747,6 +747,7 @@ dependencies = [
  "axum",
  "chrono",
  "futures",
+ "manytongues-corpus",
  "manytongues-eval",
  "manytongues-infer",
  "manytongues-routing",
