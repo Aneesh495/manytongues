@@ -34,3 +34,5 @@ __pycache__/
 # Private agent continuation ledger
 /.agent-local/
 .DS_Store
+
+/web/native-atlas/data/
