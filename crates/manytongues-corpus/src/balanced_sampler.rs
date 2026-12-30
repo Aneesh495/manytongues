@@ -30,18 +30,21 @@ pub fn compute_temperature_pair_weights(
 ) -> BTreeMap<String, f64> {
     let t = temperature.max(0.1);
     let inv_t = 1.0 / t;
-    let total_n: usize = pair_counts.values().sum::<usize>().max(1);
+    // Divide by the largest count, a common factor which cancels on
+    // normalization. At least one raw weight is exactly one, even for cold
+    // temperatures and many equally sized strata.
+    let max_count = pair_counts.values().copied().max().unwrap_or(1).max(1);
     let mut raw_weights = BTreeMap::new();
     let mut sum_w = 0.0_f64;
 
     for (pair, &cnt) in pair_counts {
-        let freq = (cnt.max(1) as f64) / (total_n as f64);
+        let freq = (cnt.max(1) as f64) / (max_count as f64);
         let w = freq.powf(inv_t);
         sum_w += w;
         raw_weights.insert(pair.clone(), w);
     }
 
-    let denom = sum_w.max(1e-12);
+    let denom = sum_w.max(1.0);
     raw_weights
         .into_iter()
         .map(|(k, w)| (k, w / denom))
