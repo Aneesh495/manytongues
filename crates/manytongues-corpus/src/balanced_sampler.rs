@@ -103,6 +103,23 @@ mod tests {
     use manytongues_spec::{DomainHint, LanguageId};
 
     #[test]
+    fn cold_temperature_weights_normalize_for_many_equal_pairs() {
+        let counts: BTreeMap<String, usize> = (0..64)
+            .map(|i| (format!("pair-{i}"), 100))
+            .collect();
+        let weights = compute_temperature_pair_weights(&counts, 0.1);
+        assert!((weights.values().sum::<f64>() - 1.0).abs() < 1e-12);
+        for weight in weights.values() {
+            assert!((*weight - 1.0 / 64.0).abs() < 1e-14);
+        }
+        let unequal = BTreeMap::from([("a".into(), 1usize), ("b".into(), 2usize)]);
+        let weights = compute_temperature_pair_weights(&unequal, 0.1);
+        assert!((weights["a"] - 1.0 / 1025.0).abs() < 1e-14);
+        assert!((weights["b"] - 1024.0 / 1025.0).abs() < 1e-14);
+        assert!(compute_temperature_pair_weights(&BTreeMap::new(), 0.1).is_empty());
+    }
+
+    #[test]
     fn rebalances_high_and_low_resource_pairs_via_temperature() {
         let en = LanguageId::parse("eng_Latn").unwrap();
         let fr = LanguageId::parse("fra_Latn").unwrap();
