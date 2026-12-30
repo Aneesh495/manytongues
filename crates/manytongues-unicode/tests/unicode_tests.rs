@@ -97,3 +97,15 @@ fn bidi_isolates_confusables_numeral_localization_and_morphology() {
     let morph = analyze_word_morphology("Datensicherheit", &LanguageId("deu_Latn".to_string()));
     assert_eq!(morph.sub_parts, vec!["daten", "sicherheit"]);
 }
+
+#[test]
+fn locale_decimal_formatting_preserves_requested_source_digit_shapes() {
+    let french = LanguageId("fra_Latn".to_string());
+    let persian = LanguageId("pes_Arab".to_string());
+    for (source, comma) in [("١٢.٥", "١٢,٥"), ("۱۲.۵", "۱۲,۵"), ("१२.५", "१२,५")] {
+        assert_eq!(format_quantity_for_locale(source, &french, NumeralPolicy::PreserveSourceDigits), comma);
+        assert_eq!(format_quantity_for_locale(source, &french, NumeralPolicy::NormalizeAscii), "12,5");
+        assert_eq!(format_quantity_for_locale(source, &persian, NumeralPolicy::LocalizeTargetDigits), "۱۲.۵");
+        assert_eq!(format_quantity_for_locale(source, &persian, NumeralPolicy::PreserveSourceDigits), source);
+    }
+}

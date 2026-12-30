@@ -51,7 +51,11 @@ pub fn format_quantity_for_locale(
     target_lang: &LanguageId,
     policy: NumeralPolicy,
 ) -> String {
-    let base = normalize_numeral_digits(ascii_number);
+    // Separator localization is independent of the selected digit policy.
+    let base = match policy {
+        NumeralPolicy::PreserveSourceDigits => ascii_number.to_string(),
+        _ => normalize_numeral_digits(ascii_number),
+    };
     let localized_sep = match target_lang.iso639_3() {
         "fra" | "deu" | "spa" | "por" | "rus" | "ukr" | "bul" | "ell" => {
             // Convert plain decimal `12.5` -> `12,5` when unambiguous single decimal point
